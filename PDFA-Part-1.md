@@ -1869,7 +1869,7 @@ The "conformance" property of the PDF/A Identification Schema is %1 instead of "
 * Object type: `PDFAIdentification`
 * Test condition: `conformance == "A"`
 * Specification: ISO 19005-1:2005
-* Levels: A, B
+* Levels: A
 
 ## Rule 6.7.11-4
 
@@ -1906,7 +1906,7 @@ A property of the PDF/A Identification Schema has an invalid namespace prefix
 * Object type: `CosDocument`
 * Test condition: `Marked == true`
 * Specification: ISO 19005-1:2005
-* Levels: A, B
+* Levels: A
 * Additional references: 
   * PDF 1.4 Reference, 9.7.1
 
@@ -1926,7 +1926,7 @@ StructTreeRoot entry is not present in the document catalog
 * Object type: `PDDocument`
 * Test condition: `StructTreeRoot_size == 1`
 * Specification: ISO 19005-1:2005
-* Levels: A, B
+* Levels: A
 * Additional references: 
   * PDF 1.4 Reference, 9.6.1
 
@@ -1946,7 +1946,7 @@ Missing or invalid Type entry in the structure element dictionary
 * Object type: `PDStructElem`
 * Test condition: `Type == "StructElem"`
 * Specification: ISO 19005-1:2005
-* Levels: A, B
+* Levels: A
 * Additional references: 
   * PDF 1.4 Reference, 9.6.1
 
