@@ -1,4 +1,4 @@
-# PDF/A-1A validation profile
+# PDF/A-1 validation profile
 ## Rule 6.1.2-1
 
 ### Description
