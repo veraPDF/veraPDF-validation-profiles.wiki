@@ -1,4 +1,4 @@
-# PDF/A-1 validation profile
+# PDF/A-1A validation profile
 ## Rule 6.1.2-1
 
 ### Description
@@ -90,7 +90,7 @@ Last ID is present in the Linearized PDF and does not match the first page ID
 * Test condition: `(isLinearized != true)|| lastID == null || (firstPageID == lastID)`
 * Specification: ISO_19005_1
 * Additional references: 
-** ISO 19005-1:2005/Cor.2:2011, 6.1.3
+  * ISO 19005-1:2005/Cor.2:2011, 6.1.3
 
 
 ## Rule 6.1.4-1
@@ -193,7 +193,7 @@ A stream object dictionary contains one of the F, FFilter, or FDecodeParms keys
 * Test condition: `F == null && FFilter == null && FDecodeParms == null`
 * Specification: ISO_19005_1
 * Additional references: 
-** 19005-1:2005/Cor.2:2011, 6.1.7
+  * 19005-1:2005/Cor.2:2011, 6.1.7
 
 
 ## Rule 6.1.8-1
@@ -254,7 +254,7 @@ A file specification dictionary contains the EF key
 * Test condition: `EF_size == 0`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF 1.4 Reference, 3.10.2
+  * PDF 1.4 Reference, 3.10.2
 
 
 ## Rule 6.1.11-2
@@ -271,7 +271,7 @@ The document contains embedded files (EmbeddedFiles key is present in the file's
 * Test condition: `EmbeddedFiles_size == 0`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF 1.4 Reference, 3.6.3
+  * PDF 1.4 Reference, 3.6.3
 
 
 ## Rule 6.1.12-1
@@ -288,7 +288,7 @@ Integer value out of range
 * Test condition: `(intValue <= 2147483647) && (intValue >= -2147483648)`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF Reference 1.4, Table C.1
+  * PDF Reference 1.4, Table C.1
 
 
 ## Rule 6.1.12-2
@@ -305,7 +305,7 @@ Real value out of range
 * Test condition: `(realValue >= -32767.0) && (realValue <= 32767.0)`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF Reference 1.4, Table C.1
+  * PDF Reference 1.4, Table C.1
 
 
 ## Rule 6.1.12-3
@@ -322,7 +322,7 @@ Maximum length of a String (65535) exceeded
 * Test condition: `value.length() < 65536`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF Reference 1.4, Table C.1
+  * PDF Reference 1.4, Table C.1
 
 
 ## Rule 6.1.12-4
@@ -339,7 +339,7 @@ Maximum length of a Name (127) exceeded
 * Test condition: `internalRepresentation.length() <= 127`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF Reference 1.4, Table C.1
+  * PDF Reference 1.4, Table C.1
 
 
 ## Rule 6.1.12-5
@@ -356,7 +356,7 @@ Maximum capacity of an array (8191) exceeded
 * Test condition: `size <= 8191`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF Reference 1.4, Table C.1
+  * PDF Reference 1.4, Table C.1
 
 
 ## Rule 6.1.12-6
@@ -373,7 +373,7 @@ Maximum capacity of a dictionary (4095) exceeded
 * Test condition: `size <= 4095`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF Reference 1.4, Table C.1
+  * PDF Reference 1.4, Table C.1
 
 
 ## Rule 6.1.12-7
@@ -390,7 +390,7 @@ Maximum number of indirect objects (8,388,607) in a PDF file exceeded
 * Test condition: `nrIndirects <= 8388607`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF Reference 1.4, Table C.1
+  * PDF Reference 1.4, Table C.1
 
 
 ## Rule 6.1.12-8
@@ -407,7 +407,7 @@ Maximum depth of graphics state nesting (q and Q operators) is exceeded
 * Test condition: `nestingLevel <= 28`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF Reference 1.4, Table C.1
+  * PDF Reference 1.4, Table C.1
 
 
 ## Rule 6.1.12-9
@@ -424,7 +424,7 @@ Maximum number of DeviceN components is exceeded
 * Test condition: `nrComponents <= 8`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF Reference 1.4, Table C.1
+  * PDF Reference 1.4, Table C.1
 
 
 ## Rule 6.1.12-10
@@ -441,7 +441,7 @@ Maximum value of a CID (65,535) is exceeded
 * Test condition: `CID <= 65535`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF Reference 1.4, Table C.1
+  * PDF Reference 1.4, Table C.1
 
 
 ## Rule 6.1.13-1
@@ -473,7 +473,7 @@ The embedded PDF/A Output Intent colour profile is either invalid or does not pr
 * Test condition: `(deviceClass == "prtr" || deviceClass == "mntr") && (colorSpace == "RGB " || colorSpace == "CMYK" || colorSpace == "GRAY") && version < 3.0`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF 1.4 Reference, 9.4.10
+  * PDF 1.4 Reference, 9.4.10
 
 
 ## Rule 6.2.2-2
@@ -506,7 +506,7 @@ The embedded ICC profile is either invalid or does not satisfy PDF 1.4 requireme
 			(colorSpace == "RGB " || colorSpace == "CMYK" || colorSpace == "GRAY" || colorSpace == "LAB ") && version < 3.0`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF 1.4 Reference, 4.5.4, ICCBased Color Spaces
+  * PDF 1.4 Reference, 4.5.4, ICCBased Color Spaces
 
 
 ## Rule 6.2.3-2
@@ -567,7 +567,7 @@ The N entry in the ICC profile dictionary is missing or does not match the numbe
 * Test condition: `N != null && ((N == 1 && colorSpace == "GRAY") || (N == 3 && (colorSpace == "RGB " || colorSpace == "LAB ")) || (N == 4 && colorSpace == "CMYK"))`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF 1.4 Reference, 4.5.4, Table 4.16
+  * PDF 1.4 Reference, 4.5.4, Table 4.16
 
 
 ## Rule 6.2.4-1
@@ -727,13 +727,13 @@ A Font dictionary has missing or invalid Type entry
 * Test condition: `Type == "Font"`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF 1.4 Reference, 5.5.1 - Table 5.8
+  * PDF 1.4 Reference, 5.5.1 - Table 5.8
 
-** PDF 1.4 Reference, 5.5.4 - Table 5.9
+  * PDF 1.4 Reference, 5.5.4 - Table 5.9
 
-** PDF 1.4 Reference, 5.6.3 - Table 5.13
+  * PDF 1.4 Reference, 5.6.3 - Table 5.13
 
-** PDF 1.4 Reference, 5.6.5 - Table 5.17
+  * PDF 1.4 Reference, 5.6.5 - Table 5.17
 
 
 ## Rule 6.3.2-2
@@ -753,13 +753,13 @@ A Font dictionary has missing or invalid Subtype entry
 			|| Subtype == "CIDFontType0" || Subtype == "CIDFontType2"`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF 1.4 Reference, 5.5.1 - Table 5.8
+  * PDF 1.4 Reference, 5.5.1 - Table 5.8
 
-** PDF 1.4 Reference, 5.5.4 - Table 5.9
+  * PDF 1.4 Reference, 5.5.4 - Table 5.9
 
-** PDF 1.4 Reference, 5.6.3 - Table 5.13
+  * PDF 1.4 Reference, 5.6.3 - Table 5.13
 
-** PDF 1.4 Reference, 5.6.5 - Table 5.17
+  * PDF 1.4 Reference, 5.6.5 - Table 5.17
 
 
 ## Rule 6.3.2-3
@@ -777,13 +777,13 @@ A BaseFont entry is missing or has invalid type
 * Test condition: `Subtype == "Type3" || fontName != null`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF 1.4 Reference, 5.5.1 - Table 5.8
+  * PDF 1.4 Reference, 5.5.1 - Table 5.8
 
-** PDF 1.4 Reference, 5.5.4 - Table 5.9
+  * PDF 1.4 Reference, 5.5.4 - Table 5.9
 
-** PDF 1.4 Reference, 5.6.3 - Table 5.13
+  * PDF 1.4 Reference, 5.6.3 - Table 5.13
 
-** PDF 1.4 Reference, 5.6.5 - Table 5.17
+  * PDF 1.4 Reference, 5.6.5 - Table 5.17
 
 
 ## Rule 6.3.2-4
@@ -801,9 +801,9 @@ A non-standard simple font dictionary has missing or invalid FirstChar entry
 * Test condition: `isStandard == true || FirstChar != null`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF 1.4 Reference, 5.5.1 - Table 5.8
+  * PDF 1.4 Reference, 5.5.1 - Table 5.8
 
-** PDF 1.4 Reference, 5.5.4 - Table 5.9
+  * PDF 1.4 Reference, 5.5.4 - Table 5.9
 
 
 ## Rule 6.3.2-5
@@ -821,9 +821,9 @@ A non-standard simple font dictionary has missing or invalid LastChar entry
 * Test condition: `isStandard == true || LastChar != null`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF 1.4 Reference, 5.5.1 - Table 5.8
+  * PDF 1.4 Reference, 5.5.1 - Table 5.8
 
-** PDF 1.4 Reference, 5.5.4 - Table 5.9
+  * PDF 1.4 Reference, 5.5.4 - Table 5.9
 
 
 ## Rule 6.3.2-6
@@ -841,9 +841,9 @@ Widths array is missing or has invalid size
 * Test condition: `isStandard == true || (Widths_size != null && Widths_size == LastChar - FirstChar + 1)`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF 1.4 Reference, 5.5.1 - Table 5.8
+  * PDF 1.4 Reference, 5.5.1 - Table 5.8
 
-** PDF 1.4 Reference, 5.5.4 - Table 5.9
+  * PDF 1.4 Reference, 5.5.4 - Table 5.9
 
 
 ## Rule 6.3.3-1
@@ -861,7 +861,7 @@ Registry and Ordering entries in the CIDFont and CMap dictionaries of a Type 0 f
 * Test condition: `areRegistryOrderingCompatible == true`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF 1.4 Reference, 5.6.2
+  * PDF 1.4 Reference, 5.6.2
 
 
 ## Rule 6.3.3-2
@@ -879,7 +879,7 @@ A Type 2 CIDFont dictionary has missing or invalid CIDToGIDMap entry
 * Test condition: `Subtype != "CIDFontType2" || CIDToGIDMap != null`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF 1.4 Reference, 5.6.3 - Table 5.13
+  * PDF 1.4 Reference, 5.6.3 - Table 5.13
 
 
 ## Rule 6.3.3-3
@@ -896,7 +896,7 @@ A CMap is different from "Identity-H" or "Identity-V" and is not embedded
 * Test condition: `CMapName == "Identity-H" || CMapName == "Identity-V" || embeddedFile_size == 1`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF 1.4 Reference, 5.6.4
+  * PDF 1.4 Reference, 5.6.4
 
 
 ## Rule 6.3.3-4
@@ -928,7 +928,7 @@ The font program is not embedded
 * Test condition: `Subtype == "Type3" || Subtype == "Type0" || fontFile_size == 1`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF 1.4 Reference, 5.8
+  * PDF 1.4 Reference, 5.8
 
 
 ## Rule 6.3.5-1
@@ -960,7 +960,7 @@ A Type1 font subset does not define CharSet entry in its Descriptor dictionary
 * Test condition: `fontName.search(/[A-Z]{6}\+/) != 0 || CharSet != null`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF 1.4 Reference, 5.5.3
+  * PDF 1.4 Reference, 5.5.3
 
 
 ## Rule 6.3.5-3
@@ -978,7 +978,7 @@ A CID Font subset does not define CIDSet entry in its Descriptor dictionary
 * Test condition: `fontName.search(/[A-Z]{6}\+/) != 0 || CIDSet_size == 1`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF 1.4 Reference, 5.5.3
+  * PDF 1.4 Reference, 5.5.3
 
 
 ## Rule 6.3.6-1
@@ -1012,7 +1012,7 @@ A non-symbolic TrueType font has an encoding different from MacRomanEncoding or 
 * Test condition: `isSymbolic == true || (Encoding == "MacRomanEncoding" || Encoding == "WinAnsiEncoding")`
 * Specification: ISO_19005_1
 * Additional references: 
-** ISO19005-1:2005/Cor.2:2011, 6.3.7
+  * ISO19005-1:2005/Cor.2:2011, 6.3.7
 
 
 ## Rule 6.3.7-2
@@ -1029,7 +1029,7 @@ A symbolic TrueType font specifies an Encoding entry in its dictionary
 * Test condition: `isSymbolic == false || Encoding == null`
 * Specification: ISO_19005_1
 * Additional references: 
-** ISO19005-1:2005/Cor.2:2011, 6.3.7
+  * ISO19005-1:2005/Cor.2:2011, 6.3.7
 
 
 ## Rule 6.3.7-3
@@ -1046,7 +1046,7 @@ The embedded font program for a symbolic TrueType font contains more than one cm
 * Test condition: `isSymbolic == false || nrCmaps == 1`
 * Specification: ISO_19005_1
 * Additional references: 
-** ISO19005-1:2005/Cor.2:2011, 6.3.7
+  * ISO19005-1:2005/Cor.2:2011, 6.3.7
 
 
 ## Rule 6.4-1
@@ -1077,7 +1077,7 @@ An XObject contains an SMask key
 * Test condition: `SMask_size == 0`
 * Specification: ISO_19005_1
 * Additional references: 
-** ISO19005-1:2005/Cor.2:2011, 6.4
+  * ISO19005-1:2005/Cor.2:2011, 6.4
 
 
 ## Rule 6.4-3
@@ -1095,7 +1095,7 @@ A transparency group is present in a form XObject or page dictionary
 * Test condition: `S != "Transparency"`
 * Specification: ISO_19005_1
 * Additional references: 
-** ISO19005-1:2005/Cor.2:2011, 6.4
+  * ISO19005-1:2005/Cor.2:2011, 6.4
 
 
 ## Rule 6.4-4
@@ -1158,7 +1158,7 @@ Unknown or not permitted annotation type
 			Subtype == "Popup" || Subtype == "Widget" || Subtype == "PrinterMark" || Subtype == "TrapNet"`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF 1.4 Reference, 8.4.5
+  * PDF 1.4 Reference, 8.4.5
 
 
 ## Rule 6.5.3-1
@@ -1222,7 +1222,7 @@ Annotation's appearance dictionary contains entries other than N or the N entry 
 			|| (Subtype == "Widget" && FT == "Btn" && N_type == "Dict") ) )`
 * Specification: ISO_19005_1
 * Additional references: 
-** ISO19005-1/Cor.2:2011, 6.5.3
+  * ISO19005-1/Cor.2:2011, 6.5.3
 
 
 ## Rule 6.6.1-1
@@ -1240,7 +1240,7 @@ Unknown or not permitted action type
 * Test condition: `S == "GoTo" || S == "GoToR" || S == "Thread" || S == "URI" || S == "Named" || S == "SubmitForm"`
 * Specification: ISO_19005_1
 * Additional references: 
-** ISO19005-1:2005/Cor.2:2011, 6.6.1
+  * ISO19005-1:2005/Cor.2:2011, 6.6.1
 
 
 ## Rule 6.6.1-2
@@ -1257,7 +1257,7 @@ Unknown or not permitted action type
 * Test condition: `N == "NextPage" || N == "PrevPage" || N == "FirstPage" || N == "LastPage"`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF 1.4 Reference, 8.5.3 - Named Actions - Table 8.45
+  * PDF 1.4 Reference, 8.5.3 - Named Actions - Table 8.45
 
 
 ## Rule 6.6.1-3
@@ -1358,7 +1358,7 @@ Some of document information dictionary entries' that have analogous properties 
 * Test condition: `doesInfoMatchXMP`
 * Specification: ISO_19005_1
 * Additional references: 
-** ISO 19005-1:2005/Cor.1:2007/Cor.2:2011, 6.7.3
+  * ISO 19005-1:2005/Cor.1:2007/Cor.2:2011, 6.7.3
 
 
 ## Rule 6.7.5-1
@@ -1403,7 +1403,7 @@ An extension schema object contains fields not defined by the specification
 * Test condition: `containsUndefinedFields == false`
 * Specification: ISO_19005_1
 * Additional references: 
-** ISO 19005-1:2005/Cor.1:2007, 6.7.8
+  * ISO 19005-1:2005/Cor.1:2007, 6.7.8
 
 
 ## Rule 6.7.8-2
@@ -1421,7 +1421,7 @@ Invalid syntax of the extension schema container
 * Test condition: `isValidBag == true && prefix == "pdfaExtension"`
 * Specification: ISO_19005_1
 * Additional references: 
-** ISO 19005-1:2005/Cor.1:2007, 6.7.8
+  * ISO 19005-1:2005/Cor.1:2007, 6.7.8
 
 
 ## Rule 6.7.8-3
@@ -1444,7 +1444,7 @@ Invalid Extension Schema definition
 			(isValueTypeValidSeq == true && (valueTypePrefix == null || valueTypePrefix == "pdfaSchema") )`
 * Specification: ISO_19005_1
 * Additional references: 
-** ISO 19005-1:2005/Cor.1:2007, 6.7.8
+  * ISO 19005-1:2005/Cor.1:2007, 6.7.8
 
 
 ## Rule 6.7.8-4
@@ -1520,7 +1520,7 @@ The metadata stream shall conform to XMP Specification and well formed PDFAExten
 * Test condition: `isSerializationValid`
 * Specification: ISO_19005_1
 * Additional references: 
-** XMP Specification January 2004, 
+  * XMP Specification January 2004, 
 
 
 ## Rule 6.7.9-2
@@ -1611,7 +1611,7 @@ The document catalog dictionary shall include a MarkInfo dictionary whose sole e
 * Test condition: `Marked == true`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF 1.4 Reference, 9.7.1
+  * PDF 1.4 Reference, 9.7.1
 
 
 ## Rule 6.8.3-1
@@ -1628,7 +1628,7 @@ StructTreeRoot entry is not present in the document catalog
 * Test condition: `StructTreeRoot_size == 1`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF 1.4 Reference, 9.6.1
+  * PDF 1.4 Reference, 9.6.1
 
 
 ## Rule 6.8.3-2
@@ -1645,7 +1645,7 @@ Missing or invalid Type entry in the structure element dictionary
 * Test condition: `Type == "StructElem"`
 * Specification: ISO_19005_1
 * Additional references: 
-** PDF 1.4 Reference, 9.6.1
+  * PDF 1.4 Reference, 9.6.1
 
 
 ## Rule 6.9-1
@@ -1689,5 +1689,4 @@ A Form field dictionary contains the AA entry
 * Object type: `PDFormField`
 * Test condition: `AA_size == 0`
 * Specification: ISO_19005_1
-
 
