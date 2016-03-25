@@ -1,0 +1,1836 @@
+# PDF/A-2 and PDF/A-3 validation rules
+## Rule 6.1.2-1
+
+### Description
+
+The file header shall begin at byte zero and shall consist of "%PDF-1.n" followed by a single EOL marker, 
+			where 'n' is a single digit number between 0 (30h) and 7 (37h)
+
+### Error details
+
+File header does not start at byte offset 0 or does not comply with the requirements of PDF/A-2 specification
+
+* Object type: `CosDocument`
+* Test condition: `headerOffset == 0 && /^%PDF-1\.[0-7]$/.test(header)`
+* Specification: ISO_19005_3
+
+## Rule 6.1.2-2
+
+### Description
+
+The aforementioned EOL marker shall be immediately followed by a % (25h) character followed by at least four bytes, each of whose encoded 
+			byte values shall have a decimal value greater than 127
+
+### Error details
+
+Binary comment in the file header is missing or does not comply PDF/A requirements
+
+* Object type: `CosDocument`
+* Test condition: `headerByte1 > 127 && headerByte2 > 127 && headerByte3 > 127 && headerByte4 > 127`
+* Specification: ISO_19005_3
+
+## Rule 6.1.3-1
+
+### Description
+
+The file trailer dictionary shall contain the ID keyword whose value shall be File Identifiers as defined in ISO 32000-1:2008, 14.4
+
+### Error details
+
+Missing ID in the document trailer
+
+* Object type: `CosDocument`
+* Test condition: `lastID != null`
+* Specification: ISO_19005_3
+* Additional references: 
+  * ISO32000-1:2008, 14.4
+
+
+## Rule 6.1.3-2
+
+### Description
+
+The keyword Encrypt shall not be used in the trailer dictionary
+
+### Error details
+
+Encrypt keyword is present in the trailer dictionary
+
+* Object type: `CosTrailer`
+* Test condition: `isEncrypted != true`
+* Specification: ISO_19005_3
+
+## Rule 6.1.3-3
+
+### Description
+
+No data can follow the last end-of-file marker except a single optional end-of-line marker as described in ISO 32000-1:2008, 7.5.5.
+
+### Error details
+
+Data is present after the last end-of-file marker
+
+* Object type: `CosDocument`
+* Test condition: `postEOFDataSize == 0`
+* Specification: ISO_19005_3
+* Additional references: 
+  * ISO32000-1:2008, 7.5.5
+
+
+## Rule 6.1.4-2
+
+### Description
+
+The xref keyword and the cross-reference subsection header shall be separated by a single EOL marker
+
+### Error details
+
+Spacings after the 'xref' keyword iin the cross reference table do not comply PDF/A specification
+
+* Object type: `CosXRef`
+* Test condition: `xrefEOLMarkersComplyPDFA`
+* Specification: ISO_19005_3
+
+## Rule 6.1.6-1
+
+### Description
+
+Hexadecimal strings shall contain an even number of non-white-space characters
+
+### Error details
+
+The number of hexadecimal digits in a hexadecimal string shall always be even
+
+* Object type: `CosString`
+* Test condition: `(isHex != true) || hexCount % 2 == 0`
+* Specification: ISO_19005_3
+
+## Rule 6.1.6-2
+
+### Description
+
+A hexadecimal string is written as a sequence of hexadecimal digits (0–9 and either A–F or a–f)
+
+### Error details
+
+Hexadecimal string contains non-white-space characters outside the range 0 to 9, A to F or a to f
+
+* Object type: `CosString`
+* Test condition: `(isHex != true) || containsOnlyHex`
+* Specification: ISO_19005_3
+
+## Rule 6.1.7-1
+
+### Description
+
+The value of the Length key specified in the stream dictionary shall match the number of bytes in the file following the LINE FEED (0Ah) character
+			after the stream keyword and preceding the EOL marker before the endstream keyword.
+
+### Error details
+
+Actual length of the stream does not match the value of the Length key in the Stream dictionary
+
+* Object type: `CosStream`
+* Test condition: `isLengthCorrect`
+* Specification: ISO_19005_3
+
+## Rule 6.1.7-2
+
+### Description
+
+The stream keyword shall be followed either by a CARRIAGE RETURN (0Dh) and LINE FEED (0Ah) character sequence or by a single LINE FEED (0Ah) 
+			character. The endstream keyword shall be preceded by an EOL marker.
+
+### Error details
+
+Spacings of keywords 'stream' and 'endstream' do not comply PDF/A specification
+
+* Object type: `CosStream`
+* Test condition: `streamKeywordCRLFCompliant && endstreamKeywordEOLCompliant`
+* Specification: ISO_19005_3
+
+## Rule 6.1.7-3
+
+### Description
+
+A stream dictionary shall not contain the F, FFilter, or FDecodeParams keys
+
+### Error details
+
+A stream object dictionary contains one of the F, FFilter, or FDecodeParms keys
+
+* Object type: `CosStream`
+* Test condition: `F == null && FFilter == null && FDecodeParms == null`
+* Specification: ISO_19005_3
+
+## Rule 6.1.7-4
+
+### Description
+
+All standard stream filters listed in ISO 32000-1:2008, 7.4, Table 6 may be used, with the exception of
+                LZWDecode. In addition, the Crypt filter shall not be used unless the value of the Name key in the decode
+                parameters dictionary is Identity. Filters that are not listed in ISO 32000-1:2008, 7.4, Table 6 shall not be
+                used.
+
+### Error details
+
+LZW compression is used
+
+* Object type: `CosFilter`
+* Test condition: `
+                internalRepresentation == "ASCIIHexDecode" ||  internalRepresentation == "ASCII85Decode" ||
+                internalRepresentation == "FlateDecode" ||  internalRepresentation == "RunLengthDecode" ||
+                internalRepresentation == "CCITTFaxDecode" ||  internalRepresentation == "JBIG2Decode" ||
+                internalRepresentation == "DCTDecode" ||  internalRepresentation == "JPXDecode" ||
+                (internalRepresentation == "Crypt" && decodeParms == "Identity")
+            `
+* Specification: ISO_19005_3
+
+## Rule 6.1.8-1
+
+### Description
+
+Font names, names of colourants in Separation and DeviceN colour spaces, and structure type names, after expansion of character sequences escaped with 
+			a NUMBER SIGN (23h), if any, shall be valid UTF-8 character sequences.
+
+### Error details
+
+The name object does not represent a correct Utf8 byte sequence
+
+* Object type: `CosUnicodeName`
+* Test condition: `isValidUtf8 == true`
+* Specification: ISO_19005_3
+* Additional references: 
+  * ISO32000-1:2008, 7.3.5
+
+
+## Rule 6.1.9-1
+
+### Description
+
+The object number and generation number shall be separated by a single white-space character. The generation number and obj keyword shall be 
+			separated by a single white-space character. The object number and endobj keyword shall each be preceded by an EOL marker. The obj and endobj
+			keywords shall each be followed by an EOL marker.
+
+### Error details
+
+Spacings of object number and generation number or keywords 'obj' and 'endobj' do not comply PDF/A specification
+
+* Object type: `CosIndirect`
+* Test condition: `spacingCompliesPDFA`
+* Specification: ISO_19005_3
+
+## Rule 6.1.10-1
+
+### Description
+
+The value of the F key in the Inline Image dictionary shall not be LZW, LZWDecode, Crypt, a value not listed in ISO 32000-1:2008, Table 6, 
+			or an array containing any such value.
+
+### Error details
+
+Inline image uses LZW, Crypt or one of the unknown filters
+
+* Object type: `CosIIFilter`
+* Test condition: `
+                internalRepresentation == "ASCIIHexDecode" ||  internalRepresentation == "ASCII85Decode" ||
+                internalRepresentation == "FlateDecode" ||  internalRepresentation == "RunLengthDecode" ||
+                internalRepresentation == "CCITTFaxDecode" || internalRepresentation == "DCTDecode" ||
+                internalRepresentation == "AHx" || internalRepresentation == "A85" ||
+                internalRepresentation == "Fl" || internalRepresentation == "RL" ||
+                internalRepresentation == "CCF" || internalRepresentation == "DCT"
+            `
+* Specification: ISO_19005_3
+
+## Rule 6.1.13-1
+
+### Description
+
+A conforming file shall not contain any integer greater than 2147483647. A conforming file shall not contain any integer less than -2147483648.
+
+### Error details
+
+Integer value out of range
+
+* Object type: `CosInteger`
+* Test condition: `(intValue <= 2147483647) && (intValue >= -2147483648)`
+* Specification: ISO_19005_3
+
+## Rule 6.1.13-2
+
+### Description
+
+A conforming file shall not contain any real number outside the range of +/-3.403 x 10^38
+
+### Error details
+
+Real value out of range
+
+* Object type: `CosReal`
+* Test condition: `(realValue >= -3.403e+38) && (realValue <= 3.403e+38)`
+* Specification: ISO_19005_3
+
+## Rule 6.1.13-3
+
+### Description
+
+A conforming file shall not contain any string longer than 32767 bytes.
+
+### Error details
+
+Maximum length of a String (32767) exceeded
+
+* Object type: `CosString`
+* Test condition: `value.length() < 32767`
+* Specification: ISO_19005_3
+
+## Rule 6.1.13-4
+
+### Description
+
+A conforming file shall not contain any name longer than 127 bytes.
+
+### Error details
+
+Maximum length of a Name (127) exceeded
+
+* Object type: `CosName`
+* Test condition: `internalRepresentation.length() <= 127`
+* Specification: ISO_19005_3
+
+## Rule 6.1.13-5
+
+### Description
+
+A conforming file shall not contain any real number closer to zero than +/-1.175 x 10^(-38).
+
+### Error details
+
+Non-zero real value is too close to 0.0
+
+* Object type: `CosReal`
+* Test condition: `realValue == 0.0 || (realValue <= -1.175e-38) || (realValue >= 1.175e-38)`
+* Specification: ISO_19005_3
+
+## Rule 6.1.13-7
+
+### Description
+
+A conforming file shall not contain more than 8388607 indirect objects
+
+### Error details
+
+Maximum number of indirect objects (8,388,607) in a PDF file exceeded
+
+* Object type: `CosDocument`
+* Test condition: `nrIndirects <= 8388607`
+* Specification: ISO_19005_3
+
+## Rule 6.1.13-8
+
+### Description
+
+A conforming file shall not nest q/Q pairs by more than 28 nesting levels
+
+### Error details
+
+Maximum depth of graphics state nesting (q and Q operators) is exceeded
+
+* Object type: `Op_q_gsave`
+* Test condition: `nestingLevel <= 28`
+* Specification: ISO_19005_3
+
+## Rule 6.1.13-9
+
+### Description
+
+A conforming file shall not contain a DeviceN colour space with more than 32 colourants.
+
+### Error details
+
+Maximum number of DeviceN components (32) is exceeded
+
+* Object type: `PDDeviceN`
+* Test condition: `nrComponents <= 32`
+* Specification: ISO_19005_3
+
+## Rule 6.1.13-10
+
+### Description
+
+A conforming file shall not contain a CID value greater than 65535.
+
+### Error details
+
+Maximum value of a CID (65535) is exceeded
+
+* Object type: `CIDGlyph`
+* Test condition: `CID <= 65535`
+* Specification: ISO_19005_3
+
+## Rule 6.1.13-11
+
+### Description
+
+The size of any of the page boundaries described in ISO 32000-1:2008, 14.11.2 shall not be less than 3 units
+			in either direction, nor shall it be greater than 14 400 units in either direction.
+
+### Error details
+
+One of the bage boundaries is out of range (3-14400) in one of the directions
+
+* Object type: `CosBBox`
+* Test condition: `top - bottom >= 3 && top - bottom <= 14400 && right - left >= 3 && right - left <= 14400`
+* Specification: ISO_19005_3
+
+## Rule 6.2.2-1
+
+### Description
+
+Content streams shall not contain any operators not defined in ISO 32000-1 even if such operators are bracketed 
+			by the BX/EX compatibility operators.
+
+### Error details
+
+A content stream contains an operator not defined in ISO 32000-1
+
+* Object type: `Op_Undefined`
+* Test condition: `false`
+* Specification: ISO_19005_3
+
+## Rule 6.2.2-2
+
+### Description
+
+A content stream that references other objects, such as images and fonts that are necessary to fully render or
+			process the stream, shall have an explicitly associated Resources dictionary as described in ISO 32000-1:2008, 7.8.3.
+
+### Error details
+
+A content stream references a named resource that is not defined in an explicitly associated Resources dictionary
+
+* Object type: `PDResource`
+* Test condition: `isInherited == false`
+* Specification: ISO_19005_3
+* Additional references: 
+  * ISO 32000-1:2008, 7.8.3
+
+
+## Rule 6.2.3-1
+
+### Description
+
+The profile stream that is the value of the DestOutputProfile key shall either be an output profile (Device Class = "prtr") or a monitor profile 
+			(Device Class = "mntr"). The profiles shall have a colour space of either "GRAY", "RGB", or "CMYK".
+
+### Error details
+
+The embedded PDF/A Output Intent colour profile has invalid header
+
+* Object type: `ICCOutputProfile`
+* Test condition: `(deviceClass == "prtr" || deviceClass == "mntr") && (colorSpace == "RGB " || colorSpace == "CMYK" || colorSpace == "GRAY") && version < 5.0`
+* Specification: ISO_19005_3
+* Additional references: 
+  * ISO32000-1:2008, 14.11.5
+
+
+## Rule 6.2.3-2
+
+### Description
+
+If a file's OutputIntents array contains more than one entry, as might be the case where a file is compliant
+			with this part of ISO 19005 and at the same time with PDF/X-4 or PDF/E-1, then all entries that contain a
+			DestOutputProfile key shall have as the value of that key the same indirect object, which shall be a valid ICC
+			profile stream.
+
+### Error details
+
+File's OutputIntents array contains output intent dictionaries with non-matching destination output profiles
+
+* Object type: `PDOutputIntent`
+* Test condition: `destOutputProfileIndirect == null || gOutputProfileIndirect == null || destOutputProfileIndirect == gOutputProfileIndirect`
+* Specification: ISO_19005_3
+
+## Rule 6.2.3-3
+
+### Description
+
+In addition, the DestOutputProfileRef key, as defined in ISO 15930-7:2010, Annex A, shall not be present in any PDF/X OutputIntent.
+
+### Error details
+
+The output intent dictionary contains forbidden entry DestOutputProfileRef
+
+* Object type: `PDOutputIntent`
+* Test condition: `DestOutputProfileRef_size == 0`
+* Specification: ISO_19005_3
+* Additional references: 
+  * ISO15930-7:2010, Annex A
+
+
+## Rule 6.2.4-1
+
+### Description
+
+The profile that forms the stream of an ICCBased colour space shall conform to ICC.1:1998-09, ICC.1:2001-12, ICC.1:2003-09 or ISO 15076-1.
+
+### Error details
+
+The embedded ICC profile is either invalid or does not satisfy PDF 1.7 requirements
+
+* Object type: `ICCInputProfile`
+* Test condition: `(deviceClass == "prtr" || deviceClass == "mntr" || deviceClass == "scnr" || deviceClass == "spac") && 
+			(colorSpace == "RGB " || colorSpace == "CMYK" || colorSpace == "GRAY" || colorSpace == "LAB ") && version < 5.0`
+* Specification: ISO_19005_3
+* Additional references: 
+  * ISO 32000-1:2008, 8.6.5.5
+
+
+## Rule 6.2.4-2
+
+### Description
+
+DeviceRGB shall only be used if a device independent DefaultRGB colour space has been set when the DeviceRGB colour space is used,
+			or if the file has a PDF/A OutputIntent that contains an RGB destination profile.
+
+### Error details
+
+DeviceRGB colour space is used without RGB output intent profile
+
+* Object type: `PDDeviceRGB`
+* Test condition: `gOutputCS != null && gOutputCS == "RGB "`
+* Specification: ISO_19005_3
+
+## Rule 6.2.4-3
+
+### Description
+
+DeviceCMYK shall only be used if a device independent DefaultCMYK colour space has been set or if a DeviceN-based DefaultCMYK colour space
+			has been set when the DeviceCMYK colour space is used or the file has a PDF/A OutputIntent that contains a CMYK destination profile.
+
+### Error details
+
+DeviceCMYK colour space is used without CMYK output intent profile
+
+* Object type: `PDDeviceCMYK`
+* Test condition: `gOutputCS != null && gOutputCS == "CMYK"`
+* Specification: ISO_19005_3
+
+## Rule 6.2.4-4
+
+### Description
+
+DeviceGray shall only be used if a device independent DefaultGray colour space has been set when the DeviceGray colour space is used,
+			or if a PDF/A OutputIntent is present.
+
+### Error details
+
+DeviceGray colour space is used without output intent profile
+
+* Object type: `PDDeviceGray`
+* Test condition: `gOutputCS != null`
+* Specification: ISO_19005_3
+
+## Rule 6.2.4-5
+
+### Description
+
+For any spot colour used in a DeviceN or NChannel colour space, an entry in the Colorants dictionary shall be present.
+
+### Error details
+
+A colorant of the DeviceN color space is not defined in the Colorants dictionary
+
+* Object type: `PDDeviceN`
+* Test condition: `areColorantsPresent == true`
+* Specification: ISO_19005_3
+* Additional references: 
+  * ISO32000-1:2008, 8.6.6.5, Table 71
+
+
+## Rule 6.2.4-6
+
+### Description
+
+All Separation arrays within a single PDF/A-2 file (including those in Colorants dictionaries) that have the
+			same name shall have the same tintTransform and alternateSpace. In evaluating equivalence, the PDF
+			objects shall be compared, rather than the computational result of the use of those PDF objects. Compression
+			and whether or not an object is direct or indirect shall be ignored.
+
+### Error details
+
+Several occurrances of a Separation colour space with the same name are not consistent
+
+* Object type: `PDSeparation`
+* Test condition: `areTintAndAlternateConsistent == true`
+* Specification: ISO_19005_3
+
+## Rule 6.2.5-1
+
+### Description
+
+An ExtGState dictionary shall not contain the TR key
+
+### Error details
+
+An ExtGState dictionary contains the TR key
+
+* Object type: `PDExtGState`
+* Test condition: `TR == null`
+* Specification: ISO_19005_3
+
+## Rule 6.2.5-2
+
+### Description
+
+An ExtGState dictionary shall not contain the TR2 key with a value other than Default
+
+### Error details
+
+An ExtGState dictionary contains the TR2 key with a value other than Default
+
+* Object type: `PDExtGState`
+* Test condition: `TR2 == null || TR2 == "Default"`
+* Specification: ISO_19005_3
+
+## Rule 6.2.5-3
+
+### Description
+
+An ExtGState dictionary shall not contain the HTP key
+
+### Error details
+
+An ExtGState dictionary contains the HTP key
+
+* Object type: `PDExtGState`
+* Test condition: `HTP_size == 0`
+* Specification: ISO_19005_3
+
+## Rule 6.2.5-4
+
+### Description
+
+All halftones in a conforming PDF/A-2 file shall have the value 1 or 5 for the HalftoneType key.
+
+### Error details
+
+A Halftone has type other than 1 or 5
+
+* Object type: `PDHalftone`
+* Test condition: `HalftoneType != null && (HalftoneType == 1 || HalftoneType == 5)`
+* Specification: ISO_19005_3
+
+## Rule 6.2.5-5
+
+### Description
+
+Halftones in a conforming PDF/A-2 file shall not contain a HalftoneName key.
+
+### Error details
+
+A Halftone dictionary contains the HalftoneName key
+
+* Object type: `PDHalftone`
+* Test condition: `HalftoneName == null`
+* Specification: ISO_19005_3
+
+## Rule 6.2.6-1
+
+### Description
+
+Where a rendering intent is specified, its value shall be one of the four values defined in ISO 32000-1:2008,
+			Table 70: RelativeColorimetric, AbsoluteColorimetric, Perceptual or Saturation.
+
+### Error details
+
+A rendering intent with non-standard value is used
+
+* Object type: `CosRenderingIntent`
+* Test condition: `internalRepresentation == "RelativeColorimetric" || internalRepresentation == "AbsoluteColorimetric" || internalRepresentation == "Perceptual" || internalRepresentation == "Saturation"`
+* Specification: ISO_19005_3
+
+## Rule 6.2.8-1
+
+### Description
+
+An Image dictionary shall not contain the Alternates key
+
+### Error details
+
+Alternates key is present in the Image dictionary(
+
+* Object type: `PDXImage`
+* Test condition: `Alternates_size == 0`
+* Specification: ISO_19005_3
+
+## Rule 6.2.8-2
+
+### Description
+
+An Image dictionary shall not contain the OPI key
+
+### Error details
+
+OPI key is present in the XObject dictionary(
+
+* Object type: `PDXImage`
+* Test condition: `OPI_size == 0`
+* Specification: ISO_19005_3
+
+## Rule 6.2.8-3
+
+### Description
+
+If an Image dictionary contains the Interpolate key, its value shall be false. 
+			For an inline image, the I key shall have a value of false.
+
+### Error details
+
+The value of the Interpolate key in the Image dictionary is true
+
+* Object type: `PDXImage`
+* Test condition: `Interpolate == false`
+* Specification: ISO_19005_3
+
+## Rule 6.2.8.3-1
+
+### Description
+
+The number of colour channels in the JPEG2000 data shall be 1, 3 or 4.
+
+### Error details
+
+JPEG2000 image has number of colour channels different from 1, 3 or 4.
+
+* Object type: `JPEG2000`
+* Test condition: `nrColorChannels == 1 || nrColorChannels == 3 || nrColorChannels == 4`
+* Specification: ISO_19005_3
+
+## Rule 6.2.8.3-2
+
+### Description
+
+If the number of colour space specifications in the JPEG2000 data is greater than 1, there shall be exactly one colour space 
+			specification that has the value 0x01 in the APPROX field.
+
+### Error details
+
+The JPEG2000 image contains more than one colour specification with the best colour fidelity (value 0x01 in the APPROX field).
+
+* Object type: `JPEG2000`
+* Test condition: `nrColorSpaceSpecs == 1 || nrColorSpacesWithApproxField == 1`
+* Specification: ISO_19005_3
+
+## Rule 6.2.8.3-3
+
+### Description
+
+The value of the METH entry in its 'colr' box shall be 0x01, 0x02 or 0x03. A conforming reader shall use only
+			that colour space and shall ignore all other colour space specifications.
+
+### Error details
+
+Colour specification of the JPEG2000 image has specification method.
+
+* Object type: `JPEG2000`
+* Test condition: `colrMethod == 1 || colrMethod == 2 || colrMethod == 3`
+* Specification: ISO_19005_3
+
+## Rule 6.2.8.3-4
+
+### Description
+
+JPEG2000 enumerated colour space 19 (CIEJab) shall not be used.
+
+### Error details
+
+JPEG2000 image uses enumerated colour space 19 (CIEJab), which is not allowed in PDF/A
+
+* Object type: `JPEG2000`
+* Test condition: `colrEnumCS == null || colrEnumCS != 19`
+* Specification: ISO_19005_3
+
+## Rule 6.2.8.3-5
+
+### Description
+
+The bit-depth of the JPEG2000 data shall have a value in the range 1 to 38. All colour channels in the JPEG2000 data shall have the same bit-depth.
+
+### Error details
+
+JPEG2000 image has invalid bit-depth parameters
+
+* Object type: `JPEG2000`
+* Test condition: `bpccBoxPresent == false && (bitDepth >= 1 && bitDepth <= 38) `
+* Specification: ISO_19005_3
+
+## Rule 6.2.9-1
+
+### Description
+
+A form XObject dictionary shall not contain any of the following: - the OPI key; - the Subtype2 key with a value of PS; - the PS key.
+
+### Error details
+
+The form XObject dictionary contains a PS key, or a Subtype2 key with value PS, or an OPI key
+
+* Object type: `PDXForm`
+* Test condition: `(Subtype2 == null || Subtype2 != "PS") && PS_size == 0 && OPI_size == 0`
+* Specification: ISO_19005_3
+
+## Rule 6.2.9-2
+
+### Description
+
+A conforming file shall not contain any reference XObjects
+
+### Error details
+
+The document contains a reference XObject (Ref key in the form XObject dictionary)
+
+* Object type: `PDXForm`
+* Test condition: `Ref_size == 0`
+* Specification: ISO_19005_3
+
+## Rule 6.2.9-3
+
+### Description
+
+A conforming file shall not contain any PostScript XObjects
+
+### Error details
+
+The document contains a PostScript XObject
+
+* Object type: `PDXObject`
+* Test condition: `Subtype != "PS"`
+* Specification: ISO_19005_3
+
+## Rule 6.2.10-1
+
+### Description
+
+Only blend modes that are specified in ISO 32000-1:2008 shall be used for the value of the BM key in an extended graphic state dictionary.
+
+### Error details
+
+The document uses the blend mode not defined in ISO 32000-1:2008
+
+* Object type: `PDExtGState`
+* Test condition: `BM == null || BM == "Normal" || BM == "Compatible" || BM == "Multiply" || BM == "Screen" || BM == "Overlay" || BM == "Darken" ||
+			BM == "Lighten" || BM == "ColorDodge" || BM == "ColorBurn" || BM == "HardLight" || BM == "SoftLight" || BM == "Difference" || BM == "Exclusion" ||
+			BM == "Hue" || BM == "Saturation" || BM == "Color" || BM == "Limunosity"`
+* Specification: ISO_19005_3
+* Additional references: 
+  * ISO32000-1:2008, 11.3.5, Tables 136-137
+
+
+## Rule 6.2.11.2-1
+
+### Description
+
+All fonts and font programs used in a conforming file, regardless of rendering mode usage, shall conform to
+			the provisions in ISO 32000-1:2008, 9.6 and 9.7, as well as to the font specifications referenced by these provisions.
+			Type - name - (Required) The type of PDF object that this dictionary describes; must be Font for a font dictionary
+
+### Error details
+
+A Font dictionary has missing or invalid Type entry
+
+* Object type: `PDFont`
+* Test condition: `Type == "Font"`
+* Specification: ISO_19005_3
+* Additional references: 
+  * ISO32000-1:2008, 9.6.2.1, Table 111
+
+  * ISO32000-1:2008, 9.6.5, Table 112
+
+  * ISO32000-1:2008, 9.7.4.1, Table 117
+
+  * ISO32000-1:2008, 9.7.6.1, Table 121
+
+
+## Rule 6.2.11.2-2
+
+### Description
+
+All fonts and font programs used in a conforming file, regardless of rendering mode usage, shall conform to the provisions
+			in ISO 32000-1:2008, 9.6 and 9.7, as well as to the font specifications referenced by these provisions.
+			Subtype - name - (Required) The type of font; must be "Type1" for Type 1 fonts, "MMType1" for multiple master fonts, "TrueType" for TrueType fonts
+			"Type3" for Type 3 fonts, "Type0" for Type 0 fonts and "CIDFontType0" or "CIDFontType2" for CID fonts
+
+### Error details
+
+A Font dictionary has missing or invalid Subtype entry
+
+* Object type: `PDFont`
+* Test condition: `Subtype == "Type1" || Subtype == "MMType1" || Subtype == "TrueType" || Subtype == "Type3" || Subtype == "Type0" 
+			|| Subtype == "CIDFontType0" || Subtype == "CIDFontType2"`
+* Specification: ISO_19005_3
+* Additional references: 
+  * ISO32000-1:2008, 9.6.2.1, Table 111
+
+  * ISO32000-1:2008, 9.6.2.3
+
+  * ISO32000-1:2008, 9.6.3
+
+  * ISO32000-1:2008, 9.6.5, Table 112
+
+  * ISO32000-1:2008, 9.7.4.1, Table 117
+
+  * ISO32000-1:2008, 9.7.6.1, Table 121
+
+
+## Rule 6.2.11.2-3
+
+### Description
+
+All fonts and font programs used in a conforming file, regardless of rendering mode usage, shall conform to the provisions
+			in ISO 32000-1:2008, 9.6 and 9.7, as well as to the font specifications referenced by these provisions. 
+			BaseFont - name - (Required) The PostScript name of the font
+
+### Error details
+
+A BaseFont entry is missing or has invalid type
+
+* Object type: `PDFont`
+* Test condition: `Subtype == "Type3" || fontName != null`
+* Specification: ISO_19005_3
+* Additional references: 
+  * ISO32000-1:2008, 9.6.2.1, Table 111
+
+  * ISO32000-1:2008, 9.7.4.1, Table 117
+
+  * ISO32000-1:2008, 9.7.6.1, Table 121
+
+
+## Rule 6.2.11.2-4
+
+### Description
+
+All fonts and font programs used in a conforming file, regardless of rendering mode usage, shall conform to the provisions
+			in ISO 32000-1:2008, 9.6 and 9.7, as well as to the font specifications referenced by these provisions.
+			FirstChar - integer - (Required except for the standard 14 fonts) The first character code defined in the font's Widths array
+
+### Error details
+
+A non-standard simple font dictionary has missing or invalid FirstChar entry
+
+* Object type: `PDSimpleFont`
+* Test condition: `isStandard == true || FirstChar != null`
+* Specification: ISO_19005_3
+* Additional references: 
+  * ISO32000-1:2008, 9.6.2.1, Table 111
+
+  * ISO32000-1:2008, 9.6.5, Table 112
+
+
+## Rule 6.2.11.2-5
+
+### Description
+
+All fonts and font programs used in a conforming file, regardless of rendering mode usage, shall conform to the provisions
+			in ISO 32000-1:2008, 9.6 and 9.7, as well as to the font specifications referenced by these provisions.
+			FirstChar - integer - (Required except for the standard 14 fonts) The first character code defined in the font's Widths array
+
+### Error details
+
+A non-standard simple font dictionary has missing or invalid LastChar entry
+
+* Object type: `PDSimpleFont`
+* Test condition: `isStandard == true || LastChar != null`
+* Specification: ISO_19005_3
+* Additional references: 
+  * ISO32000-1:2008, 9.6.2.1, Table 111
+
+  * ISO32000-1:2008, 9.6.5, Table 112
+
+
+## Rule 6.2.11.2-6
+
+### Description
+
+All fonts and font programs used in a conforming file, regardless of rendering mode usage, shall conform to the provisions
+			in ISO 32000-1:2008, 9.6 and 9.7, as well as to the font specifications referenced by these provisions.
+			Widths - array - (Required except for the standard 14 fonts; indirect reference preferred) An array of (LastChar − FirstChar + 1) widths
+
+### Error details
+
+Widths array is missing or has invalid size
+
+* Object type: `PDSimpleFont`
+* Test condition: `isStandard == true || (Widths_size != null && Widths_size == LastChar - FirstChar + 1)`
+* Specification: ISO_19005_3
+* Additional references: 
+  * ISO32000-1:2008, 9.6.2.1, Table 111
+
+  * ISO32000-1:2008, 9.6.5, Table 112
+
+
+## Rule 6.2.11.3-1
+
+### Description
+
+For any given composite (Type 0) font within a conforming file, the CIDSystemInfo entry in its CIDFont dictionary and its Encoding dictionary 
+			shall have the following relationship: 
+			- If the Encoding key in the Type 0 font dictionary is Identity-H or Identity-V, any values of Registry, Ordering, 
+			and Supplement may be used in the CIDSystemInfo entry of the CIDFont. 
+			- Otherwise, the corresponding Registry and Ordering strings in both CIDSystemInfo dictionaries shall be identical, and the value of the Supplement key in 
+			the CIDSystemInfo dictionary of the CIDFont shall be greater than or equal to the Supplement key in the CIDSystemInfo dictionary of the CMap.
+
+### Error details
+
+CiDSystemInfo entries the CIDFont and CMap dictionaries of a Type 0 font are not compatible
+
+* Object type: `PDType0Font`
+* Test condition: `cmapName == "Identity-H" || cmapName == "Identity-V" || (areRegistryOrderingCompatible == true && isSupplementCompatible == true)`
+* Specification: ISO_19005_3
+
+## Rule 6.2.11.3-2
+
+### Description
+
+ISO 32000-1:2008, 9.7.4, Table 117 requires that all embedded Type 2 CIDFonts in the CIDFont dictionary shall contain a 
+			CIDToGIDMap entry that shall be a stream mapping from CIDs to glyph indices or the name Identity, as described in ISO 32000-1:2008, 9.7.4, Table 117.
+
+### Error details
+
+A Type 2 CIDFont dictionary has missing or invalid CIDToGIDMap entry
+
+* Object type: `PDCIDFont`
+* Test condition: `Subtype != "CIDFontType2" || CIDToGIDMap != null`
+* Specification: ISO_19005_3
+* Additional references: 
+  * ISO32000-1:2008, 9.7.4, Table 117
+
+
+## Rule 6.2.11.3-3
+
+### Description
+
+All CMaps used within a PDF/A-2 file, except those listed in ISO 32000-1:2008, 9.7.5.2, Table 118, shall be embedded in that file as described 
+			in ISO 32000-1:2008, 9.7.5.
+
+### Error details
+
+A non-standard CMap is not embedded
+
+* Object type: `PDCMap`
+* Test condition: `CMapName == "Identity-H" || CMapName == "Identity-V" || CMapName == "GB-EUC-H" || CMapName == "GB-EUC-V" ||
+			CMapName == "GBpc-EUC-H" || CMapName == "GBpc-EUC-V" || CMapName == "GBK-EUC-H" || CMapName == "GBK-EUC-V" ||
+			CMapName == "GBKp-EUC-H" || CMapName == "GBKp-EUC-V" || CMapName == "GBK2K-EUC-H" || CMapName == "GBK2K-EUC-V" ||
+			CMapName == "UniGB-UCS2-H" || CMapName == "UniGB-UCS2-V" || CMapName == "UniGB-UFT16-H" || CMapName == "UniGB-UFT16-V" ||
+			CMapName == "B5pc-H" || CMapName == "B5pc-V" || CMapName == "HKscs-B5-H" || CMapName == "HKscs-B5-V" ||
+			CMapName == "ETen-B5-H" || CMapName == "ETen-B5-V" || CMapName == "ETenms-B5-H" || CMapName == "ETenms-B5-V" ||
+			CMapName == "CNS-EUC-H" || CMapName == "CNS-EUC-V" || CMapName == "UniCNS-UCS2-H" || CMapName == "UniCNS-UCS2-V" ||
+			CMapName == "UniCNS-UFT16-H" || CMapName == "UniCNS-UTF16-V" || CMapName == "83pv-RKSJ-H" || CMapName == "90ms-RKSJ-H" ||
+			CMapName == "90ms-RKSJ-V" || CMapName == "90msp-RKSJ-H" || CMapName == "90msp-RKSJ-V" || CMapName == "90pv-RKSJ-H" ||
+			CMapName == "Add-RKSJ-H" || CMapName == "Add-RKSJ-V" || CMapName == "EUC-H" || CMapName == "EUC-V" ||
+			CMapName == "Ext-RKSJ-H" || CMapName == "Ext-RKSJ-V" || CMapName == "H" || CMapName == "V" ||
+			CMapName == "UniJIS-UCS2-H" || CMapName == "UniJIS-UCS2-V" || CMapName == "UniJIS-UCS2-HW-H" || CMapName == "UniJIS-UCS2-HW-V" ||
+			CMapName == "UniJIS-UTF16-H" || CMapName == "UniJIS-UTF16-V" || CMapName == "KSC-EUC-H" || CMapName == "KSC-EUC-V" ||
+			CMapName == "KSCms-UHC-H" || CMapName == "KSCms-UHC-V" || CMapName == "KSCms-UHC-HW-H" || CMapName == "KSCms-UHC-HW-V" ||
+			CMapName == "KSCpc-EUC-H" || CMapName == "UniKS-UCS2-H" || CMapName == "UniKS-UCS2-V" || CMapName == "UniKS-UTF16-H" || CMapName == "UniKS-UTF16-V" ||
+			embeddedFile_size == 1`
+* Specification: ISO_19005_3
+* Additional references: 
+  * ISO32000-1:2008, 9.7.5.2, Table 118
+
+
+## Rule 6.2.11.3-4
+
+### Description
+
+For those CMaps that are embedded, the integer value of the WMode entry in the CMap dictionary shall be identical to the WMode value
+			in the embedded CMap stream.
+
+### Error details
+
+WMode entry in the embedded CMap and in the CMap dictionary are not identical
+
+* Object type: `CMapFile`
+* Test condition: `WMode == dictWMode`
+* Specification: ISO_19005_3
+
+## Rule 6.2.11.4-1
+
+### Description
+
+The font programs for all fonts used for rendering within a conforming file shall be embedded within that file, as defined in ISO 32000-1:2008, 9.9.
+
+### Error details
+
+The font program is not embedded
+
+* Object type: `PDFont`
+* Test condition: `Subtype == "Type3" || Subtype == "Type0" || fontFile_size == 1`
+* Specification: ISO_19005_3
+* Additional references: 
+  * ISO32000-1:2008, 9.9
+
+
+## Rule 6.2.11.4-2
+
+### Description
+
+Embedded fonts shall define all glyphs referenced for rendering within the conforming file.
+
+### Error details
+
+Not all glyphs referenced for rendering are present in the embedded font program
+
+* Object type: `Glyph`
+* Test condition: `isGlyphPresent == true`
+* Specification: ISO_19005_3
+
+## Rule 6.2.11.4-3
+
+### Description
+
+If the FontDescriptor dictionary of an embedded Type 1 font contains a CharSet string, then it shall list the character names of all glyphs
+			present in the font program, regardless of whether a glyph in the font is referenced or used by the PDF or not.
+
+### Error details
+
+A CharSet entry in the Descriptor dictionary of a Type1 font incorrectly lists glyphs present in the font program
+
+* Object type: `PDType1Font`
+* Test condition: `CharSet == null || charSetListsAllGlyphs == true`
+* Specification: ISO_19005_3
+
+## Rule 6.2.11.4-4
+
+### Description
+
+If the FontDescriptor dictionary of an embedded CID font contains a CIDSet stream, then it shall identify all CIDs which are present in the font program,
+			regardless of whether a CID in the font is referenced or used by the PDF or not.
+
+### Error details
+
+A CID Font subset does not define CIDSet entry in its Descriptor dictionary
+
+* Object type: `PDCIDFont`
+* Test condition: `CIDSet_size == 0 || cidSetListsAllGlyphs == true`
+* Specification: ISO_19005_3
+
+## Rule 6.2.11.5-1
+
+### Description
+
+For every font embedded in a conforming file and used for rendering, the glyph width information in the font dictionary and in the embedded 
+			font program shall be consistent.
+
+### Error details
+
+Glyph width information in the embedded font program is not consistent with the Widths entry of the font dictionary
+
+* Object type: `Glyph`
+* Test condition: `isWidthConsistent == true`
+* Specification: ISO_19005_3
+
+## Rule 6.2.11.6-1
+
+### Description
+
+For all non-symbolic TrueType fonts used for rendering, the embedded TrueType font program shall contain one or several non-symbolic 
+			cmap entries such that all necessary glyph lookups can be carried out.
+
+### Error details
+
+The embedded font program for a non-symbolic TrueType font does not contain any cmap subtables
+
+* Object type: `TrueTypeFontProgram`
+* Test condition: `isSymbolic == true || nrCmaps >= 1`
+* Specification: ISO_19005_3
+
+## Rule 6.2.11.6-2
+
+### Description
+
+No non-symbolic TrueType font shall define a Differences array unless all of the glyph names in
+			the Differences array are listed in the Adobe Glyph List and the embedded font program contains at least the
+			Microsoft Unicode (3,1 – Platform ID=3, Encoding ID=1) encoding in the 'cmap' table.
+
+### Error details
+
+A non-symbolic TrueType font has encoding different from MacRomanEncoding or WinAnsiEncoding, or 
+				the glyphs in the Differences array can not be mapped to the embedded font glyphs via the Adobe Glyph List
+
+* Object type: `PDTrueTypeFont`
+* Test condition: `isSymbolic == true || (Encoding == "MacRomanEncoding" || Encoding == "WinAnsiEncoding") || 
+				(Encoding == "Custom" && differencesAreUnicodeCompliant == true)`
+* Specification: ISO_19005_3
+
+## Rule 6.2.11.6-3
+
+### Description
+
+Symbolic TrueType fonts shall not contain an Encoding entry in the font dictionary
+
+### Error details
+
+A symbolic TrueType font specifies an Encoding entry in its dictionary
+
+* Object type: `PDTrueTypeFont`
+* Test condition: `isSymbolic == false || Encoding == null`
+* Specification: ISO_19005_3
+
+## Rule 6.2.11.6-4
+
+### Description
+
+Symbolic TrueType fonts shall not contain an Encoding entry in the font dictionary, and the 'cmap' table in the embedded font program
+			shall either contain exactly one encoding or it shall contain, at least, the Microsoft Symbol (3,0 – Platform ID=3, Encoding ID=0) encoding.
+
+### Error details
+
+The embedded font program for a symbolic TrueType font contains more than one cmap subtable
+
+* Object type: `TrueTypeFontProgram`
+* Test condition: `isSymbolic == false || nrCmaps == 1 || cmap30Present == true`
+* Specification: ISO_19005_3
+
+## Rule 6.2.11.8-1
+
+### Description
+
+A PDF/A-2 compliant document shall not contain a reference to the .notdef glyph from any of the text showing
+			operators, regardless of text rendering mode, in any content stream.
+
+### Error details
+
+The document contains a reference to the .notdef glyph
+
+* Object type: `Glyph`
+* Test condition: `name != ".notdef"`
+* Specification: ISO_19005_3
+
+## Rule 6.3.1-1
+
+### Description
+
+Annotation types not defined in ISO 32000-1 shall not be permitted. Additionally, the 3D, Sound, Screen and Movie types shall not be permitted.
+
+### Error details
+
+Unknown or not permitted annotation type
+
+* Object type: `PDAnnot`
+* Test condition: `Subtype == "Text" || Subtype == "Link" || Subtype == "FreeText" || Subtype == "Line" || 
+			Subtype == "Square" || Subtype == "Circle" || Subtype == "Polygon" || Subtype == "PolyLine" ||
+			Subtype == "Highlight" || Subtype == "Underline" ||	Subtype == "Squiggly" || Subtype == "StrikeOut" || 
+			Subtype == "Stamp" || Subtype == "Caret" || Subtype == "Ink" || Subtype == "Popup" || 
+			Subtype == "FileAttachment" || Subtype == "Widget" || Subtype == "PrinterMark" || Subtype == "TrapNet" ||
+			Subtype == "Watermark" || Subtype == "Redact"`
+* Specification: ISO_19005_3
+* Additional references: 
+  * PDF 1.4 Reference, 12.5.6.1, Table 169
+
+
+## Rule 6.3.2-1
+
+### Description
+
+Except for annotation dictionaries whose Subtype value is Popup, all annotation dictionaries shall contain the F key.
+
+### Error details
+
+A dictionary of a non-Popup annotation does not contain F key
+
+* Object type: `PDAnnot`
+* Test condition: `Subtype == "Popup" || F != null`
+* Specification: ISO_19005_3
+
+## Rule 6.3.2-2
+
+### Description
+
+If present, the F key's Print flag bit shall be set to 1 and its Hidden, Invisible, ToggleNoView, and NoView flag bits shall be set to 0.
+
+### Error details
+
+One of the annotation flags Hidden, Invisible, ToggleNoView, or NoView is set to 1, or the Print flag is set to 0
+
+* Object type: `PDAnnot`
+* Test condition: `F == null || ((F & 1) == 0 && (F & 2) == 0 && (F & 4) == 4 && (F & 32) == 0 && (F & 256) == 0)`
+* Specification: ISO_19005_3
+
+## Rule 6.3.2-3
+
+### Description
+
+Text annotations should set the NoZoom and NoRotate flag bits of the F key to 1.
+
+### Error details
+
+Text annotation has one of the flags NoZoom or NoRotate set to 0
+
+* Object type: `PDAnnot`
+* Test condition: `Subtype != "Text" || (F != null && (F & 8) == 8 && (F & 16) == 16)`
+* Specification: ISO_19005_3
+
+## Rule 6.3.3-1
+
+### Description
+
+Every annotation (including those whose Subtype value is Widget, as used for form fields), except for the two cases listed below,
+			shall have at least one appearance dictionary:
+			- annotations where the value of the Rect key consists of an array where value 1 is equal to value 3 and value 2 is equal to value 4;
+			- annotations whose Subtype value is Popup or Link.
+
+### Error details
+
+An annotation does not contain an appearance dictionary
+
+* Object type: `PDAnnot`
+* Test condition: `(width == 0 && height ==0) || Subtype == "Popup" || Subtype == "Link" || AP != null`
+* Specification: ISO_19005_3
+
+## Rule 6.3.3-2
+
+### Description
+
+For all annotation dictionaries containing an AP key, the appearance dictionary that it defines as its value shall
+			contain only the N key. If an annotation dictionary's Subtype key has a value of Widget and its FT key has a
+			value of Btn, the value of the N key shall be an appearance subdictionary, otherwise the value of the N key shall be an appearance stream.
+
+### Error details
+
+Annotation's appearance dictionary contains entries other than N or the N entry has an invalid type
+
+* Object type: `PDAnnot`
+* Test condition: `AP == null || ( AP == "N" && ( ((Subtype != "Widget" || FT != "Btn") && N_type == "Stream")
+			|| (Subtype == "Widget" && FT == "Btn" && N_type == "Dict") ) )`
+* Specification: ISO_19005_3
+
+## Rule 6.4.1-1
+
+### Description
+
+A Widget annotation dictionary or Field dictionary shall not contain the A or AA keys.
+
+### Error details
+
+A Widget annotation contains either A or AA entry
+
+* Object type: `PDAnnot`
+* Test condition: `Subtype != "Widget" || (A_size == 0 && AA_size == 0)`
+* Specification: ISO_19005_3
+
+## Rule 6.4.1-2
+
+### Description
+
+A Widget annotation dictionary or Field dictionary shall not contain the A or AA keys.
+
+### Error details
+
+A Form field dictionary contains the AA entry
+
+* Object type: `PDFormField`
+* Test condition: `AA_size == 0`
+* Specification: ISO_19005_3
+
+## Rule 6.4.1-3
+
+### Description
+
+The NeedAppearances flag of the interactive form dictionary shall either not be present or shall be false.
+
+### Error details
+
+The interactive form dictionary contains the NeedAppearances flag with value true
+
+* Object type: `PDAcroForm`
+* Test condition: `NeedAppearances == null || NeedAppearances == false`
+* Specification: ISO_19005_3
+
+## Rule 6.4.2-1
+
+### Description
+
+The document's interactive form dictionary that forms the value of the AcroForm key in the document's Catalog of a PDF/A-2 file, 
+			if present, shall not contain the XFA key.
+
+### Error details
+
+The interactive form dictionary contains the XFA key
+
+* Object type: `PDAcroForm`
+* Test condition: `XFA_size == 0`
+* Specification: ISO_19005_3
+
+## Rule 6.4.2-2
+
+### Description
+
+A document's Catalog shall not contain the NeedsRendering key.
+
+### Error details
+
+A document's Catalog contains NeedsRendering flag set to true
+
+* Object type: `CosDocument`
+* Test condition: `NeedsRendering == false`
+* Specification: ISO_19005_3
+
+## Rule 6.5.1-1
+
+### Description
+
+The Launch, Sound, Movie, ResetForm, ImportData, Hide, SetOCGState, Rendition, Trans, GoTo3DView and JavaScript actions shall not be permitted. 
+			Additionally, the deprecated set-state and noop actions shall not be permitted.
+
+### Error details
+
+Unknown or not permitted action type
+
+* Object type: `PDAction`
+* Test condition: `S == "GoTo" || S == "GoToR" || S == "GotToE" || S == "Thread" || S == "URI" || S == "Named" || S == "SubmitForm"`
+* Specification: ISO_19005_3
+* Additional references: 
+  * ISO32000-1:2008, 12.6.4.1, Table 198
+
+
+## Rule 6.5.1-2
+
+### Description
+
+Named actions other than NextPage, PrevPage, FirstPage, and LastPage shall not be permitted.
+
+### Error details
+
+Unknown or not permitted named action
+
+* Object type: `PDNamedAction`
+* Test condition: `N == "NextPage" || N == "PrevPage" || N == "FirstPage" || N == "LastPage"`
+* Specification: ISO_19005_3
+* Additional references: 
+  * ISO32000-1:2008, 12.6.4.11, Table 211
+
+
+## Rule 6.5.2-1
+
+### Description
+
+The document's Catalog shall not include an AA entry for an additional-actions dictionary.
+
+### Error details
+
+The document catalog dictionary contains an additional-actions dictionary (AA entry)
+
+* Object type: `PDDocument`
+* Test condition: `AA_size == 0`
+* Specification: ISO_19005_3
+
+## Rule 6.5.2-2
+
+### Description
+
+The Page dictionary shall not include an AA entry for an additional-actions dictionary.
+
+### Error details
+
+The Page dictionary contains an additional-actions dictionary (AA entry)
+
+* Object type: `PDPage`
+* Test condition: `AA_size == 0`
+* Specification: ISO_19005_3
+
+## Rule 6.6.2.1-1
+
+### Description
+
+The Catalog dictionary of a conforming file shall contain the Metadata key whose value is a metadata stream as defined in ISO 32000-1:2008, 14.3.2.
+
+### Error details
+
+The document catalog dictionary doesn't contain metadata key.
+
+* Object type: `PDDocument`
+* Test condition: `metadata_size == 1`
+* Specification: ISO_19005_3
+* Additional references: 
+  * ISO 32000-1, 14.3.2
+
+
+## Rule 6.6.2.1-2
+
+### Description
+
+The bytes attribute shall not be used in the header of an XMP packet.
+
+### Error details
+
+The XMP Package contains bytes attribute.
+
+* Object type: `XMPPackage`
+* Test condition: `bytes == null`
+* Specification: ISO_19005_3
+
+## Rule 6.6.2.1-3
+
+### Description
+
+The encoding attribute shall not be used in the header of an XMP packet.
+
+### Error details
+
+The XMP Package contains encoding attribute.
+
+* Object type: `XMPPackage`
+* Test condition: `encoding == null`
+* Specification: ISO_19005_3
+
+## Rule 6.6.2.1-4
+
+### Description
+
+All metadata streams present in the PDF shall conform to the XMP Specification. All content of all XMP packets shall be well-formed, 
+			as defined by Extensible Markup Language (XML) 1.0 (Third Edition), 2.1, and the RDF/XML Syntax Specification (Revised).
+
+### Error details
+
+%1
+
+* Object type: `XMPPackage`
+* Test condition: `isSerializationValid`
+* Specification: ISO_19005_3
+* Additional references: 
+  * XMP Specification September 2005, 
+
+  * Extensible Markup Language (XML) 1.0 (Third Edition), 04 February 2004, 2.1
+
+  * RDF/XML Syntax Specification (Revised), 10 February 2004, 
+
+
+## Rule 6.6.2.3-1
+
+### Description
+
+Extension schemas shall be specified using the PDF/A extension schema container schema defined in 6.6.2.3.3. All fields described in each 
+			of the tables in 6.6.2.3.3 shall be present in any extension schema container schema.
+
+### Error details
+
+An extension schema object contains fields not defined by the specification
+
+* Object type: `ExtensionSchemaObject`
+* Test condition: `containsUndefinedFields == false`
+* Specification: ISO_19005_3
+
+## Rule 6.6.2.3-2
+
+### Description
+
+The extension schema container schema uses the namespace URI "http://www.aiim.org/pdfa/ns/extension/". 
+			The required schema namespace prefix is pdfaExtension. pdfaExtension:schemas - Bag Schema - Description of extension schemas
+
+### Error details
+
+Invalid syntax of the extension schema container
+
+* Object type: `ExtensionSchemasContainer`
+* Test condition: `isValidBag == true && prefix == "pdfaExtension"`
+* Specification: ISO_19005_3
+
+## Rule 6.6.2.3-3
+
+### Description
+
+The Schema type is an XMP structure containing the definition of an extension schema. The field namespace URI is "http://www.aiim.org/pdfa/ns/schema#". 
+			The required field namespace prefix is pdfaSchema. The Schema type includes the following fields: pdfaSchema:schema (Text), pdfaSchema:namespaceURI (URI), pdfaSchema:prefix (Text), 
+			pdfaSchema:property (Seq Property), pdfaSchema:valueType (Seq ValueType).
+
+### Error details
+
+Invalid Extension Schema definition
+
+* Object type: `ExtensionSchemaDefinition`
+* Test condition: `(isSchemaValidText == true && (schemaPrefix == null || schemaPrefix == "pdfaSchema") ) && 
+			(isNamespaceURIValidURI == true && ( (ExtensionSchemaProperties_size == 0 && namespaceURIPrefix == null) || namespaceURIPrefix == "pdfaSchema" ) ) &&
+			(isPrefixValidText == true && (prefixPrefix == null || prefixPrefix == "pdfaSchema") ) &&
+			(isPropertyValidSeq == true && (propertyPrefix == null || propertyPrefix == "pdfaSchema") ) &&
+			(isValueTypeValidSeq == true && (valueTypePrefix == null || valueTypePrefix == "pdfaSchema") )`
+* Specification: ISO_19005_3
+
+## Rule 6.6.2.3-4
+
+### Description
+
+The Property type defined is an XMP structure containing the definition of a schema property. The
+		field namespace URI is "http://www.aiim.org/pdfa/ns/property#". The required field namespace prefix is
+		pdfaProperty. The Property type includes the following fields: pdfaProperty:name (Text), pdfaProperty:valueType (Open Choice of Text), 
+		pdfaProperty:category (Closed Choice of Text), pdfaProperty:description (Text).
+
+### Error details
+
+Invalid extension schema Property type definition
+
+* Object type: `ExtensionSchemaProperty`
+* Test condition: `(isNameValidText == true && namePrefix == "pdfaProperty" ) && 
+			(isValueTypeValidText == true && isValueTypeDefined == true && valueTypePrefix == "pdfaProperty" ) &&
+			(isCategoryValidText == true && (category == "external" || category == "internal") && categoryPrefix == "pdfaProperty") &&
+			(isDescriptionValidText == true && descriptionPrefix == "pdfaProperty" )`
+* Specification: ISO_19005_3
+
+## Rule 6.6.2.3-5
+
+### Description
+
+The ValueType type is an XMP structure containing the definition of all property value
+		types used by embedded extension schemas that are not defined in the XMP Specification. The field namespace URI is "http://www.aiim.org/pdfa/ns/type#". 
+		The required field namespace prefix is pdfaType. The ValueType type includes the following fields: pdfaType:type (Text), pdfaType:namespaceURI (URI), 
+		pdfaType:prefix (Text), pdfaType:description (Text), pdfaType:field (Seq Field).
+
+### Error details
+
+Invalid extension schema ValueType type definition
+
+* Object type: `ExtensionSchemaValueType`
+* Test condition: `(isTypeValidText == true && typePrefix == "pdfaType" ) && 
+			(isNamespaceURIValidURI == true && namespaceURIPrefix == "pdfaType" ) &&
+			(isPrefixValidText == true && (prefixPrefix == null || prefixPrefix == "pdfaType") ) &&
+			(isDescriptionValidText == true && descriptionPrefix == "pdfaType" ) &&
+			(isFieldValidSeq == true && fieldPrefix == "pdfaType")`
+* Specification: ISO_19005_3
+
+## Rule 6.6.2.3-6
+
+### Description
+
+The Field type defined in Table 6 is an XMP structure containing the definition of a property value type field. The field 
+		namespace URI is "http://www.aiim.org/pdfa/ns/field#". The required field namespace prefix is pdfaField. The Field type contains the following fields:
+		pdfaField:name (Text), pdfaField:valueType (Open Choice of Text), pdfaField:description (Text).
+
+### Error details
+
+Invalid extension schema Field type definition
+
+* Object type: `ExtensionSchemaField`
+* Test condition: `(isNameValidText == true && namePrefix == "pdfaField" ) && 
+			(isValueTypeValidText == true && isValueTypeDefined == true && valueTypePrefix == "pdfaField" ) &&
+			(isDescriptionValidText == true && descriptionPrefix == "pdfaField" )`
+* Specification: ISO_19005_3
+
+## Rule 6.6.2.3-7
+
+### Description
+
+All properties specified in XMP form shall use either the predefined schemas defined in the XMP Specification,
+			ISO 19005-1 or this part of ISO 19005, or any extension schemas that comply with 6.6.2.3.2.
+
+### Error details
+
+%1
+
+* Object type: `XMPProperty`
+* Test condition: `(isPredefinedInXMP2005 == true || isDefinedInMainPackage == true || isDefinedInCurrentPackage == true) && isValueTypeCorrect == true`
+* Specification: ISO_19005_3
+
+## Rule 6.6.4-1
+
+### Description
+
+The PDF/A version and conformance level of a file shall be specified using the PDF/A Identification extension schema.
+
+### Error details
+
+The document metadata stream doesn't contains PDF/A Identification Schema.
+
+* Object type: `MainXMPPackage`
+* Test condition: `Identification_size == 1`
+* Specification: ISO_19005_3
+
+## Rule 6.6.4-2
+
+### Description
+
+The value of pdfaid:part shall be the part number of ISO 19005 to which the file conforms.
+
+### Error details
+
+The "part" property of the PDF/A Identification Schema is %1 instead of 3 for PDF/A-3 conforming file.
+
+* Object type: `PDFAIdentification`
+* Test condition: `part == 3`
+* Specification: ISO_19005_3
+
+## Rule 6.6.4-3
+
+### Description
+
+A Level A conforming file shall specify the value of pdfaid:conformance as A. A Level B conforming file shall specify the value of 
+			pdfaid:conformance as B. A Level U conforming file shall specify the value of pdfaid:conformance as U.
+
+### Error details
+
+The "conformance" property of the PDF/A Identification Schema is %1 instead of "B" for PDF/A-2b conforming file.
+
+* Object type: `PDFAIdentification`
+* Test condition: `conformance == "B" || conformance == "U" || conformance == "A"`
+* Specification: ISO_19005_3
+
+## Rule 6.6.4-4
+
+### Description
+
+The PDF/A Identification schema defined in Table 8 uses the namespace URI "http://www.aiim.org/pdfa/ns/id/". 
+			The required schema namespace prefix is pdfaid. It contains the following fields: pdfaid:part (Open Choice of Integer), 
+			pdfaid:amd (Open Choice of Text), pdfaid:corr (Open Choice of Text), pdfaid:conformance (Open Choice of Text)
+
+### Error details
+
+A property of the PDF/A Identification Schema has an invalid namespace prefix
+
+* Object type: `PDFAIdentification`
+* Test condition: `partPrefix == "pdfaid" && conformancePrefix == "pdfaid" &&
+			(amdPrefix == null || amdPrefix == "pdfaid") &&
+			(corrPrefix == null || corrPrefix == "pdfaid")`
+* Specification: ISO_19005_3
+
+## Rule 6.8-1
+
+### Description
+
+The MIME type of an embedded file, or a subset of a file, shall be specified using the Subtype key of the file specification dictionary.
+			If the MIME type is not known, the "application/octet-stream" shall be used.
+
+### Error details
+
+An embedded file dictionary doe snot contain the MIME type information (Subtype entry)
+
+* Object type: `EmbeddedFile`
+* Test condition: `Subtype != null`
+* Specification: ISO_19005_3
+
+## Rule 6.8-2
+
+### Description
+
+The file specification dictionary for an embedded file shall contain the F and UF keys
+
+### Error details
+
+The file specification dictionary for an embedded file does not contain either F or EF key
+
+* Object type: `CosFileSpecification`
+* Test condition: `EF_size == 0 || (F != null && UF != null)`
+* Specification: ISO_19005_3
+
+## Rule 6.8-3
+
+### Description
+
+In order to enable identification of the relationship between the file specification dictionary and the content that is referring to it,
+			a new (required) key has been defined and its presence (in the dictionary) is required.
+
+### Error details
+
+The file specification dictionary for an embedded file does not contain the AFRelationship key
+
+* Object type: `CosFileSpecification`
+* Test condition: `AFRelationship != null`
+* Specification: ISO_19005_3
+
+## Rule 6.9-1
+
+### Description
+
+Each optional content configuration dictionary that forms the value of the D key, or that is an element in the array that forms the 
+		value of the Configs key in the OCProperties dictionary, shall contain the Name key.
+
+### Error details
+
+Missing or empty Name entry of the optional content configuration dictionary
+
+* Object type: `PDOCConfig`
+* Test condition: `Name != null && Name.length > 0`
+* Specification: ISO_19005_3
+
+## Rule 6.9-2
+
+### Description
+
+Each optional content configuration dictionary shall contain the Name key, whose value shall be unique amongst all optional content configuration 
+			dictionaries within the PDF/A-2 file.
+
+### Error details
+
+Optional content configuration dictionary has duplicated name
+
+* Object type: `PDOCConfig`
+* Test condition: `hasDuplicateName == false`
+* Specification: ISO_19005_3
+
+## Rule 6.9-3
+
+### Description
+
+If an optional content configuration dictionary contains the Order key, the array which is the value of this Order key shall contain references 
+			to all OCGs in the conforming file.
+
+### Error details
+
+Not all optional content groups are present in the Order entry of the optional content configuration dictionary
+
+* Object type: `PDOCConfig`
+* Test condition: `doesOrderContainAllOCGs == true`
+* Specification: ISO_19005_3
+
+## Rule 6.9-4
+
+### Description
+
+The AS key shall not appear in any optional content configuration dictionary.
+
+### Error details
+
+AS key is present in the optional content configuration dictionary
+
+* Object type: `PDOCConfig`
+* Test condition: `AS == null`
+* Specification: ISO_19005_3
+
+## Rule 6.10-1
+
+### Description
+
+There shall be no AlternatePresentations entry in the document's name dictionary
+
+### Error details
+
+The document's name dictionary contains the AlternatePresentations entry
+
+* Object type: `PDDocument`
+* Test condition: `containsAlternatePresentations == false`
+* Specification: ISO_19005_3
+
+## Rule 6.10-2
+
+### Description
+
+There shall be no PresSteps entry in any Page dictionary
+
+### Error details
+
+A Page dictionary contains the PresSteps entry
+
+* Object type: `PDPage`
+* Test condition: `containsPresSteps == false`
+* Specification: ISO_19005_3
+
+## Rule 6.11-1
+
+### Description
+
+The document catalog shall not contain the Requirements key
+
+### Error details
+
+The document catalog contains the Requirements key
+
+* Object type: `CosDocument`
+* Test condition: `Requirements == null`
+* Specification: ISO_19005_3
