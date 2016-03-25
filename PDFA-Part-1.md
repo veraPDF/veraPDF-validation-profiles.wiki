@@ -14,7 +14,7 @@ File header does not start at byte offset 0 or does not correctly identify the v
 * Test condition: `headerOffset == 0 && /%PDF-\d\.\d/.test(header)`
 * Specification: ISO_19005_1
 * Additional references: 
-.1. PDF 1.4 Reference, 3.4.1
+..1. PDF 1.4 Reference, 3.4.1
 
 
 ## Rule 6.1.2-2
