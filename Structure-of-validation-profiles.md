@@ -7,17 +7,11 @@ The syntax of rules is based on the PDF model consisting of object-oriented hier
 For example, here is the definition of the `CosIndirect` type, representing Indirect objects in PDF documents:
 
 `% PDF Indirect object`
-
 `type CosIndirect extends CosObject {`
-
 `	% the direct contents of the indirect object`
-
 `	link directObject: CosObject;`
-
 `	% true if the spacings around object number, generation number, keywords 'obj' and 'endobj' comply to PDF/A standard`
-
 `	property spacingCompliesPDFA: Boolean;`
-
 `}`
 
 A validation profile that lists all requirements for each object type, or validation rules in formal terminology. Each rule is a certain Boolean expression built from the object properties, elementary arithmetic, and Boolean operations.
