@@ -2,7 +2,7 @@
 
 Validation profiles define a set of requirememnts, or rules in a formal syntax based on the generic veraPDF validation model. 
 
-The syntax of rules is based on the PDF model consisting of object-oriented hierarchy of object types to be validated. Each object type contains a predefined inheritable set of simple properties as well as named links to lists of objects of other types. The complete description of the PDF model is located in [GitHub veraPDF-model repository](https://github.com/veraPDF/veraPDF-model/java).
+The syntax of rules is based on the PDF model consisting of object-oriented hierarchy of object types to be validated. Each object type contains a predefined inheritable set of simple properties as well as named links to lists of objects of other types. The complete description of the PDF model is located in [GitHub veraPDF-model repository](https://github.com/veraPDF/veraPDF-model).
 
 For example, here is the definition of the `CosArray` type, representing Array objects in PDF documents:
 
