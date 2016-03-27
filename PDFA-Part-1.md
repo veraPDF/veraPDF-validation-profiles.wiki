@@ -4,13 +4,12 @@
 ### Requirement
 
 
-*The % character of the file header shall occur at byte offset 0 of the file. 
-			The first line of a PDF file is a header identifying the version of the PDF specification to which the file conforms*
+*The % character of the file header shall occur at byte offset 0 of the file. The first line of a PDF file is a header identifying the version of the PDF specification to which the file conforms.*
 
 
 ### Error details
 
-File header does not start at byte offset 0 or does not correctly identify the version of the PDF document
+File header does not start at byte offset 0 or does not correctly identify the version of the PDF document.
 
 * Object type: `CosDocument`
 * Test condition: `headerOffset == 0 && /%PDF-\d\.\d/.test(header)`
@@ -26,12 +25,14 @@ File header does not start at byte offset 0 or does not correctly identify the v
 
 
 *The file header line shall be immediately followed by a comment consisting of a % character followed by at 
-			least four characters, each of whose encoded byte values shall have a decimal value greater than 127*
+least four characters, each of whose encoded byte values shall have a decimal value greater than 127.*
 
 
 ### Error details
 
-Binary comment in the file header is missing or does not comply PDF/A requirements
+Binary comment in the file header is missing or does not conform to Rule 6.1.2-2. 
+
+The presence of encoded character byte values greater than decimal 127 near the beginning of a file is used by various software tools and protocols to classify the file as containing 8-bit binary data that should be preserved during processing.
 
 * Object type: `CosDocument`
 * Test condition: `headerByte1 > 127 && headerByte2 > 127 && headerByte3 > 127 && headerByte4 > 127`
@@ -43,30 +44,37 @@ Binary comment in the file header is missing or does not comply PDF/A requiremen
 ### Requirement
 
 
-*The file trailer dictionary shall contain the ID keyword. The file trailer referred to is either the last trailer dictionary in a PDF file,
-			as described in PDF Reference 3.4.4 and 3.4.5, or the first page trailer in a linearized PDF file, as described in PDF Reference F.2*
+*The file trailer dictionary shall contain the ID keyword. The file trailer referred to is either the last trailer dictionary in a PDF file, as described in PDF Reference 3.4.4 and 3.4.5, or the first page trailer in a linearized PDF file, as described in PDF Reference F.2*
 
 
 ### Error details
 
-Missing ID in the document trailer
+Missing ID keyword in the document trailer.
+
+Processing systems and documents may contain references to PDF files. Simply storing a file name, however, even in a platform-independent format, does not guarantee that the file can be found. Even if the file still exists and its name has not been changed, different server software applications may identify it in different ways. For example, servers running on DOS platforms must convert all file names to 8 characters and a 3-character extension; different servers may use different strategies for converting longer file names to this format.
+
+External file referencescan be made more reliable by including a file identifier in the file itself and using it in addition to the normal platform-based file designation. File identifiers are defined by the optional ID entry in a PDF file’s trailer dictionary. The value of this entry is an array of two strings. The first string is a permanent identifier based on the contents of the file at the time it was originally created, and does not change when the file is incrementally updated. The second string is a changing identifier based on the file's contents at the time it was
+last updated. When a file is first written, both identifiers are set to the same value. If both identifiers match when a file reference is resolved, it is very likely that the correct file has been found; if only the first identifier matches, then a different version of the correct file has been found.
 
 * Object type: `CosDocument`
 * Test condition: `(isLinearized == true && firstPageID != null) || ((isLinearized != true) && lastID != null)`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Additional references:
+  * PDF 1.4 Reference, 3.3.4, 3.3.5, 9.3, F.2
 
 ## Rule 6.1.3-2
 
 ### Requirement
 
-
 *The keyword Encrypt shall not be used in the trailer dictionary*
-
 
 ### Error details
 
-Encrypt keyword is present in the trailer dictionary
+Encrypt keyword is present in the trailer dictionary. 
+
+The explicit prohibition of the Encrypt keyword has the implicit effect of disallowing encryption and password-protected
+access permissions.
 
 * Object type: `CosTrailer`
 * Test condition: `isEncrypted != true`
@@ -83,7 +91,9 @@ Encrypt keyword is present in the trailer dictionary
 
 ### Error details
 
-Data is present after the last end-of-file marker
+Data is present after the last end-of-file marker.
+
+The trailer of a PDF file enables an application reading the file to quickly find the cross-reference table and certain special objects. Applications should read a PDF file from its end. The last line of the file contains only the end-of-file marker, %%EOF. Some PDF viewers require only that the %%EOF marker appear somewhere within the last 1024 bytes of the file. But having any data after %%EOF marker introduces risks that the PDF document might not be processed correctly. 
 
 * Object type: `CosDocument`
 * Test condition: `postEOFDataSize == 0`
@@ -95,13 +105,16 @@ Data is present after the last end-of-file marker
 ### Requirement
 
 
-*In a linearized PDF, if the ID keyword is present in both the first page trailer dictionary 
-			and the last trailer dictionary, the value to both instances of the ID keyword shall be identical*
+*In a linearized PDF, if the ID keyword is present in both the first page trailer dictionary and the last trailer dictionary, the value to both instances of the ID keyword shall be identical.*
 
 
 ### Error details
 
-Last ID is present in the Linearized PDF and does not match the first page ID
+The Linearized PDF contains both the ID keyword in the last trailer and in the the first page trailer, and these IDs do not match.
+
+A linearized PDF file is one that has been organized in a special way to enable efficient incremental access in a network environment. The file is valid PDF in all respects, and is compatible with all existing viewers and other PDF applications. Enhanced viewer applications can recognize that a PDF file has been linearized and can take advantage of that organization (as well as added "hint" information) to enhance viewing performance.
+
+As a result of this optimization, the ID of the linearized PDF can be fount in two different places: in the last document trailer and in the trailer for the first page, normally located at the beginning of the document. These two IDs shall be identical to avoid any ambiguities in identifying the PDF document by its ID entry. 
 
 * Object type: `CosDocument`
 * Test condition: `(isLinearized != true)|| lastID == null || (firstPageID == lastID)`
@@ -109,19 +122,22 @@ Last ID is present in the Linearized PDF and does not match the first page ID
 * Levels: A, B
 * Additional references: 
   * ISO 19005-1:2005/Cor.2:2011, 6.1.3
+  * Rule 6.1.3-1
 
 
 ## Rule 6.1.4-1
 
 ### Requirement
 
-
-*In a cross reference subsection header the starting object number and the range shall be separated by a single SPACE character (20h)*
-
+*In a cross reference subsection header the starting object number and the range shall be separated by a single SPACE character (20h).*
 
 ### Error details
 
-Spacings of subsection headers in the cross reference table do not comply PDF/A specification
+Spacings of a subsection header in the cross reference table do not conform to Rule 6.1.4-1.
+
+The cross-reference table contains information that permits random access to indirect objects within the file, so that the entire file need not be read to locate any particular object. The table contains a one-line entry for each indirect object, specifying the location of that object within the body of the file.
+
+The cross-reference table is the only part of a PDF file with a fixed format; this permits entries in the table to be accessed randomly. Any variations in this format, including unnecessary SPACE charaters may result in incorrect parsing of the cross-reference table and, thus, errors in reading the PDF document. 
 
 * Object type: `CosXRef`
 * Test condition: `subsectionHeaderSpaceSeparated == true`
@@ -132,30 +148,39 @@ Spacings of subsection headers in the cross reference table do not comply PDF/A 
 
 ### Requirement
 
-
-*The xref keyword and the cross reference subsection header shall be separated by a single EOL marker*
-
+*The xref keyword and the cross reference subsection header shall be separated by a single EOL marker.*
 
 ### Error details
 
-Spacings after the 'xref' keyword iin the cross reference table do not comply PDF/A specification
+Spacings after the "xref" keyword in the cross reference table do not conform to Rule 6.1.4-2. 
+
+As mentioned in Rule 6.1.4-1, any variations in cross reference table format may result in incorrect parsing of the cross-reference table and, thus, errors in reading the PDF document.
 
 * Object type: `CosXRef`
 * Test condition: `xrefEOLMarkersComplyPDFA`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Additional references:
+  * Rule 6.1.4-1
 
 ## Rule 6.1.6-1
 
 ### Requirement
 
 
-*Hexadecimal strings shall contain an even number of non-white-space characters*
+*Hexadecimal strings shall contain an even number of non-white-space characters.*
 
 
 ### Error details
 
-Hexadecimal string contains odd number of non-white-space characters
+A hexadecimal string contains odd number of non-white-space characters.
+
+Strings in PDF documents may be written as a literal byte sequence or as a hexadecimal string; the latter is useful for including arbitrary binary data in a PDF file. A hexadecimal string is written as a sequence of
+hexadecimal digits (0–9 and either A–F or a–f) enclosed within angle brackets (< and >):
+
+`<4E6F762073686D6F7A206B6120706F702E>`
+
+Each pair of hexadecimal digits defines one byte of the string. White-space characters (such as space, tab, carriage return, line feed, and form feed) are ignored.
 
 * Object type: `CosString`
 * Test condition: `(isHex != true) || hexCount % 2 == 0`
@@ -2001,4 +2026,3 @@ A Form field dictionary contains the AA entry
 * Test condition: `AA_size == 0`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
-
