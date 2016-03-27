@@ -303,24 +303,28 @@ The use of the LZW compression algorithm has been subject to intellectual proper
 
 LZW compression is used in the inline image.
 
-Inline images 
+Inline images are defined directly within the content stream in which it will be painted, rather than as separate objects. The use of LZW compression is also not permitted for such images.
 
 * Object type: `CosIIFilter`
 * Test condition: `internalRepresentation != "LZWDecode" && internalRepresentation != "LZW"`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Other references:
+  * Rule 6.1.10-1
 
 ## Rule 6.1.11-1
 
 ### Requirement
 
-
-*A file specification dictionary, as defined in PDF 3.10.2, shall not contain the EF key*
-
+*A file specification dictionary, as defined in PDF 3.10.2, shall not contain the EF key.*
 
 ### Error details
 
-A file specification dictionary contains the EF key
+A file specification dictionary contains the EF key. 
+
+This key is used to encapsulate files containing arbitrary content within a PDF file. The explicit prohibition
+of EF key has the implicit effect of disallowing embedded files that can create external dependencies and complicate
+preservation efforts.
 
 * Object type: `CosFileSpecification`
 * Test condition: `EF_size == 0`
@@ -329,18 +333,17 @@ A file specification dictionary contains the EF key
 * Additional references: 
   * PDF 1.4 Reference, 3.10.2
 
-
 ## Rule 6.1.11-2
 
 ### Requirement
 
-
-*A file's name dictionary, as defined in PDF Reference 3.6.3, shall not contain the EmbeddedFiles key*
-
+*A file's name dictionary, as defined in PDF Reference 3.6.3, shall not contain the EmbeddedFiles key.*
 
 ### Error details
 
-The document contains embedded files (EmbeddedFiles key is present in the file's name dictionary)
+The document contains embedded files (EmbeddedFiles key is present in the file's name dictionary).
+
+PDF/A-1 standard does not permit embedded files. This requirement was relaxed in PDF/A-2 to embed other PDF documenbts conforming to either PDF/A-1 or PDF/A-2, and in PDF/A-3 to allow any embedded files.
 
 * Object type: `CosDocument`
 * Test condition: `EmbeddedFiles_size == 0`
@@ -349,18 +352,15 @@ The document contains embedded files (EmbeddedFiles key is present in the file's
 * Additional references: 
   * PDF 1.4 Reference, 3.6.3
 
-
 ## Rule 6.1.12-1
 
 ### Requirement
 
-
-*Largest Integer value is 2,147,483,647. Smallest integer value is -2,147,483,648*
-
+*Largest Integer value is 2,147,483,647. Smallest integer value is -2,147,483,648.*
 
 ### Error details
 
-Integer value out of range
+Integer value is out of range.
 
 * Object type: `CosInteger`
 * Test condition: `(intValue <= 2147483647) && (intValue >= -2147483648)`
@@ -369,18 +369,15 @@ Integer value out of range
 * Additional references: 
   * PDF Reference 1.4, Table C.1
 
-
 ## Rule 6.1.12-2
 
 ### Requirement
 
-
-*Absolute real value must be less than or equal to 32767.0*
-
+*Absolute real value must be less than or equal to 32767.0.*
 
 ### Error details
 
-Real value out of range
+Real value is out of range.
 
 * Object type: `CosReal`
 * Test condition: `(realValue >= -32767.0) && (realValue <= 32767.0)`
@@ -389,18 +386,15 @@ Real value out of range
 * Additional references: 
   * PDF Reference 1.4, Table C.1
 
-
 ## Rule 6.1.12-3
 
 ### Requirement
 
-
-*Maximum length of a string (in bytes) is 65535*
-
+*Maximum length of a string (in bytes) is 65535.*
 
 ### Error details
 
-Maximum length of a String (65535) exceeded
+Maximum length of a String (65535) is exceeded.
 
 * Object type: `CosString`
 * Test condition: `value.length() < 65536`
@@ -409,18 +403,15 @@ Maximum length of a String (65535) exceeded
 * Additional references: 
   * PDF Reference 1.4, Table C.1
 
-
 ## Rule 6.1.12-4
 
 ### Requirement
 
-
-*Maximum length of a name (in bytes) is 127*
-
+*Maximum length of a name (in bytes) is 127.*
 
 ### Error details
 
-Maximum length of a Name (127) exceeded
+Maximum length of a Name (127) is exceeded.
 
 * Object type: `CosName`
 * Test condition: `internalRepresentation.length() <= 127`
@@ -429,18 +420,15 @@ Maximum length of a Name (127) exceeded
 * Additional references: 
   * PDF Reference 1.4, Table C.1
 
-
 ## Rule 6.1.12-5
 
 ### Requirement
 
-
-*Maximum capacity of an array (in elements) is 8191*
-
+*Maximum capacity of an array (in elements) is 8191.*
 
 ### Error details
 
-Maximum capacity of an array (8191) exceeded
+Maximum capacity of an array (8191) is exceeded.
 
 * Object type: `CosArray`
 * Test condition: `size <= 8191`
@@ -449,18 +437,15 @@ Maximum capacity of an array (8191) exceeded
 * Additional references: 
   * PDF Reference 1.4, Table C.1
 
-
 ## Rule 6.1.12-6
 
 ### Requirement
 
-
-*Maximum capacity of a dictionary (in entries) is 4095*
-
+*Maximum capacity of a dictionary (in entries) is 4095.*
 
 ### Error details
 
-Maximum capacity of a dictionary (4095) exceeded
+Maximum capacity of a dictionary (4095) is exceeded.
 
 * Object type: `CosDict`
 * Test condition: `size <= 4095`
@@ -469,18 +454,15 @@ Maximum capacity of a dictionary (4095) exceeded
 * Additional references: 
   * PDF Reference 1.4, Table C.1
 
-
 ## Rule 6.1.12-7
 
 ### Requirement
 
-
-*Maximum number of indirect objects in a PDF file is 8,388,607*
-
+*Maximum number of indirect objects in a PDF file is 8,388,607.*
 
 ### Error details
 
-Maximum number of indirect objects (8,388,607) in a PDF file exceeded
+Maximum number of indirect objects (8,388,607) in a PDF file is exceeded.
 
 * Object type: `CosDocument`
 * Test condition: `nrIndirects <= 8388607`
@@ -489,18 +471,15 @@ Maximum number of indirect objects (8,388,607) in a PDF file exceeded
 * Additional references: 
   * PDF Reference 1.4, Table C.1
 
-
 ## Rule 6.1.12-8
 
 ### Requirement
 
-
-*Maximum depth of graphics state nesting by q and Q operators is 28*
-
+*Maximum depth of graphics state nesting by q and Q operators is 28.*
 
 ### Error details
 
-Maximum depth of graphics state nesting (q and Q operators) is exceeded
+Maximum depth of graphics state nesting (q and Q operators) is exceeded.
 
 * Object type: `Op_q_gsave`
 * Test condition: `nestingLevel <= 28`
@@ -509,18 +488,15 @@ Maximum depth of graphics state nesting (q and Q operators) is exceeded
 * Additional references: 
   * PDF Reference 1.4, Table C.1
 
-
 ## Rule 6.1.12-9
 
 ### Requirement
 
-
-*Maximum number of DeviceN components is 8*
-
+*Maximum number of DeviceN components is 8.*
 
 ### Error details
 
-Maximum number of DeviceN components is exceeded
+Maximum number of DeviceN components (8) is exceeded.
 
 * Object type: `PDDeviceN`
 * Test condition: `nrComponents <= 8`
@@ -529,18 +505,15 @@ Maximum number of DeviceN components is exceeded
 * Additional references: 
   * PDF Reference 1.4, Table C.1
 
-
 ## Rule 6.1.12-10
 
 ### Requirement
 
-
-*Maximum value of a CID (character identifier) is 65,535*
-
+*Maximum value of a CID (character identifier) is 65,535.*
 
 ### Error details
 
-Maximum value of a CID (65,535) is exceeded
+Maximum value of a CID (65,535) is exceeded.
 
 * Object type: `CIDGlyph`
 * Test condition: `CID <= 65535`
@@ -549,18 +522,17 @@ Maximum value of a CID (65,535) is exceeded
 * Additional references: 
   * PDF Reference 1.4, Table C.1
 
-
 ## Rule 6.1.13-1
 
 ### Requirement
 
-
-*The document catalog dictionary shall not contain a key with the name OCProperties*
-
+*The document catalog dictionary shall not contain a key with the name OCProperties.*
 
 ### Error details
 
-The document catalog dictionary contains the OCProperties entry
+The document catalog dictionary contains the OCProperties entry.
+
+The explicit prohibition of the OCProperties key has the implicit effect of disallowing optional content that generates alternative renderings of a document.
 
 * Object type: `CosDocument`
 * Test condition: `isOptionalContentPresent == false`
@@ -571,14 +543,11 @@ The document catalog dictionary contains the OCProperties entry
 
 ### Requirement
 
-
-*A PDF/A-1 OutputIntent is an OutputIntent dictionary, as defined by PDF Reference 9.10.4, that is included in the file's OutputIntents 
-	array and has GTS_PDFA1 as the value of its S key and a valid ICC profile stream as the value its DestOutputProfile key*
-
+*A PDF/A-1 OutputIntent is an OutputIntent dictionary, as defined by PDF Reference 9.10.4, that is included in the file's OutputIntents array and has GTS_PDFA1 as the value of its S key and a valid ICC profile stream as the value its DestOutputProfile key.*
 
 ### Error details
 
-The embedded PDF/A Output Intent colour profile is either invalid or does not provide BToA information
+The embedded PDF/A Output Intent colour profile is either invalid or does not provide BToA information.
 
 * Object type: `ICCOutputProfile`
 * Test condition: `(deviceClass == "prtr" || deviceClass == "mntr") && (colorSpace == "RGB " || colorSpace == "CMYK" || colorSpace == "GRAY") && version < 3.0`
