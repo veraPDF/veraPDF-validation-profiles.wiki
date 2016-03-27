@@ -18,4 +18,8 @@ type CosArray extends CosObject {
 
 A validation profile that lists all requirements for each object type, or validation rules in formal terminology. Each rule is a certain Boolean expression built from the object properties, elementary arithmetic, and Boolean operations.
 
-Each of the rules is based on a certain "shall" requirement from one of the PDF/A specifications. In addition, we often refer to the relevant PDF specifications for extra details.
+Each of the rules is based on a certain "shall" requirement from one of the PDF/A specifications. In addition, we often refer to the relevant PDF specifications for extra details. For example, one of the requirements of PDF/A-1 standard is that any array shall have at most 8191 elements. This is reflected as a Rule 6.1.12-5 in PDF/A-1b and PDF/A-1a validation profiles. It is formalized as a boolen expression:
+
+`size <= 8191`
+
+that has to be satisfied for all objects of type `CosArray` found in the PDF document.
