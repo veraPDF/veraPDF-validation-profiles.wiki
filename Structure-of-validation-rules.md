@@ -1,4 +1,4 @@
-# Structute of validation profiles
+# Structute of validation rules
 
 Validation profiles define a set of requirememnts, or rules in a formal syntax based on the generic veraPDF validation model. 
 
