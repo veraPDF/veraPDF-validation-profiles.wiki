@@ -3,7 +3,6 @@
 
 ### Requirement
 
-
 *The % character of the file header shall occur at byte offset 0 of the file. The first line of a PDF file is a header identifying the version of the PDF specification to which the file conforms.*
 
 
@@ -22,7 +21,6 @@ File header does not start at byte offset 0 or does not correctly identify the v
 ## Rule 6.1.2-2
 
 ### Requirement
-
 
 *The file header line shall be immediately followed by a comment consisting of a % character followed by at 
 least four characters, each of whose encoded byte values shall have a decimal value greater than 127.*
@@ -104,9 +102,7 @@ The trailer of a PDF file enables an application reading the file to quickly fin
 
 ### Requirement
 
-
 *In a linearized PDF, if the ID keyword is present in both the first page trailer dictionary and the last trailer dictionary, the value to both instances of the ID keyword shall be identical.*
-
 
 ### Error details
 
@@ -167,9 +163,7 @@ As mentioned in Rule 6.1.4-1, any variations in cross reference table format may
 
 ### Requirement
 
-
 *Hexadecimal strings shall contain an even number of non-white-space characters.*
-
 
 ### Error details
 
@@ -182,6 +176,13 @@ hexadecimal digits (0–9 and either A–F or a–f) enclosed within angle brack
 
 Each pair of hexadecimal digits defines one byte of the string. White-space characters (such as space, tab, carriage return, line feed, and form feed) are ignored.
 
+### veraPDF Technical Workgroup Notes
+
+White-space characters are defined as NULL (00h), TAB (09h), LINE FEED (0Ah), FORM FEED (0Ch), CARRIGE RETURN (0Dh), SPACE (20h). They may appear within hexadecimal strings for formatting purposes:
+
+`<4E6F 7620 7368 6D6F` 
+` 7A20 6B61 2070 6F70>`
+
 * Object type: `CosString`
 * Test condition: `(isHex != true) || hexCount % 2 == 0`
 * Specification: ISO 19005-1:2005
@@ -191,31 +192,30 @@ Each pair of hexadecimal digits defines one byte of the string. White-space char
 
 ### Requirement
 
-
-*All non-white-space characters in hexadecimal strings shall be in the range 0 to 9, A to F or a to f*
-
+*All non-white-space characters in hexadecimal strings shall be in the range 0 to 9, A to F or a to f.*
 
 ### Error details
 
-Hexadecimal string contains non-white-space characters outside the range 0 to 9, A to F or a to f
+Hexadecimal string contains non-white-space characters outside the range 0 to 9, A to F or a to f.
 
 * Object type: `CosString`
 * Test condition: `(isHex != true) || containsOnlyHex`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Other references:
+  * Rule 6.1.6-1
 
 ## Rule 6.1.7-1
 
 ### Requirement
 
-
-*The value of the Length key specified in the stream dictionary shall match the number of bytes in the file
-			following the LINE FEED character after the stream keyword and preceding the EOL marker before the endstream keyword*
-
+*The value of the Length key specified in the stream dictionary shall match the number of bytes in the file following the LINE FEED character after the stream keyword and preceding the EOL marker before the endstream keyword.*
 
 ### Error details
 
-Actual length of the stream does not match the value of the Length key in the Stream dictionary
+Actual length of the stream does not match the value of the Length key in the Stream dictionary. 
+
+Every stream dictionary has a Length entry that indicates how many bytes of the PDF file are used for the stream's data. (If the stream has a filter, Length is the number of bytes of encoded data.) In addition, most filters are defined so that the data is self-limiting; that is, they use an encoding scheme in which an explicit end-of-data (EOD) marker delimits the extent of the data. Finally, streams are used to represent many objects from whose attributes a length can be inferred. All of these constraints must be consistent.
 
 * Object type: `CosStream`
 * Test condition: `isLengthCorrect`
@@ -227,13 +227,13 @@ Actual length of the stream does not match the value of the Length key in the St
 ### Requirement
 
 
-*The stream keyword shall be followed either by a CARRIAGE RETURN (0Dh) and LINE FEED (0Ah) character sequence
-			or by a single LINE FEED character. The endstream keyword shall be preceded by an EOL marker*
-
+*The stream keyword shall be followed either by a CARRIAGE RETURN (0Dh) and LINE FEED (0Ah) character sequence or by a single LINE FEED character. The endstream keyword shall be preceded by an EOL marker.*
 
 ### Error details
 
-Spacings of keywords 'stream' and 'endstream' do not comply PDF/A specification
+Spacings of keywords "stream" and "endstream" do not conform to Rule 6.1.7-2.
+
+These requirements remove potential ambiguity regarding the ending of stream content.
 
 * Object type: `CosStream`
 * Test condition: `streamKeywordCRLFCompliant == true && endstreamKeywordEOLCompliant == true`
@@ -244,13 +244,13 @@ Spacings of keywords 'stream' and 'endstream' do not comply PDF/A specification
 
 ### Requirement
 
-
-*A stream object dictionary shall not contain the F, FFilter, or FDecodeParms keys*
-
+*A stream object dictionary shall not contain the F, FFilter, or FDecodeParms keys.*
 
 ### Error details
 
-A stream object dictionary contains one of the F, FFilter, or FDecodeParms keys
+A stream object dictionary contains one of the F, FFilter, or FDecodeParms keys.
+
+These keys are used to point to document content external to the file. The explicit prohibition of these keys has the implicit effect of disallowing external content that can create external dependencies and complicate preservation efforts.
 
 * Object type: `CosStream`
 * Test condition: `F == null && FFilter == null && FDecodeParms == null`
@@ -259,20 +259,17 @@ A stream object dictionary contains one of the F, FFilter, or FDecodeParms keys
 * Additional references: 
   * 19005-1:2005/Cor.2:2011, 6.1.7
 
-
 ## Rule 6.1.8-1
 
 ### Requirement
 
-
-*The object number and generation number shall be separated by a single white-space character. The generation number and obj keyword 
-	shall be separated by a single white-space character. The object number and endobj keyword shall each be preceded by an EOL marker. The obj and endobj
-	keywords shall each be followed by an EOL marker.*
-
+*The object number and generation number shall be separated by a single white-space character. The generation number and obj keyword shall be separated by a single white-space character. The object number and endobj keyword shall each be preceded by an EOL marker. The obj and endobj keywords shall each be followed by an EOL marker.*
 
 ### Error details
 
-Spacings of object number and generation number or keywords 'obj' and 'endobj' do not comply PDF/A specification
+Spacings of object number and generation number or keywords "obj" and "endobj" do not conform to Rule 6.1.8-1.
+
+The definition of an indirect object in a PDF file consists of its object number and generation number, followed by the value of the object itself bracketed between the keywords "obj" and "endobj". The requirements of this rule guarantee that the definition of an indirect object can be parsed unambiguously. 
 
 * Object type: `CosIndirect`
 * Test condition: `spacingCompliesPDFA`
@@ -283,13 +280,13 @@ Spacings of object number and generation number or keywords 'obj' and 'endobj' d
 
 ### Requirement
 
-
-*The LZWDecode filter shall not be permitted*
-
+*The LZWDecode filter shall not be permitted.*
 
 ### Error details
 
-LZW compression is used
+LZW compression is used.
+
+The use of the LZW compression algorithm has been subject to intellectual property constraints.
 
 * Object type: `CosFilter`
 * Test condition: `internalRepresentation != "LZWDecode"`
@@ -300,13 +297,13 @@ LZW compression is used
 
 ### Requirement
 
-
 *The LZWDecode filter shall not be permitted*
-
 
 ### Error details
 
-LZW compression is used in the inline image
+LZW compression is used in the inline image.
+
+Inline images 
 
 * Object type: `CosIIFilter`
 * Test condition: `internalRepresentation != "LZWDecode" && internalRepresentation != "LZW"`
