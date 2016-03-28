@@ -978,9 +978,7 @@ A BaseFont entry is missing or has invalid type.
 
 For Type 1 fonts, this is usually the value of the FontName entry in the font program. The PostScript name of the font can be used to find the font’s definition in the viewer application or its environment. It is also the name that will be used when printing to a PostScript output device.
 
-For TrueType fonts the value of BaseFont is determined in one of two ways:
-* the PostScript name that is an optional entry in the "name" table of the TrueType font itself.
-* In the absence of such an entry in the "name" table, a PostScript name is derived from the name by which the font is known in the host operating system.
+For TrueType fonts the value of BaseFont is determined in one of two ways. It is defined as the PostScript name that is an optional entry in the "name" table of the TrueType font itself. In the absence of such an entry in the "name" table, a PostScript name is derived from the name by which the font is known in the host operating system.
 
 * Object type: `PDFont`
 * Test condition: `Subtype == "Type3" || fontName != null`
