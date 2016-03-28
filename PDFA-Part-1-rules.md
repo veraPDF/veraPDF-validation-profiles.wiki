@@ -1098,12 +1098,12 @@ If the TrueType font program is embedded, the Type 2 CIDFont dictionary must con
 ### Requirement
 
 
-*All CMaps used within a conforming file, except Identity-H and Identity-V, shall be embedded in that file as described in PDF Reference 5.6.4*
+*All CMaps used within a conforming file, except Identity-H and Identity-V, shall be embedded in that file as described in PDF Reference 5.6.4.*
 
 
 ### Error details
 
-A CMap is different from "Identity-H" or "Identity-V" and is not embedded
+A CMap is different from "Identity-H" or "Identity-V" and is not embedded.
 
 * Object type: `PDCMap`
 * Test condition: `CMapName == "Identity-H" || CMapName == "Identity-V" || embeddedFile_size == 1`
@@ -1118,12 +1118,12 @@ A CMap is different from "Identity-H" or "Identity-V" and is not embedded
 ### Requirement
 
 
-*For those CMaps that are embedded, the integer value of the WMode entry in the CMap dictionary shall be identical to the WMode value in the embedded CMap stream*
+*For those CMaps that are embedded, the integer value of the WMode entry in the CMap dictionary shall be identical to the WMode value in the embedded CMap stream.*
 
 
 ### Error details
 
-WMode entry in the embedded CMap and in the CMap dictionary are not identical
+WMode entry in the embedded CMap and in the CMap dictionary are not identical.
 
 * Object type: `CMapFile`
 * Test condition: `WMode == dictWMode`
@@ -1135,13 +1135,12 @@ WMode entry in the embedded CMap and in the CMap dictionary are not identical
 ### Requirement
 
 
-*The font programs for all fonts used within a conforming file shall be embedded within that file, as defined in PDF Reference 5.8, 
-			except when the fonts are used exclusively with text rendering mode 3*
+*The font programs for all fonts used within a conforming file shall be embedded within that file, as defined in PDF Reference 5.8, except when the fonts are used exclusively with text rendering mode 3.*
 
 
 ### Error details
 
-The font program is not embedded
+The font program is not embedded.
 
 * Object type: `PDFont`
 * Test condition: `Subtype == "Type3" || Subtype == "Type0" || fontFile_size == 1`
@@ -1156,12 +1155,12 @@ The font program is not embedded
 ### Requirement
 
 
-*Embedded font programs shall define all font glyphs referenced for rendering with a conforming file*
+*Embedded font programs shall define all font glyphs referenced for rendering with a conforming file.*
 
 
 ### Error details
 
-Not all glyphs referenced for rendering are present in the embedded font program
+Not all glyphs referenced for rendering are present in the embedded font program.
 
 * Object type: `Glyph`
 * Test condition: `isGlyphPresent == true`
@@ -1172,14 +1171,11 @@ Not all glyphs referenced for rendering are present in the embedded font program
 
 ### Requirement
 
-
-*For all Type 1 font subsets referenced within a conforming file, the font descriptor dictionary shall include a CharSet string
-			listing the character names defined in the font subset, as described in PDF Reference Table 5.18*
-
+*For all Type 1 font subsets referenced within a conforming file, the font descriptor dictionary shall include a CharSet string listing the character names defined in the font subset, as described in PDF Reference Table 5.18.*
 
 ### Error details
 
-A Type1 font subset does not define CharSet entry in its Descriptor dictionary
+A Type1 font subset does not define CharSet entry in its Descriptor dictionary.
 
 * Object type: `PDType1Font`
 * Test condition: `fontName.search(/[A-Z]{6}\+/) != 0 || CharSet != null`
@@ -1188,19 +1184,17 @@ A Type1 font subset does not define CharSet entry in its Descriptor dictionary
 * Additional references: 
   * PDF 1.4 Reference, 5.5.3
 
-
 ## Rule 6.3.5-3
 
 ### Requirement
 
-
 *For all CIDFont subsets referenced within a conforming file, the font descriptor dictionary shall include a
-			CIDSet stream identifying which CIDs are present in the embedded CIDFont file, as described in PDF Reference Table 5.20*
+CIDSet stream identifying which CIDs are present in the embedded CIDFont file, as described in PDF Reference Table 5.20.*
 
 
 ### Error details
 
-A CID Font subset does not define CIDSet entry in its Descriptor dictionary
+A CID Font subset does not define CIDSet entry in its Descriptor dictionary.
 
 * Object type: `PDCIDFont`
 * Test condition: `fontName.search(/[A-Z]{6}\+/) != 0 || CIDSet_size == 1`
@@ -1215,13 +1209,12 @@ A CID Font subset does not define CIDSet entry in its Descriptor dictionary
 ### Requirement
 
 
-*For every font embedded in a conforming file, the glyph width information stored in the Widths entry of the 
-			font dictionary and in the embedded font program shall be consistent*
+*For every font embedded in a conforming file, the glyph width information stored in the Widths entry of the font dictionary and in the embedded font program shall be consistent.*
 
 
 ### Error details
 
-Glyph width information in the embedded font program is not consistent with the Widths entry of the font dictionary
+Glyph width information in the embedded font program is not consistent with the Widths entry of the font dictionary.
 
 * Object type: `Glyph`
 * Test condition: `isWidthConsistent == true`
@@ -1233,14 +1226,12 @@ Glyph width information in the embedded font program is not consistent with the 
 ### Requirement
 
 
-*All non-symbolic TrueType fonts shall specify MacRomanEncoding or WinAnsiEncoding, either as the value of the Encoding entry in the font dictionary
-			or as the value of the BaseEncoding entry in the dictionary that is the value of the Encoding entry in the font dictionary.
-			If the value of the Encoding entry is a dictionary, it shall not contain a Differences entry.*
+*All non-symbolic TrueType fonts shall specify MacRomanEncoding or WinAnsiEncoding, either as the value of the Encoding entry in the font dictionary or as the value of the BaseEncoding entry in the dictionary that is the value of the Encoding entry in the font dictionary. If the value of the Encoding entry is a dictionary, it shall not contain a Differences entry.*
 
 
 ### Error details
 
-A non-symbolic TrueType font has an encoding different from MacRomanEncoding or WinAnsiEncoding
+A non-symbolic TrueType font has an encoding different from MacRomanEncoding or WinAnsiEncoding.
 
 * Object type: `PDTrueTypeFont`
 * Test condition: `isSymbolic == true || (Encoding == "MacRomanEncoding" || Encoding == "WinAnsiEncoding")`
@@ -1254,13 +1245,11 @@ A non-symbolic TrueType font has an encoding different from MacRomanEncoding or 
 
 ### Requirement
 
-
-*All symbolic TrueType fonts shall not specify an Encoding entry in the font dictionary*
-
+*All symbolic TrueType fonts shall not specify an Encoding entry in the font dictionary.*
 
 ### Error details
 
-A symbolic TrueType font specifies an Encoding entry in its dictionary
+A symbolic TrueType font specifies an Encoding entry in its dictionary.
 
 * Object type: `PDTrueTypeFont`
 * Test condition: `isSymbolic == false || Encoding == null`
@@ -1274,13 +1263,11 @@ A symbolic TrueType font specifies an Encoding entry in its dictionary
 
 ### Requirement
 
-
-*Font programs' "cmap" tables for all symbolic TrueType fonts shall contain exactly one encoding*
-
+*Font programs' "cmap" tables for all symbolic TrueType fonts shall contain exactly one encoding.*
 
 ### Error details
 
-The embedded font program for a symbolic TrueType font contains more than one cmap subtable
+The embedded font program for a symbolic TrueType font contains more than one cmap subtable.
 
 * Object type: `TrueTypeFontProgram`
 * Test condition: `isSymbolic == false || nrCmaps == 1`
@@ -1289,18 +1276,15 @@ The embedded font program for a symbolic TrueType font contains more than one cm
 * Additional references: 
   * ISO19005-1:2005/Cor.2:2011, 6.3.7
 
-
 ## Rule 6.4-1
 
 ### Requirement
 
-
-*If an SMask key appears in an ExtGState dictionary, its value shall be None*
-
+*If an SMask key appears in an ExtGState dictionary, its value shall be None.*
 
 ### Error details
 
-An ExtGState contains SMask key with a value other than None
+An ExtGState contains SMask key with a value other than None.
 
 * Object type: `PDExtGState`
 * Test condition: `SMask == null || SMask == "None"`
@@ -1311,13 +1295,11 @@ An ExtGState contains SMask key with a value other than None
 
 ### Requirement
 
-
-*An XObject dictionary shall not contain the SMask key*
-
+*An XObject dictionary shall not contain the SMask key.*
 
 ### Error details
 
-An XObject contains an SMask key
+An XObject contains an SMask key.
 
 * Object type: `PDXObject`
 * Test condition: `SMask_size == 0`
@@ -1326,19 +1308,17 @@ An XObject contains an SMask key
 * Additional references: 
   * ISO19005-1:2005/Cor.2:2011, 6.4
 
-
 ## Rule 6.4-3
 
 ### Requirement
 
-
 *A Group object with an S key with a value of Transparency shall not be included in a form XObject. 
-			A Group object with an S key with a value of Transparency shall not be included in a page dictionary*
+A Group object with an S key with a value of Transparency shall not be included in a page dictionary.*
 
 
 ### Error details
 
-A transparency group is present in a form XObject or page dictionary
+A transparency group is present in a form XObject or page dictionary.
 
 * Object type: `PDGroup`
 * Test condition: `S != "Transparency"`
@@ -1347,18 +1327,15 @@ A transparency group is present in a form XObject or page dictionary
 * Additional references: 
   * ISO19005-1:2005/Cor.2:2011, 6.4
 
-
 ## Rule 6.4-4
 
 ### Requirement
 
-
-*The following keys, if present in an ExtGState object, shall have the values shown: BM - Normal or Compatible*
-
+*The following keys, if present in an ExtGState object, shall have the values shown: BM - Normal or Compatible.*
 
 ### Error details
 
-An ExtGState dictionary contains the BM key (blend mode) with a value other than Normal or Compatible
+An ExtGState dictionary contains the BM key (blend mode) with a value other than Normal or Compatible.
 
 * Object type: `PDExtGState`
 * Test condition: `BM == null || BM == "Normal" || BM == "Compatible"`
@@ -1369,13 +1346,11 @@ An ExtGState dictionary contains the BM key (blend mode) with a value other than
 
 ### Requirement
 
-
-*The following keys, if present in an ExtGState object, shall have the values shown: CA - 1.0*
-
+*The following keys, if present in an ExtGState object, shall have the values shown: CA - 1.0.*
 
 ### Error details
 
-An ExtGState dictionary contains the CA key (stroke alpha) with a value other than 1.0
+An ExtGState dictionary contains the CA key (stroke alpha) with a value other than 1.0.
 
 * Object type: `PDExtGState`
 * Test condition: `CA == null || CA - 1.0 < 0.000001 && CA - 1.0 > -0.000001`
@@ -1386,13 +1361,11 @@ An ExtGState dictionary contains the CA key (stroke alpha) with a value other th
 
 ### Requirement
 
-
-*The following keys, if present in an ExtGState object, shall have the values shown: ca - 1.0*
-
+*The following keys, if present in an ExtGState object, shall have the values shown: ca - 1.0.*
 
 ### Error details
 
-An ExtGState dictionary contains the ca key (fill alpha) with a value other than 1.0
+An ExtGState dictionary contains the ca key (fill alpha) with a value other than 1.0.
 
 * Object type: `PDExtGState`
 * Test condition: `ca == null || ca - 1.0 < 0.000001 && ca - 1.0 > -0.000001`
@@ -1405,12 +1378,11 @@ An ExtGState dictionary contains the ca key (fill alpha) with a value other than
 
 
 *Annotation types not defined in PDF Reference shall not be permitted. Additionally, the FileAttachment, 
-			Sound and Movie types shall not be permitted*
-
+Sound and Movie types shall not be permitted.*
 
 ### Error details
 
-Unknown or not permitted annotation type
+Unknown or not permitted annotation type.
 
 * Object type: `PDAnnot`
 * Test condition: `Subtype == "Text" || Subtype == "Link" || Subtype == "FreeText" || Subtype == "Line" || 
@@ -1422,14 +1394,11 @@ Unknown or not permitted annotation type
 * Additional references: 
   * PDF 1.4 Reference, 8.4.5
 
-
 ## Rule 6.5.3-1
 
 ### Requirement
 
-
-*An annotation dictionary shall not contain the CA key with a value other than 1.0*
-
+*An annotation dictionary shall not contain the CA key with a value other than 1.0.*
 
 ### Error details
 
@@ -1444,10 +1413,8 @@ An annotation dictionary contains the CA key with value other than 1.0
 
 ### Requirement
 
-
 *An annotation dictionary shall contain the F key. The F key’s Print flag bit shall be set to 1 and its Hidden,
-			Invisible and NoView flag bits shall be set to 0*
-
+Invisible and NoView flag bits shall be set to 0.*
 
 ### Error details
 
@@ -1462,14 +1429,12 @@ Annotation flags are either missing or have forbidden values
 
 ### Requirement
 
-
 *An annotation dictionary shall not contain the C array or the IC array unless the colour space of the
-			DestOutputProfile in the PDF/A-1 OutputIntent dictionary, defined in 6.2.2, is RGB*
-
+DestOutputProfile in the PDF/A-1 OutputIntent dictionary, defined in 6.2.2, is RGB.*
 
 ### Error details
 
-Annotation's color or interior color is used without specifying RGB-based destination output profile
+Annotation's color or interior color is used without specifying RGB-based destination output profile.
 
 * Object type: `PDAnnot`
 * Test condition: `(C_size == 0 && IC_size == 0) || gOutputCS == "RGB "`
@@ -1480,20 +1445,17 @@ Annotation's color or interior color is used without specifying RGB-based destin
 
 ### Requirement
 
-
-*For all annotation dictionaries containing an AP key, the appearance dictionary that it defines as its value shall contain only the N key. 
-			If an annotation dictionary's Subtype key has a value of Widget and its FT key has a value of Btn, the value of the N key shall be an appearance 
-			subdictionary; otherwise the value of the N key shall be an appearance stream.*
+*For all annotation dictionaries containing an AP key, the appearance dictionary that it defines as its value shall contain only the N key. If an annotation dictionary's Subtype key has a value of Widget and its FT key has a value of Btn, the value of the N key shall be an appearance subdictionary; otherwise the value of the N key shall be an appearance stream.*
 
 
 ### Error details
 
-Annotation's appearance dictionary contains entries other than N or the N entry has an invalid type
+Annotation's appearance dictionary contains entries other than N or the N entry has an invalid type.
 
 * Object type: `PDAnnot`
 * Test condition: `AP == null || ( AP == "N" && ( ((Subtype != "Widget" || FT != "Btn") && N_type == "Stream")
 			|| (Subtype == "Widget" && FT == "Btn" && N_type == "Dict") ) )`
-* Specification: ISO 19005-1:2005
+* Specification: ISO 19005-1:2005/Corr.2:2011
 * Levels: A, B
 * Additional references: 
   * ISO19005-1/Cor.2:2011, 6.5.3
@@ -1504,8 +1466,7 @@ Annotation's appearance dictionary contains entries other than N or the N entry 
 ### Requirement
 
 
-*The Launch, Sound, Movie, ResetForm, ImportData and JavaScript actions shall not be permitted. 
-			Additionally, the deprecated set-state and no-op actions shall not be permitted. The Hide action shall not be permitted (Corrigendum 2)*
+*The Launch, Sound, Movie, ResetForm, ImportData and JavaScript actions shall not be permitted. Additionally, the deprecated set-state and no-op actions shall not be permitted. The Hide action shall not be permitted.*
 
 
 ### Error details
@@ -1514,7 +1475,7 @@ Unknown or not permitted action type
 
 * Object type: `PDAction`
 * Test condition: `S == "GoTo" || S == "GoToR" || S == "Thread" || S == "URI" || S == "Named" || S == "SubmitForm"`
-* Specification: ISO 19005-1:2005
+* Specification: ISO 19005-1:2005/Corr.2:2011
 * Levels: A, B
 * Additional references: 
   * ISO19005-1:2005/Cor.2:2011, 6.6.1
@@ -1524,13 +1485,11 @@ Unknown or not permitted action type
 
 ### Requirement
 
-
-*Named actions other than NextPage, PrevPage, FirstPage, and LastPage shall not be permitted*
-
+*Named actions other than NextPage, PrevPage, FirstPage, and LastPage shall not be permitted.*
 
 ### Error details
 
-Unknown or not permitted action type
+Unknown or not permitted action type.
 
 * Object type: `PDNamedAction`
 * Test condition: `N == "NextPage" || N == "PrevPage" || N == "FirstPage" || N == "LastPage"`
@@ -1539,18 +1498,15 @@ Unknown or not permitted action type
 * Additional references: 
   * PDF 1.4 Reference, 8.5.3 - Named Actions - Table 8.45
 
-
 ## Rule 6.6.1-3
 
 ### Requirement
 
-
-*Interactive form fields shall not perform actions of any type*
-
+*Interactive form fields shall not perform actions of any type.*
 
 ### Error details
 
-Interactive form field contains an action object ('A' key)
+Interactive form field contains an action object ('A' key).
 
 * Object type: `PDAnnot`
 * Test condition: `Subtype != "Widget" || A_size == 0`
@@ -1562,12 +1518,11 @@ Interactive form field contains an action object ('A' key)
 ### Requirement
 
 
-*A Widget annotation dictionary shall not include an AA entry for an additional-actions dictionary*
-
+*A Widget annotation dictionary shall not include an AA entry for an additional-actions dictionary.*
 
 ### Error details
 
-A Widget annotation contains an additional-actions dictionary (AA entry)
+A Widget annotation contains an additional-actions dictionary (AA entry).
 
 * Object type: `PDAnnot`
 * Test condition: `Subtype != "Widget" || AA_size == 0`
@@ -1578,13 +1533,11 @@ A Widget annotation contains an additional-actions dictionary (AA entry)
 
 ### Requirement
 
-
-*A Field dictionary shall not include an AA entry for an additional-actions dictionary*
-
+*A Field dictionary shall not include an AA entry for an additional-actions dictionary.*
 
 ### Error details
 
-A Field dictionary contains an additional-actions dictionary (AA entry)
+A Field dictionary contains an additional-actions dictionary (AA entry).
 
 * Object type: `PDFormField`
 * Test condition: `AA_size == 0`
@@ -1595,13 +1548,11 @@ A Field dictionary contains an additional-actions dictionary (AA entry)
 
 ### Requirement
 
-
-*The document catalog dictionary shall not include an AA entry for an additional-actions dictionary*
-
+*The document catalog dictionary shall not include an AA entry for an additional-actions dictionary.*
 
 ### Error details
 
-The document catalog dictionary contains an additional-actions dictionary (AA entry)
+The document catalog dictionary contains an additional-actions dictionary (AA entry).
 
 * Object type: `PDDocument`
 * Test condition: `AA_size == 0`
@@ -1612,9 +1563,7 @@ The document catalog dictionary contains an additional-actions dictionary (AA en
 
 ### Requirement
 
-
 *The document catalog dictionary of a conforming file shall contain the Metadata key.*
-
 
 ### Error details
 
@@ -1629,9 +1578,7 @@ The document catalog dictionary doesn't contain metadata key.
 
 ### Requirement
 
-
 *Metadata object stream dictionaries shall not contain the Filter key.*
-
 
 ### Error details
 
@@ -1646,9 +1593,7 @@ The metadata object stream dictionary contains the Filter key.
 
 ### Requirement
 
-
 *If a document information dictionary does appear at a document, then all of its entries that have analogous properties in predefined XMP schemas, shall also be embedded in the file in XMP form with equivalent values.*
-
 
 ### Error details
 
@@ -1666,9 +1611,7 @@ Some of document information dictionary entries' that have analogous properties 
 
 ### Requirement
 
-
 *The bytes attribute shall not be used in the header of an XMP packet.*
-
 
 ### Error details
 
@@ -1683,9 +1626,7 @@ The XMP Package contains bytes attribute.
 
 ### Requirement
 
-
 *The encoding attribute shall not be used in the header of an XMP packet.*
-
 
 ### Error details
 
