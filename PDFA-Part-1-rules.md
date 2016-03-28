@@ -553,8 +553,7 @@ PDF/A standard requires that all colours shall be specified in a device-independ
 
 The BToA information in ICC profiles connects the PDF colour space with the colour space of the output device. 
 
-The ICC specification is an evolving standard. The ICCBased color spaces supported in PDF 1.3 are based on ICC specification version 3.3; those in PDF 1.4 are based on the ICC specification ICC.1:1998-09 and its addendum
-ICC.1A:1999-04. 
+The ICC specification is an evolving standard. The ICCBased color spaces supported in PDF 1.3 are based on ICC specification version 3.3; those in PDF 1.4 are based on the ICC specification ICC.1:1998-09 and its addendum ICC.1A:1999-04. 
 
 ### veraPDF Technical Workgroup Notes
 
@@ -573,14 +572,16 @@ It is generally accepted in practice that PDF/A-1 documents may use any ICC colo
 
 ### Requirement
 
-
 *If a file's OutputIntents array contains more than one entry, then all entries that contain a DestOutputProfile
-			key shall have as the value of that key the same indirect object, which shall be a valid ICC profile stream*
-
+key shall have as the value of that key the same indirect object, which shall be a valid ICC profile stream.*
 
 ### Error details
 
-File's OutputIntents array contains output intent dictionaries with non-matching destination output profiles
+File's OutputIntents array contains several output intent dictionaries with non-matching destination output profiles.
+
+A PDF document may conform to several PDF standarda at the same time, such as PDF/X, PDF/E or PDF/UA. Each of these standards relies on the presense of the OutputIntent color profile and has to identify such profile via a standard-specific subtype entry (S key in the OutputIntent dictionary). For example, the value of this key is "GTS_PDFA1" for the PDF/A standards, and is "GTS_PDFX" for PDF/X standards. 
+
+The requirement for all output intent dictionaries to share the same output ICC profile mimimizes risks that a wrong ICC output profile is used for rendering the PDF document.
 
 * Object type: `PDOutputIntent`
 * Test condition: `destOutputProfileIndirect == null || gOutputProfileIndirect == null || destOutputProfileIndirect == gOutputProfileIndirect`
@@ -591,13 +592,13 @@ File's OutputIntents array contains output intent dictionaries with non-matching
 
 ### Requirement
 
-
 *All ICCBased colour spaces shall be embedded as ICC profile streams as described in PDF Reference 4.5*
-
 
 ### Error details
 
-The embedded ICC profile is either invalid or does not satisfy PDF 1.4 requirements
+The embedded ICC profile is either invalid or does not satisfy PDF 1.4 requirements. 
+
+ICC profiles can be used in PDF documents to identify the source color spaces. Similar to the requirements for the ICC output profile (see Rule 6.2.2-1), the embedded ICC input profile shall satisfy a number of additional requements of PDF 1.4 Specification. These requirements cover the device calss of the ICC profile, its connection color space and the version of the ICC standard the input profile is based on.
 
 * Object type: `ICCInputProfile`
 * Test condition: `(deviceClass == "prtr" || deviceClass == "mntr" || deviceClass == "scnr" || deviceClass == "spac") && 
@@ -606,19 +607,24 @@ The embedded ICC profile is either invalid or does not satisfy PDF 1.4 requireme
 * Levels: A, B
 * Additional references: 
   * PDF 1.4 Reference, 4.5.4, ICCBased Color Spaces
-
+  * International Color Consortium, [ICC Specifications](http://color.org/icc_specs2.xalter)
+  * Rule 6.2.2-1
 
 ## Rule 6.2.3-2
 
 ### Requirement
 
-
-*DeviceRGB may be used only if the file has a PDF/A-1 OutputIntent that uses an RGB colour space*
-
+*DeviceRGB may be used only if the file has a PDF/A-1 OutputIntent that uses an RGB colour space.*
 
 ### Error details
 
-DeviceRGB colour space is used without RGB output intent profile
+DeviceRGB colour space is used without RGB-based output intent ICC profile.
+
+A conforming PDF/A document may use either the DeviceRGB or DeviceCMYK colour space but shall not use both. If an
+uncalibrated colour space is used in a file then that file shall contain an PDF/A-1 OutputIntent specifying the output ICC profiles with matching colour space.
+
+When rendering colours specified in a device-dependent colour space a conforming reader shall use the file's
+PDF/A-1 OutputIntent dictionary as the source colour space. This guarantees unambigous and device-independent representation of all colours used in the conforming PDF/A document.
 
 * Object type: `PDDeviceRGB`
 * Test condition: `gOutputCS != null && gOutputCS == "RGB "`
@@ -629,13 +635,17 @@ DeviceRGB colour space is used without RGB output intent profile
 
 ### Requirement
 
-
-*DeviceCMYK may be used only if the file has a PDF/A-1 OutputIntent that uses a CMYK colour space*
-
+*DeviceCMYK may be used only if the file has a PDF/A-1 OutputIntent that uses a CMYK colour space.*
 
 ### Error details
 
-DeviceCMYK colour space is used without CMYK output intent profile
+DeviceCMYK colour space is used without CMYK-based output intent ICC profile.
+
+A conforming PDF/A document may use either the DeviceRGB or DeviceCMYK colour space but shall not use both. If an
+uncalibrated colour space is used in a file then that file shall contain an PDF/A-1 OutputIntent specifying the output ICC profiles with matching colour space.
+
+When rendering colours specified in a device-dependent colour space a conforming reader shall use the file's
+PDF/A-1 OutputIntent dictionary as the source colour space. This guarantees unambigous and device-independent representation of all colours used in the conforming PDF/A document.
 
 * Object type: `PDDeviceCMYK`
 * Test condition: `gOutputCS != null && gOutputCS == "CMYK"`
@@ -646,18 +656,35 @@ DeviceCMYK colour space is used without CMYK output intent profile
 
 ### Requirement
 
-
-*If an uncalibrated colour space is used in a file then that file shall contain a PDF/A-1 OutputIntent, as defined in 6.2.2*
-
+*If an uncalibrated colour space is used in a file then that file shall contain a PDF/A-1 OutputIntent, as defined in 6.2.2.*
 
 ### Error details
 
-DeviceGray colour space is used without output intent profile
+DeviceGray colour space is used without output intent ICC profile.
+
+When rendering a DeviceGray colour specification in a file whose OutputIntent is an RGB profile, a conforming reader shall convert the DeviceGray colour specification to RGB by the method described in PDF 1.4 Reference 6.2.1:
+
+<pre>
+red = gray
+green = gray
+blue = gray
+</pre>
+
+When rendering a DeviceGray colour specification in a file whose OutputIntent is a CMYK profile, a conforming reader shall convert the DeviceGray colour specification to DeviceCMYK by the method described in PDF 1.4 Reference 6.2.2:
+
+<pre>
+cyan = 0.0
+magenta = 0.0
+yellow = 0.0
+black = 1.0 – gray
+</pre>
 
 * Object type: `PDDeviceGray`
 * Test condition: `gOutputCS != null`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Additional references:
+  * PDF 1.4 Reference, 6.2.1, 6.2.2
 
 ## Rule 6.2.3-5
 
