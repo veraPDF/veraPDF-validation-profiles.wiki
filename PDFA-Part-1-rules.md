@@ -226,7 +226,6 @@ Every stream dictionary has a Length entry that indicates how many bytes of the 
 
 ### Requirement
 
-
 *The stream keyword shall be followed either by a CARRIAGE RETURN (0Dh) and LINE FEED (0Ah) character sequence or by a single LINE FEED character. The endstream keyword shall be preceded by an EOL marker.*
 
 ### Error details
@@ -691,14 +690,17 @@ black = 1.0 – gray
 ### Requirement
 
 
-*All ICCBased colour spaces shall be embedded as ICC profile streams as described in PDF Reference 4.5.
-			The number of color components in the color space described by the ICC profile data must match the number of components actually in the ICC profile. 
-			As of PDF 1.4, N must be 1, 3, or 4*
-
+*All ICCBased colour spaces shall be embedded as ICC profile streams as described in PDF Reference 4.5.*
 
 ### Error details
 
-The N entry in the ICC profile dictionary is missing or does not match the number of components in the embedded ICC profile
+The N entry in the ICC profile dictionary is missing or does not match the number of components in the embedded ICC profile.
+
+PDF 1.4 References requires that the number of color components in the color space described by the ICC profile data 
+must match the number of components actually in the ICC profile. As of PDF 1.4, N must be 1, 3, or 4.
+
+A conforming reader shall render ICCBased colour spaces as specified by the ICC specification, and shall not
+use the Alternate colour space specified in an ICC profile stream dictionary.
 
 * Object type: `ICCProfile`
 * Test condition: `N != null && ((N == 1 && colorSpace == "GRAY") || (N == 3 && (colorSpace == "RGB " || colorSpace == "LAB ")) || (N == 4 && colorSpace == "CMYK"))`
@@ -712,182 +714,226 @@ The N entry in the ICC profile dictionary is missing or does not match the numbe
 
 ### Requirement
 
-
-*An Image dictionary shall not contain the Alternates key*
-
+*An Image dictionary shall not contain the Alternates key.*
 
 ### Error details
 
-Alternates key is present in the Image dictionary(
+Alternates key is present in the Image dictionary.
+
+Alternate images provide a straightforward and backward-compatible way to include multiple versions of an image in a PDF file for different purposes. These variant representations of the image may differ, for example, in resolution or in color space. The primary goal is to reduce the need to maintain separate versions of a PDF document for low-resolution on-screen viewing and highresolution printing. However, this mechanism is prohibited in PDF/A-compliant documents, as it introduces risks of choosing different images for rendering.
 
 * Object type: `PDXImage`
 * Test condition: `Alternates_size == 0`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Additional references:
+  * PDF 1.4 Reference, 4.8.4, Alternate Images
 
 ## Rule 6.2.4-2
 
 ### Requirement
 
-
-*An XObject dictionary (Image or Form) shall not contain the OPI key*
-
+*An XObject dictionary (Image or Form) shall not contain the OPI key.*
 
 ### Error details
 
-OPI key is present in the XObject dictionary(
+OPI key is present in an XObject dictionary.
+
+The Open Prepress Interface (OPI) is a mechanism, originally developed by Aldus Corporation, for creating
+low-resolution placeholders, or proxies, for such high-resolution images. The proxy typically consists of a downsampled version of the full-resolution image, to be used for screen display and proofing. Before the document is printed,
+it passes through a filter known as an OPI server, which replaces the proxies with the original full-resolution images.
+Similar to Rule 6.2.4-1, this mechanism is prohibited in PDF/A-compliant documents, as it introduces risks of unpredictable PDF rendering.
 
 * Object type: `PDXObject`
 * Test condition: `OPI_size == 0`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Additional references:
+  * PDF 1.4 Reference, 9.10.6, Open Prepress Interface (OPI)
+  * Rule 6.2.4-1
 
 ## Rule 6.2.4-3
 
 ### Requirement
 
-
-*If an Image dictionary contains the Interpolate key, its value shall be false*
-
+*If an Image dictionary contains the Interpolate key, its value shall be false.*
 
 ### Error details
 
-The value of the Interpolate key in the Image dictionary is true
+The value of the Interpolate key in the Image dictionary is true.
+
+When the resolution of a source image is significantly lower than that of the output device, each source sample covers many device pixels. This can cause images to appear "jaggy" or "blocky." These visual artifacts can be reduced by applying
+an image interpolation algorithm during rendering. Instead of painting all pixels covered by a source sample with the same color, image interpolation attempts to produce a smooth transition between adjacent sample values. 
+
+However, the interpolation algorithm is implementation-dependent and is not specified by PDF. Image interpolation may not always be performed for some classes of images or on some output devices. Therefore, this mechanism is not permitted in PDF/A-compliant documents.
 
 * Object type: `PDXImage`
 * Test condition: `Interpolate == false`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Additional references:
+  * PDF 1.4 Reference, 4.8.4, Image interpolation
 
 ## Rule 6.2.5-1
 
 ### Requirement
 
-
-*A form XObject dictionary shall not contain the Subtype2 key with a value of PS or the PS key*
-
+*A form XObject dictionary shall not contain the Subtype2 key with a value of PS or the PS key.*
 
 ### Error details
 
-The form XObject dictionary contains a PS key or Subtype2 key with value PS
+The form XObject dictionary contains a PS key or Subtype2 key with value PS.
+
+In earlier versions of PDF, a content stream can include PostScript language fragments. These fragments are used only when printing to a PostScript output device; they have no effect either when viewing the document on-screen or when printing to a non-PostScript device. In addition, applications that understand PDF are unlikely to be able to interpret the PostScript fragments. Hence, this capability should be used with extreme caution and only if there is no other way to achieve the same result. Inappropriate use of PostScript XObjects can cause PDF files to print incorrectly.
 
 * Object type: `PDXForm`
 * Test condition: `(Subtype2 == null || Subtype2 != "PS") && PS_size == 0`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Additional references:
+  * PDF 1.4 Reference, 4.10, PostScript XObjects
 
 ## Rule 6.2.6-1
 
 ### Requirement
 
-
-*A conforming file shall not contain any reference XObjects*
-
+*A conforming file shall not contain any reference XObjects.*
 
 ### Error details
 
-The document contains a reference XObject (Ref key in the form XObject dictionary)
+The document contains a reference XObject (Ref key in the form XObject dictionary).
+
+Reference XObjects enable one PDF document to import content from another. The document in which the reference occurs is called the containing document; the one whose content is being imported is the target document. The target document may reside in a file external to the containing document or may be included within it as an embedded file stream. 
+
+As this makes the inital PDF document depentent on the presence of external resources, this mechanism is not permitted in PDF/A-compliant documents.
 
 * Object type: `PDXForm`
 * Test condition: `Ref_size == 0`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Additional references:
+  * PDF 1.4 Reference, 4.9.3, Reference XObjects
 
 ## Rule 6.2.7-1
 
 ### Requirement
 
-
-*A conforming file shall not contain any PostScript XObjects*
-
+*A conforming file shall not contain any PostScript XObjects.*
 
 ### Error details
 
-The document contains a PostScript XObject
+The document contains a PostScript XObject.
+
+PostScript XObjects contain arbitrary executable PostScript code streams that have the potential to interfere
+with reliable and predictable rendering. See Rule 6.2.5-1 for more detail.
 
 * Object type: `PDXObject`
 * Test condition: `Subtype != "PS"`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Additional references:
+  * PDF 1.4 Reference, 4.10, PostScript XObjects
+  * Rule 6.2.5-1
 
 ## Rule 6.2.8-1
 
 ### Requirement
 
-
-*An ExtGState dictionary shall not contain the TR key*
-
+*An ExtGState dictionary shall not contain the TR key.*
 
 ### Error details
 
-An ExtGState dictionary contains the TR key
+An ExtGState dictionary contains the TR key.
+
+In PDF, a transfer function adjusts the values of color components to compensate for nonlinear response in an output device and in the human eye. Each component of a device color space (for example, the red component of the
+DeviceRGB space) is intended to represent the perceived lightness or intensity of that color component in proportion to the component’s numeric value. Many devices do not actually behave this way, however; the purpose of a transfer function
+is to compensate for the device's actual behavior. 
+
+As this may lead in significantly different visual appearance of PDF documents on different devices, the use of transfer functions is not permitted by PDF/A.
 
 * Object type: `PDExtGState`
 * Test condition: `TR == null`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Additional references:
+  * PDF 1.4 Reference, 6.3, Transfer Functions
 
 ## Rule 6.2.8-2
 
 ### Requirement
 
-
-*An ExtGState dictionary shall not contain the TR2 key with a value other than Default*
-
+*An ExtGState dictionary shall not contain the TR2 key with a value other than Default.*
 
 ### Error details
 
-An ExtGState dictionary contains the TR2 key with a value other than Default
+An ExtGState dictionary contains the TR2 key with a value other than Default.
+
+The TR2 key has the same meaning as TR key (see Rule 6.2.8-1) except that the value may also be the name or name Default, denoting the transfer function used by deafult by the output device. And this is the only case, permitted in PDF/A-compliant documents.
 
 * Object type: `PDExtGState`
 * Test condition: `TR2 == null || TR2 == "Default"`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Additional references:
+  * Rule 6.2.8-1
 
 ## Rule 6.2.9-1
 
 ### Requirement
 
-
-*Where a rendering intent is specified, its value shall be one of the four values defined in PDF Reference
-			RelativeColorimetric, AbsoluteColorimetric, Perceptual or Saturation*
-
+*Where a rendering intent is specified, its value shall be one of the four values defined in PDF Reference RelativeColorimetric, AbsoluteColorimetric, Perceptual or Saturation.*
 
 ### Error details
 
-A rendering intent with non-standard value is used
+A rendering intent with non-standard value is used.
+
+Although CIE-based color specifications are theoretically device-independent, they are subject to practical limitations in the color reproduction capabilities of the output device. Such limitations may sometimes require compromises to be
+made among various properties of a color specification when rendering colors for a given device. Specifying a rendering intent allows a PDF file to set priorities regarding which of these properties to preserve and which to sacrifice.
+
+PDF 1.4 defines four standard rendering intents, which can be specificed directly in the page content stream via the "ri" operator or attached to any image as an extra property. These standard intents have been deliberately chosen to correspond closely to those defined by the International Color Consortium (ICC), an industry organization that has developed standards for device-independent color. 
+
+However, that the exact set of rendering intents supported may vary from one output device to another; a particular device may not support all possible intents, or may support additional ones beyond those listed in the table. To guarantee the predictability of PDF rendering results, non-standard rendering intents are not permitted in PDF/A-compliant documents.
 
 * Object type: `CosRenderingIntent`
 * Test condition: `internalRepresentation == "RelativeColorimetric" || internalRepresentation == "AbsoluteColorimetric" || internalRepresentation == "Perceptual" || internalRepresentation == "Saturation"`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Additional references:
+  * PDF 1.4 Reference, 4.5.4, Rendering Intents
 
 ## Rule 6.2.10-1
 
 ### Requirement
 
-
-*A content stream shall not contain any operators not defined in PDF Reference
-			even if such operators are bracketed by the BX/EX compatibility operators*
-
+*A content stream shall not contain any operators not defined in PDF Reference even if such operators are bracketed by the BX/EX compatibility operators.*
 
 ### Error details
 
-A content stream contains an operator not defined in PDF Reference
+A content stream contains an operator not defined in PDF Reference.
+
+Ordinarily, when a viewer application encounters an operator in a content stream that it does not recognize, an error will occur. A pair of compatibility operators, BX and EX, modify this behavior. These operators must occur in pairs and may be
+nested. They bracket a compatibility section, a portion of a content stream within which unrecognized operators are to be ignored without error. This mechanism enables a PDF document to use operators defined in newer versions of PDF without
+sacrificing compatibility with older viewers.
+
+However, as the use of undefined operators may still result in error for some PDF processors, their use is not permitted in PDF/A-compliant documents, even if they are bracketed by BX/EX compatibility operators.
+
+In earlier versions of the PDF format a PostScript operator "PS" was defined. As this operator is not defined in
+PDF Reference its use is implicitly prohibited by PDF/A-1 specification.
 
 * Object type: `Op_Undefined`
 * Test condition: `false`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Additional references:
+  * PDF 1.4 Specification, 3.7.1, Content Streams
 
 ## Rule 6.3.2-1
 
 ### Requirement
 
-
 *All fonts used in a conforming file shall conform to the font specifications defined in PDF Reference 5.5. 
-	Type - name - (Required) The type of PDF object that this dictionary describes; must be Font for a font dictionary*
-
+<br/>
+Type - name - (Required) The type of PDF object that this dictionary describes; must be Font for a font dictionary.*
 
 ### Error details
 
