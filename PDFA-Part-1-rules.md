@@ -549,12 +549,24 @@ The explicit prohibition of the OCProperties key has the implicit effect of disa
 
 The embedded PDF/A Output Intent colour profile is either invalid or does not provide BToA information.
 
+PDF/A standard requires that all colours shall be specified in a device-independent manner, either directly by the use of a device-independent colour space, or indirectly by the use of an OutputIntent.
+
+The BToA information in ICC profiles connects the PDF colour space with the colour space of the output device. 
+
+The ICC specification is an evolving standard. The ICCBased color spaces supported in PDF 1.3 are based on ICC specification version 3.3; those in PDF 1.4 are based on the ICC specification ICC.1:1998-09 and its addendum
+ICC.1A:1999-04. 
+
+### veraPDF Technical Workgroup Notes
+
+It is generally accepted in practice that PDF/A-1 documents may use any ICC colour profiles with their internal version number "major.minor", where "major" number is 2 or less. Such output profiles are fully backward compatible with the ICC specification ICC.1A:1999-04, which has internal version number "2.3".
+
 * Object type: `ICCOutputProfile`
 * Test condition: `(deviceClass == "prtr" || deviceClass == "mntr") && (colorSpace == "RGB " || colorSpace == "CMYK" || colorSpace == "GRAY") && version < 3.0`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
   * PDF 1.4 Reference, 9.4.10
+  * International Color Consortium, [ICC Specifications](http://color.org/icc_specs2.xalter)
 
 
 ## Rule 6.2.2-2
