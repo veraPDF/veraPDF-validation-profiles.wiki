@@ -1140,6 +1140,8 @@ WMode entry in the embedded CMap and in the CMap dictionary are not identical.
 
 The font program is not embedded.
 
+Text rendering mode 3 specifies that glyphs are not stroked, filled or used as a clipping boundary. A font referenced for use solely in this mode is therefore not rendered and is thus exempt from the embedding requirement.
+
 * Object type: `PDFont`
 * Test condition: `Subtype == "Type3" || Subtype == "Type0" || fontFile_size == 1`
 * Specification: ISO 19005-1:2005
@@ -1152,9 +1154,7 @@ The font program is not embedded.
 
 ### Requirement
 
-
 *Embedded font programs shall define all font glyphs referenced for rendering with a conforming file.*
-
 
 ### Error details
 
@@ -1189,7 +1189,6 @@ A Type1 font subset does not define CharSet entry in its Descriptor dictionary.
 *For all CIDFont subsets referenced within a conforming file, the font descriptor dictionary shall include a
 CIDSet stream identifying which CIDs are present in the embedded CIDFont file, as described in PDF Reference Table 5.20.*
 
-
 ### Error details
 
 A CID Font subset does not define CIDSet entry in its Descriptor dictionary.
@@ -1206,13 +1205,13 @@ A CID Font subset does not define CIDSet entry in its Descriptor dictionary.
 
 ### Requirement
 
-
 *For every font embedded in a conforming file, the glyph width information stored in the Widths entry of the font dictionary and in the embedded font program shall be consistent.*
-
 
 ### Error details
 
 Glyph width information in the embedded font program is not consistent with the Widths entry of the font dictionary.
+
+This requirement is necessary to ensure predictable font rendering, regardless of whether a given reader uses the metrics in the Widths entry or those in the font program.
 
 * Object type: `Glyph`
 * Test condition: `isWidthConsistent == true`
@@ -1223,9 +1222,7 @@ Glyph width information in the embedded font program is not consistent with the 
 
 ### Requirement
 
-
 *All non-symbolic TrueType fonts shall specify MacRomanEncoding or WinAnsiEncoding, either as the value of the Encoding entry in the font dictionary or as the value of the BaseEncoding entry in the dictionary that is the value of the Encoding entry in the font dictionary. If the value of the Encoding entry is a dictionary, it shall not contain a Differences entry.*
-
 
 ### Error details
 
