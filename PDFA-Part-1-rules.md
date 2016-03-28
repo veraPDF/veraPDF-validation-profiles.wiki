@@ -954,6 +954,8 @@ A Font dictionary has missing or invalid Type entry
 
 A Font dictionary has missing or invalid Subtype entry.
 
+The correct value of the Subtype entry in the font dictionary is critical for the text rendering in PDF documents.
+
 * Object type: `PDFont`
 * Test condition: `Subtype == "Type1" || Subtype == "MMType1" || Subtype == "TrueType" || Subtype == "Type3" || Subtype == "Type0" 
 			|| Subtype == "CIDFontType0" || Subtype == "CIDFontType2"`
@@ -999,7 +1001,16 @@ For TrueType fonts the value of BaseFont is determined in one of two ways. It is
 
 ### Error details
 
-A non-standard simple font dictionary has missing or invalid FirstChar entry
+A non-standard simple font dictionary has missing or invalid FirstChar entry.
+
+The PostScript names of 14 Type 1 fonts, known as the standard fonts, are as follows:
+<pre>
+Times−Roman      Helvetica             Courier             Symbol
+Times−Bold       Helvetica−Bold        Courier−Bold        ZapfDingbats
+Times−Italic     Helvetica−Oblique     Courier−Oblique
+Times−BoldItalic Helvetica−BoldOblique Courier−BoldOblique
+</pre>
+These fonts, or their font metrics and suitable substitution fonts, are guaranteed to be available to any viewer application.
 
 * Object type: `PDSimpleFont`
 * Test condition: `isStandard == true || FirstChar != null`
@@ -1020,6 +1031,8 @@ A non-standard simple font dictionary has missing or invalid FirstChar entry
 
 A non-standard simple font dictionary has missing or invalid LastChar entry.
 
+See also Rule 6.3.2-4.
+
 * Object type: `PDSimpleFont`
 * Test condition: `isStandard == true || LastChar != null`
 * Specification: ISO 19005-1:2005
@@ -1027,6 +1040,7 @@ A non-standard simple font dictionary has missing or invalid LastChar entry.
 * Additional references: 
   * PDF 1.4 Reference, 5.5.1 - Table 5.8
   * PDF 1.4 Reference, 5.5.4 - Table 5.9
+  * Rule 6.3.2-4
 
 ## Rule 6.3.2-6
 
@@ -1039,6 +1053,8 @@ A non-standard simple font dictionary has missing or invalid LastChar entry.
 
 Widths array is missing or has invalid size.
 
+See also Rule 6.3.2-4.
+
 * Object type: `PDSimpleFont`
 * Test condition: `isStandard == true || (Widths_size != null && Widths_size == LastChar - FirstChar + 1)`
 * Specification: ISO 19005-1:2005
@@ -1046,6 +1062,7 @@ Widths array is missing or has invalid size.
 * Additional references: 
   * PDF 1.4 Reference, 5.5.1 - Table 5.8
   * PDF 1.4 Reference, 5.5.4 - Table 5.9
+  * Rule 6.3.2-4
 
 ## Rule 6.3.3-1
 
@@ -1058,7 +1075,9 @@ CIDFont and CMap dictionaries shall be compatible.*
 
 Registry and Ordering entries in the CIDFont and CMap dictionaries of a Type 0 font are not compatible.
 
-In other words, the Registry and Ordering strings of the CIDSystemInfo dictionaries for that font shall be identical, unless the value of the CMap dictionary UserCMap key is "Identity-H" or "Identity-V".
+CIDFont and CMap dictionaries contain a CIDSystemInfo entry specifying the character collection assumed by the CIDFont or by each CIDFont associated with the CMap -- that is, the interpretation of the CID numbers used by the CIDFont. A character collection is uniquely identified by the Registry, Ordering, and Supplement entries in the CIDSystemInfo dictionary. Character collections whose Registry and Ordering values are the same are compatible.
+
+PDF/A-1 standard requires that the Registry and Ordering strings of the CIDSystemInfo dictionaries for that font shall be identical, unless the value of the CMap dictionary UserCMap key is "Identity-H" or "Identity-V".
 
 * Object type: `PDType0Font`
 * Test condition: `areRegistryOrderingCompatible == true`
@@ -1095,13 +1114,18 @@ If the TrueType font program is embedded, the Type 2 CIDFont dictionary must con
 
 ### Requirement
 
-
 *All CMaps used within a conforming file, except Identity-H and Identity-V, shall be embedded in that file as described in PDF Reference 5.6.4.*
-
 
 ### Error details
 
 A CMap is different from "Identity-H" or "Identity-V" and is not embedded.
+
+A CMap specifies the mapping from character codes to character selectors (CIDs, or character codes) in the associated CIDFont. It serves a function analogous to the Encoding dictionary for a simple font. 
+
+A CMap may be specified in two ways: as a name object identifying a predefined CMap, whose definition is known to
+the viewer application, or as a stream object whose contents are an embedded CMap file. 
+
+The "Identity−H" and "Identity−V" CMaps are two predefined CMap names that can be used to refer to characters directly by their CIDs when showing a text string.
 
 * Object type: `PDCMap`
 * Test condition: `CMapName == "Identity-H" || CMapName == "Identity-V" || embeddedFile_size == 1`
@@ -1115,13 +1139,15 @@ A CMap is different from "Identity-H" or "Identity-V" and is not embedded.
 
 ### Requirement
 
-
 *For those CMaps that are embedded, the integer value of the WMode entry in the CMap dictionary shall be identical to the WMode value in the embedded CMap stream.*
-
 
 ### Error details
 
 WMode entry in the embedded CMap and in the CMap dictionary are not identical.
+
+A CMap also specifies the writing mode (horizontal or vertical) for any CIDFont with which the CMap is combined. This determines which metrics are to be used when glyphs are painted from that font.
+
+In case of embedded CMap file, the writing mode is specified in two different places: in the PDF dictionary associated with the embedded CMap, and inside the embedded CMap file itself. To aviod any ambiguities, PDF/A standard requires that values of these two writing modes coincide.
 
 * Object type: `CMapFile`
 * Test condition: `WMode == dictWMode`
@@ -1160,6 +1186,10 @@ Text rendering mode 3 specifies that glyphs are not stroked, filled or used as a
 
 Not all glyphs referenced for rendering are present in the embedded font program.
 
+All conforming PDF/A readers shall use the embedded fonts, rather than other locally resident, substituted or simulated fonts, for rendering.
+
+There is no exemption from the requirements of this rule for the 14 standard Type 1 fonts. See Rule 6.3.2-4 for the list of all standard fonts.
+
 * Object type: `Glyph`
 * Test condition: `isGlyphPresent == true`
 * Specification: ISO 19005-1:2005
@@ -1174,6 +1204,8 @@ Not all glyphs referenced for rendering are present in the embedded font program
 ### Error details
 
 A Type1 font subset does not define CharSet entry in its Descriptor dictionary.
+
+Font subsets are acceptable by PDF/A as long as the embedded font programs provide glyph definitions for all characters referenced within the file. Embedding the font programs allows any conforming reader to reproduce correctly all glyphs in the manner in which they were originally published without reference to possibly ephemeral external resources.
 
 * Object type: `PDType1Font`
 * Test condition: `fontName.search(/[A-Z]{6}\+/) != 0 || CharSet != null`
@@ -1193,13 +1225,17 @@ CIDSet stream identifying which CIDs are present in the embedded CIDFont file, a
 
 A CID Font subset does not define CIDSet entry in its Descriptor dictionary.
 
+The CIDSet stream data is organized as a table of bits indexed by CID. The bits should be stored in bytes with the high-order bit first. Each bit corresponds to a CID. The first bit of the first byte corresponds to CID 0, the next bit to CID 1, and so on.
+
+See also Rule 6.3.5-2.
+
 * Object type: `PDCIDFont`
 * Test condition: `fontName.search(/[A-Z]{6}\+/) != 0 || CIDSet_size == 1`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
   * PDF 1.4 Reference, 5.5.3
-
+  * Rule 6.3.5-2.
 
 ## Rule 6.3.6-1
 
@@ -1228,13 +1264,21 @@ This requirement is necessary to ensure predictable font rendering, regardless o
 
 A non-symbolic TrueType font has an encoding different from MacRomanEncoding or WinAnsiEncoding.
 
+Because some aspects of TrueType glyph selection are dependent on the viewer implementation or the operating system, PDF files that use TrueType fonts should follow certain guidelines to ensure predictable behavior across all viewer applications.
+
+This requirement makes normative the suggested guidelines described in PDF 1.4 Reference 5.5.5. 
+
+A Font is called non-symbolc, if its character set is the Adobe standard Latin character set (or a subset of it) and 
+it uses the standard names for those characters. The characters in this character set are given in PDF 1.4 Reference, Section D.1, "Latin Character Set and Encodings."
+
 * Object type: `PDTrueTypeFont`
 * Test condition: `isSymbolic == true || (Encoding == "MacRomanEncoding" || Encoding == "WinAnsiEncoding")`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
   * ISO19005-1:2005/Cor.2:2011, 6.3.7
-
+  * PDF 1.4 Reference, 5.5.5.
+  * PDF 1.4 Reference, Section D.1, "Latin Character Set and Encodings."
 
 ## Rule 6.3.7-2
 
@@ -1246,13 +1290,17 @@ A non-symbolic TrueType font has an encoding different from MacRomanEncoding or 
 
 A symbolic TrueType font specifies an Encoding entry in its dictionary.
 
+A Font is called symbolic if it contains characters outside the Adobe standard Latin character set. It is marked by special flag in its font descriptor dictionary.
+
 * Object type: `PDTrueTypeFont`
 * Test condition: `isSymbolic == false || Encoding == null`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
   * ISO19005-1:2005/Cor.2:2011, 6.3.7
-
+  * PDF 1.4 Reference, 5.5.5
+  * PDF 1.4 Reference, Section D.1, "Latin Character Set and Encodings."
+  * Rule 6.3.7-1
 
 ## Rule 6.3.7-3
 
@@ -1264,12 +1312,20 @@ A symbolic TrueType font specifies an Encoding entry in its dictionary.
 
 The embedded font program for a symbolic TrueType font contains more than one cmap subtable.
 
+A TrueType font program's built-in encoding maps directly from character codes to glyph descriptions, using an internal data structure called a "cmap" (not to be confused with the CMap from Rules 6.3.3-3 and 6.3.3-4). A TrueType font
+program can contain multiple encodings that are intended for use on different platforms (such as Mac OS and Windows).
+
+A Font is called symbolic if it contains characters outside the Adobe standard Latin character set. It is marked by special flag in its font descriptor dictionary. Such fonts may use implementation-specific glyph names and are required by PDF/A-1 standard to have to Encoding entry in its font dictionary (see Rule 6.3.7-2). In addition to this, the corresponding embedded TrueType program shall have only one cmap subtable to aviod ambiguities in the mapping from character codes to glyph indices in the embedded font.
+
 * Object type: `TrueTypeFontProgram`
 * Test condition: `isSymbolic == false || nrCmaps == 1`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
   * ISO19005-1:2005/Cor.2:2011, 6.3.7
+  * PDF 1.4 Reference, 5.5.5
+  * PDF 1.4 Reference, Section D.1, "Latin Character Set and Encodings."
+  * Rule 6.3.7-2
 
 ## Rule 6.4-1
 
@@ -1281,10 +1337,16 @@ The embedded font program for a symbolic TrueType font contains more than one cm
 
 An ExtGState contains SMask key with a value other than None.
 
+The SMask key in an ExtGState dictionary defines the soft mask, which specifies the mask shape or mask opacity values to be used in the PDF transparent imaging model.
+
+This provision anlong with Rules 6.4-2 to 6.4-6 prohibits the use of transparency within a conforming PDF/A-1 document.
+
 * Object type: `PDExtGState`
 * Test condition: `SMask == null || SMask == "None"`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Additional references:
+  * PDF 1.4 Reference, 7.2.6, 7.5.4
 
 ## Rule 6.4-2
 
@@ -1295,6 +1357,10 @@ An ExtGState contains SMask key with a value other than None.
 ### Error details
 
 An XObject contains an SMask key.
+
+The SMask key in XObject dictionaries specifies a subsidiary image XObject defining a soft-mask image to be used as a source of mask shape or mask opacity values in the PDF transparent imaging model.
+
+This provision anlong with Rules 6.4-1 and 6.4.3 to 6.4-6 prohibits the use of transparency within a conforming PDF/A-1 document.
 
 * Object type: `PDXObject`
 * Test condition: `SMask_size == 0`
@@ -1310,10 +1376,16 @@ An XObject contains an SMask key.
 *A Group object with an S key with a value of Transparency shall not be included in a form XObject. 
 A Group object with an S key with a value of Transparency shall not be included in a page dictionary.*
 
-
 ### Error details
 
 A transparency group is present in a form XObject or page dictionary.
+
+A group XObject is a special type of form XObject that can be used to group graphical elements together as a unit for various purposes. It is distinguished by the presence of the optional Group entry in the form dictionary. The value of this entry is a subsidiary group attributes dictionary describing the properties of the group.
+
+A transparency group XObject is defined as a group whole S (subtype) key has value Transparency. It represents a
+transparency group for use in the PDF transparent imaging model.
+
+This provision anlong with Rules 6.4-1, 6.4-2 and 6.4.4 to 6.4-6 prohibits the use of transparency within a conforming PDF/A-1 document.
 
 * Object type: `PDGroup`
 * Test condition: `S != "Transparency"`
@@ -1332,10 +1404,18 @@ A transparency group is present in a form XObject or page dictionary.
 
 An ExtGState dictionary contains the BM key (blend mode) with a value other than Normal or Compatible.
 
+The BM key in the ExtGState dictionary specifies the current blend mode to be used in the PDF transparent imaging model.
+
+The "Normal" blend mode selects the source color, ignoring the backdrop and, thus, corresponding to the traditional non-transparent imaging model. An additional standard blend mode, "Compatible", is a vestige of an earlier design and is no longer needed, but is still recognized for the sake of compatibility; its effect is equivalent to that of the "Normal" blend mode.
+
+This provision anlong with Rules 6.4-1 to 6.4-3, 6.4.5 and 6.4-6 prohibits the use of transparency within a conforming PDF/A-1 document.
+
 * Object type: `PDExtGState`
 * Test condition: `BM == null || BM == "Normal" || BM == "Compatible"`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Additional references:
+  * PDF 1.4 Reference, 7.2.4, 7.5.2
 
 ## Rule 6.4-5
 
@@ -1347,10 +1427,16 @@ An ExtGState dictionary contains the BM key (blend mode) with a value other than
 
 An ExtGState dictionary contains the CA key (stroke alpha) with a value other than 1.0.
 
+The CA key defines the current stroking alpha constant, specifying the constant shape or constant opacity value to be used for stroking operations in the PDF transparent imaging model.
+
+This provision anlong with Rules 6.4-1 to 6.4-4 and 6.4-6 prohibits the use of transparency within a conforming PDF/A-1 document.
+
 * Object type: `PDExtGState`
 * Test condition: `CA == null || CA - 1.0 < 0.000001 && CA - 1.0 > -0.000001`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Additional references:
+  * PDF 1.4 Reference, 7.5.3
 
 ## Rule 6.4-6
 
@@ -1362,15 +1448,20 @@ An ExtGState dictionary contains the CA key (stroke alpha) with a value other th
 
 An ExtGState dictionary contains the ca key (fill alpha) with a value other than 1.0.
 
+The ca key defines the current non-stroking alpha constant, specifying the constant shape or constant opacity value to be used for all non-stroking operations (such as path fill or image drawing) in the PDF transparent imaging model.
+
+This provision anlong with Rules 6.4-1 to 6.4-5 prohibits the use of transparency within a conforming PDF/A-1 document.
+
 * Object type: `PDExtGState`
 * Test condition: `ca == null || ca - 1.0 < 0.000001 && ca - 1.0 > -0.000001`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Additional references:
+  * PDF 1.4 Reference, 7.5.3
 
 ## Rule 6.5.2-1
 
 ### Requirement
-
 
 *Annotation types not defined in PDF Reference shall not be permitted. Additionally, the FileAttachment, 
 Sound and Movie types shall not be permitted.*
@@ -1378,6 +1469,10 @@ Sound and Movie types shall not be permitted.*
 ### Error details
 
 Unknown or not permitted annotation type.
+
+An annotation associates an object such as a note, sound, or movie with a location on a page of a PDF document, or provides a means of interacting with the user via the mouse and keyboard. PDF includes a wide variety of standard annotation types, described in detail in PDF 1.4 Reference, 8.4.5, "Annotation Types."
+
+Support for multimedia content is outside the scope of PDF/A-1, and, thus, annotations of type "Sound" and "Movie" are not permitted. Annotations of type "FileAttachment" are also not permitted, as PDF/A-1 does not allow any file attachments.
 
 * Object type: `PDAnnot`
 * Test condition: `Subtype == "Text" || Subtype == "Link" || Subtype == "FreeText" || Subtype == "Line" || 
@@ -1397,12 +1492,17 @@ Unknown or not permitted annotation type.
 
 ### Error details
 
-An annotation dictionary contains the CA key with value other than 1.0
+An annotation dictionary contains the CA key with value other than 1.0.
+
+The CA key specifies the constant opacity value to be used in painting the annotation. It shall have the value 1.0 similar to stroking and non-stroking constant alpha in the ExtGState dictionary (see Rules 6.4-5 and 6.4-6).
 
 * Object type: `PDAnnot`
 * Test condition: `CA == null || CA == 1.0`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Additional references:
+  * PDF 1.4 Reference, 7.2.6
+  * Rules 6.4-5, 6.4-6
 
 ## Rule 6.5.3-2
 
@@ -1413,7 +1513,19 @@ Invisible and NoView flag bits shall be set to 0.*
 
 ### Error details
 
-Annotation flags are either missing or have forbidden values
+Annotation flags are either missing or have forbidden values.
+
+The value of the annotation dictionary's F entry is an unsigned 32-bit integer containing flags specifying various characteristics of the annotation. Bit positions within the flag word are numbered from 1 (low-order) to 32 (high-order).
+
+Flag "Invisible" (bit position 1), if clear, allows to display an unknown annotation using an appearance stream specified by its appearance dictionary, if any.
+
+Flag "Hidden" (bit position 2), if set, specifies to not display or print the annotation or allow it to interact with the user, regardless of its annotation type.
+
+Flag "Print" (bit position 3), if set, specifies to print the annotation when the page is printed.
+
+Flag "NoView" (bit position 6), if set, specifies to not display the annotation on the screen or allow it to interact with the user.
+
+The restrictions on annotation flags prevent the use of annotations that are hidden or that are viewable but not printable.
 
 * Object type: `PDAnnot`
 * Test condition: `F != null && (F & 4) == 4 && (F & 1) == 0 && (F & 2) == 0 && (F & 32) == 0`
@@ -1431,6 +1543,9 @@ DestOutputProfile in the PDF/A-1 OutputIntent dictionary, defined in 6.2.2, is R
 
 Annotation's color or interior color is used without specifying RGB-based destination output profile.
 
+These provisions ensure that the device colour spaces used in annotations by mechanisms other than an
+appearance stream are indirectly defined by means of the PDF/A-1 OutputIntent. See also Rule 6.2.3-2.
+
 * Object type: `PDAnnot`
 * Test condition: `(C_size == 0 && IC_size == 0) || gOutputCS == "RGB "`
 * Specification: ISO 19005-1:2005
@@ -1442,10 +1557,17 @@ Annotation's color or interior color is used without specifying RGB-based destin
 
 *For all annotation dictionaries containing an AP key, the appearance dictionary that it defines as its value shall contain only the N key. If an annotation dictionary's Subtype key has a value of Widget and its FT key has a value of Btn, the value of the N key shall be an appearance subdictionary; otherwise the value of the N key shall be an appearance stream.*
 
-
 ### Error details
 
 Annotation's appearance dictionary contains entries other than N or the N entry has an invalid type.
+
+An annotation can define as many as three separate appearances. The normal appearance (N key in the appearance dictionary) is used when the annotation is not interacting with the user. This is also the appearance that is used for printing the annotation. The rollover appearance (R key) is used when the user moves the cursor into the annotation's active area without pressing the mouse button. The down appearance (R key) is used when the mouse button is pressed or held down within the annotation's active area.
+
+In accordance with the PDF 1.4 Specification, 8.4.4, a Button form field needs to have multiple appearance states, each one associated with the specific values that the button can take.
+
+### veraPDF Technical Workgroup Note
+
+Even if a Button form field has only one state, it is still required to have an appearance subdictionary with a single key as its default (and only) state. 
 
 * Object type: `PDAnnot`
 * Test condition: `AP == null || ( AP == "N" && ( ((Subtype != "Widget" || FT != "Btn") && N_type == "Stream")
@@ -1454,19 +1576,19 @@ Annotation's appearance dictionary contains entries other than N or the N entry 
 * Levels: A, B
 * Additional references: 
   * ISO19005-1/Cor.2:2011, 6.5.3
-
+  * PDF 1.4 Reference, 8.4.4
 
 ## Rule 6.6.1-1
 
 ### Requirement
 
-
 *The Launch, Sound, Movie, ResetForm, ImportData and JavaScript actions shall not be permitted. Additionally, the deprecated set-state and no-op actions shall not be permitted. The Hide action shall not be permitted.*
-
 
 ### Error details
 
-Unknown or not permitted action type
+Unknown or not permitted action type.
+
+Support for multimedia content is outside the scope of PDF/A-1. The ResetForm action changes the rendered appearance of a form. The ImportData action imports form data from an external file. JavaScript actions permit an arbitrary executable code that has the potential to interfere with reliable and predictable rendering.
 
 * Object type: `PDAction`
 * Test condition: `S == "GoTo" || S == "GoToR" || S == "Thread" || S == "URI" || S == "Named" || S == "SubmitForm"`
@@ -1484,7 +1606,10 @@ Unknown or not permitted action type
 
 ### Error details
 
-Unknown or not permitted action type.
+Unknown named action.
+
+In response to each of the four allowed named actions, conforming interactive readers shall perform the appropriate action described in PDF 1.4 Reference Table 8.45. Viewer applications may support additional, nonstandard named actions, but
+any document using them will not be portable.
 
 * Object type: `PDNamedAction`
 * Test condition: `N == "NextPage" || N == "PrevPage" || N == "FirstPage" || N == "LastPage"`
@@ -1503,6 +1628,8 @@ Unknown or not permitted action type.
 
 Interactive form field contains an action object ('A' key).
 
+Such actions may modify the values of the forms and alter the visual representation of the document.
+
 * Object type: `PDAnnot`
 * Test condition: `Subtype != "Widget" || A_size == 0`
 * Specification: ISO 19005-1:2005
@@ -1511,7 +1638,6 @@ Interactive form field contains an action object ('A' key).
 ## Rule 6.6.2-1
 
 ### Requirement
-
 
 *A Widget annotation dictionary shall not include an AA entry for an additional-actions dictionary.*
 
@@ -1534,6 +1660,10 @@ A Widget annotation contains an additional-actions dictionary (AA entry).
 
 A Field dictionary contains an additional-actions dictionary (AA entry).
 
+These additional-actions dictionaries define arbitrary JavaScript actions. The explicit prohibition of the AA
+entry has the implicit effect of disallowing JavaScript actions that can create external dependencies and complicate
+preservation efforts.
+
 * Object type: `PDFormField`
 * Test condition: `AA_size == 0`
 * Specification: ISO 19005-1:2005
@@ -1549,6 +1679,10 @@ A Field dictionary contains an additional-actions dictionary (AA entry).
 
 The document catalog dictionary contains an additional-actions dictionary (AA entry).
 
+These additional-actions dictionaries define arbitrary JavaScript actions. The explicit prohibition of the AA
+entry has the implicit effect of disallowing JavaScript actions that can create external dependencies and complicate
+preservation efforts.
+
 * Object type: `PDDocument`
 * Test condition: `AA_size == 0`
 * Specification: ISO 19005-1:2005
@@ -1562,7 +1696,13 @@ The document catalog dictionary contains an additional-actions dictionary (AA en
 
 ### Error details
 
-The document catalog dictionary doesn't contain metadata key.
+The document catalog dictionary doesn't contain Metadata key.
+
+Metadata is essential for effective management of a file throughout its life cycle. A file depends on metadata for identification and description, as well as for describing appropriate technical and administrative matters.
+
+Metadata, both for an entire document and for components within a document, can be stored in PDF streams called metadata streams. The contents of a metadata stream is the metadata represented in Extensible Markup Language (XML). The format of the XML representing the metadata is defined as part of a framework called the Extensible Metadata Platform (XMP).
+
+A metadata stream can be attached to a document through the Metadata entry in the document catalog.
 
 * Object type: `PDDocument`
 * Test condition: `metadata_size == 1`
@@ -1579,6 +1719,9 @@ The document catalog dictionary doesn't contain metadata key.
 
 The metadata object stream dictionary contains the Filter key.
 
+The explicit prohibition of the Filter key has the implicit effect of preserving the contents of XMP metadata
+streams as plain text that is visible to non-PDF aware tools.
+
 * Object type: `PDMetadata`
 * Test condition: `Filter == null`
 * Specification: ISO 19005-1:2005
@@ -1593,6 +1736,9 @@ The metadata object stream dictionary contains the Filter key.
 ### Error details
 
 Some of document information dictionary entries' that have analogous properties in predefined XMP schemas do not embedded or have not equivalent values in the file in XMP form.
+
+The explicit requirement for equivalence between the values of document information dictionary entries and
+their analogous XMP properties has the implicit effect of providing unambiguous interpretation of that property's value.
 
 * Object type: `CosDocument`
 * Test condition: `doesInfoMatchXMP`
@@ -1612,6 +1758,8 @@ Some of document information dictionary entries' that have analogous properties 
 
 The XMP Package contains bytes attribute.
 
+Both the bytes and encoding attributes are deprecated in XMP Specification.
+
 * Object type: `XMPPackage`
 * Test condition: `bytes == null`
 * Specification: ISO 19005-1:2005
@@ -1627,6 +1775,8 @@ The XMP Package contains bytes attribute.
 
 The XMP Package contains encoding attribute.
 
+Both the bytes and encoding attributes are deprecated in XMP Specification.
+
 * Object type: `XMPPackage`
 * Test condition: `encoding == null`
 * Specification: ISO 19005-1:2005
@@ -1636,13 +1786,13 @@ The XMP Package contains encoding attribute.
 
 ### Requirement
 
-
 *Extension schema descriptions shall be specified using the PDF/A extension schema description schema defined in this clause.*
-
 
 ### Error details
 
-An extension schema object contains fields not defined by the specification
+An extension schema object contains fields not defined by the specification.
+
+An extension schema is any XMP schema that is not defined in XMP Specification. All objects of the extension shcemas and their fields are specified in ISO 19005-1:2005, 6.7.8 and its technical corrigenda. 
 
 * Object type: `ExtensionSchemaObject`
 * Test condition: `containsUndefinedFields == false`
@@ -1656,14 +1806,14 @@ An extension schema object contains fields not defined by the specification
 
 ### Requirement
 
-
 *The extension schema container schema uses the namespace URI "http://www.aiim.org/pdfa/ns/extension/". 
-			The required schema namespace prefix is pdfaExtension. pdfaExtension:schemas - Bag Schema - Description of extension schemas*
-
+The required schema namespace prefix is pdfaExtension. pdfaExtension:schemas - Bag Schema - Description of extension schemas.*
 
 ### Error details
 
-Invalid syntax of the extension schema container
+Invalid syntax of the extension schema container.
+
+Extension schema container srotes a sequence of extension schemas defined in the XMP package.
 
 * Object type: `ExtensionSchemasContainer`
 * Test condition: `isValidBag == true && prefix == "pdfaExtension"`
@@ -1677,15 +1827,12 @@ Invalid syntax of the extension schema container
 
 ### Requirement
 
-
-*The Schema type is an XMP structure containing the definition of an extension schema. The field namespace URI is "http://www.aiim.org/pdfa/ns/schema#". 
-			The required field namespace prefix is pdfaSchema. The Schema type includes the following fields: pdfaSchema:schema (Text), pdfaSchema:namespaceURI (URI), pdfaSchema:prefix (Text), 
-			pdfaSchema:property (Seq Property), pdfaSchema:valueType (Seq ValueType).*
+*The Schema type is an XMP structure containing the definition of an extension schema. The field namespace URI is "http://www.aiim.org/pdfa/ns/schema#". The required field namespace prefix is pdfaSchema. The Schema type includes the following fields: pdfaSchema:schema (Text), pdfaSchema:namespaceURI (URI), pdfaSchema:prefix (Text), pdfaSchema:property (Seq Property), pdfaSchema:valueType (Seq ValueType).*
 
 
 ### Error details
 
-Invalid Extension Schema definition
+Invalid Extension Schema definition.
 
 * Object type: `ExtensionSchemaDefinition`
 * Test condition: `(isSchemaValidText == true && (schemaPrefix == null || schemaPrefix == "pdfaSchema") ) && 
@@ -1703,16 +1850,13 @@ Invalid Extension Schema definition
 
 ### Requirement
 
-
 *The Property type defined is an XMP structure containing the definition of a schema property. The
-		field namespace URI is "http://www.aiim.org/pdfa/ns/property#". The required field namespace prefix is
-		pdfaProperty. The Property type includes the following fields: pdfaProperty:name (Text), pdfaProperty:valueType (Open Choice of Text), 
-		pdfaProperty:category (Closed Choice of Text), pdfaProperty:description (Text).*
-
+field namespace URI is "http://www.aiim.org/pdfa/ns/property#". The required field namespace prefix is
+pdfaProperty. The Property type includes the following fields: pdfaProperty:name (Text), pdfaProperty:valueType (Open Choice of Text), pdfaProperty:category (Closed Choice of Text), pdfaProperty:description (Text).*
 
 ### Error details
 
-Invalid extension schema Property type definition
+Invalid Property type definition in an extension schema.
 
 * Object type: `ExtensionSchemaProperty`
 * Test condition: `(isNameValidText == true && namePrefix == "pdfaProperty" ) && 
@@ -1721,21 +1865,19 @@ Invalid extension schema Property type definition
 			(isDescriptionValidText == true && descriptionPrefix == "pdfaProperty" )`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Additional references: 
+  * ISO 19005-1:2005/Cor.1:2007, 6.7.8
 
 ## Rule 6.7.8-5
 
 ### Requirement
 
-
 *The ValueType type is an XMP structure containing the definition of all property value
-		types used by embedded extension schemas that are not defined in the XMP Specification. The field namespace URI is "http://www.aiim.org/pdfa/ns/type#". 
-		The required field namespace prefix is pdfaType. The ValueType type includes the following fields: pdfaType:type (Text), pdfaType:namespaceURI (URI), 
-		pdfaType:prefix (Text), pdfaType:description (Text), pdfaType:field (Seq Field).*
-
+types used by embedded extension schemas that are not defined in the XMP Specification. The field namespace URI is "http://www.aiim.org/pdfa/ns/type#". The required field namespace prefix is pdfaType. The ValueType type includes the following fields: pdfaType:type (Text), pdfaType:namespaceURI (URI), pdfaType:prefix (Text), pdfaType:description (Text), pdfaType:field (Seq Field).*
 
 ### Error details
 
-Invalid extension schema ValueType type definition
+Invalid ValueType type definition in an extension schema.
 
 * Object type: `ExtensionSchemaValueType`
 * Test condition: `(isTypeValidText == true && typePrefix == "pdfaType" ) && 
@@ -1745,20 +1887,19 @@ Invalid extension schema ValueType type definition
 			(isFieldValidSeq == true && fieldPrefix == "pdfaType")`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Additional references: 
+  * ISO 19005-1:2005/Cor.1:2007, 6.7.8
 
 ## Rule 6.7.8-6
 
 ### Requirement
 
-
 *The Field type defined in Table 6 is an XMP structure containing the definition of a property value type field. The field 
-		namespace URI is "http://www.aiim.org/pdfa/ns/field#". The required field namespace prefix is pdfaField. The Field type contains the following fields:
-		pdfaField:name (Text), pdfaField:valueType (Open Choice of Text), pdfaField:description (Text).*
-
+namespace URI is "http://www.aiim.org/pdfa/ns/field#". The required field namespace prefix is pdfaField. The Field type contains the following fields: pdfaField:name (Text), pdfaField:valueType (Open Choice of Text), pdfaField:description (Text).*
 
 ### Error details
 
-Invalid extension schema Field type definition
+Invalid Field type definition in an extension schema.
 
 * Object type: `ExtensionSchemaField`
 * Test condition: `(isNameValidText == true && namePrefix == "pdfaField" ) && 
@@ -1766,18 +1907,18 @@ Invalid extension schema Field type definition
 			(isDescriptionValidText == true && descriptionPrefix == "pdfaField" )`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Additional references: 
+  * ISO 19005-1:2005/Cor.1:2007, 6.7.8
 
 ## Rule 6.7.9-1
 
 ### Requirement
 
-
-*The metadata stream shall conform to XMP Specification and well formed PDFAExtension Schema for all extensions*
-
+*The metadata stream shall conform to XMP Specification and well formed PDFAExtension Schema for all extensions.*
 
 ### Error details
 
-%1
+The serialization of the metadata stream does not conform to XMP Specification.
 
 * Object type: `XMPPackage`
 * Test condition: `isSerializationValid`
@@ -1791,14 +1932,12 @@ Invalid extension schema Field type definition
 
 ### Requirement
 
-
 *Properties specified in XMP form shall use either the predefined schemas defined in XMP Specification, 
-			or extension schemas that comply with XMP Specification*
-
+or extension schemas that comply with XMP Specification.*
 
 ### Error details
 
-%1
+A property is either not defined in XMP Specification, or is not defined in any of the extension schemas, or has an invalid value type.
 
 * Object type: `XMPProperty`
 * Test condition: `(isPredefinedInXMP2004 == true || isDefinedInCurrentPackage == true) && isValueTypeCorrect == true`
@@ -1809,13 +1948,11 @@ Invalid extension schema Field type definition
 
 ### Requirement
 
-
 *The PDF/A version and conformance level of a file shall be specified using the PDF/A Identification extension schema.*
-
 
 ### Error details
 
-The document metadata stream doesn't contains PDF/A Identification Schema.
+The document metadata stream does not contain a PDF/A Identification Schema.
 
 * Object type: `MainXMPPackage`
 * Test condition: `Identification_size == 1`
@@ -1826,13 +1963,11 @@ The document metadata stream doesn't contains PDF/A Identification Schema.
 
 ### Requirement
 
-
 *The value of pdfaid:part shall be the part number of ISO 19005 to which the file conforms.*
-
 
 ### Error details
 
-The "part" property of the PDF/A Identification Schema is %1 instead of 1 for PDF/A-1 conforming file.
+The "part" property of the PDF/A Identification Schema is not equal to 1 for a PDF/A-1 conforming file.
 
 * Object type: `PDFAIdentification`
 * Test condition: `part == 1`
@@ -1843,32 +1978,40 @@ The "part" property of the PDF/A Identification Schema is %1 instead of 1 for PD
 
 ### Requirement
 
-
-*A Level A conforming file shall specify the value of pdfaid:conformance as A.*
-
+*A Level A conforming file shall specify the value of pdfaid:conformance as A. A Level B conforming file shall
+specify the value of pdfaid:conformance as B.*
 
 ### Error details
 
-The "conformance" property of the PDF/A Identification Schema is %1 instead of "A" for PDF/A-1a conforming file.
+The "conformance" property of the PDF/A Identification Schema is not equal to "A" for PDF/A-1a conforming file.
 
-* Object type: `PDFAIdentification`
-* Test condition: `conformance == "A"`
-* Specification: ISO 19005-1:2005
-* Levels: A
+The "conformance" property of the PDF/A Identification Schema is not equal to "A" or "B" for PDF/A-1b conforming file.
+
+As Level B requirements for a strict subset of Level A requirements, validation for Level B conformance accepts value of "conformance" property also to be "A".
+
+* PDF/A-1a validation:
+  * Object type: `PDFAIdentification`
+  * Test condition: `conformance == "A"`
+  * Specification: ISO 19005-1:2005
+  * Levels: A
+
+* PDF/A-1b validation:
+  * Object type: `PDFAIdentification`
+  * Test condition: `conformance == "A" || conformance == "B"`
+  * Specification: ISO 19005-1:2005
+  * Levels: B
 
 ## Rule 6.7.11-4
 
 ### Requirement
 
-
 *The PDF/A Identification schema defined in Table 8 uses the namespace URI "http://www.aiim.org/pdfa/ns/id/". 
-			The required schema namespace prefix is pdfaid. It contains the following fields: pdfaid:part (Open Choice of Integer), 
-			pdfaid:amd (Open Choice of Text), pdfaid:conformance (Open Choice of Text)*
-
+The required schema namespace prefix is pdfaid. It contains the following fields: pdfaid:part (Open Choice of Integer), 
+pdfaid:amd (Open Choice of Text), pdfaid:conformance (Open Choice of Text).*
 
 ### Error details
 
-A property of the PDF/A Identification Schema has an invalid namespace prefix
+A property of the PDF/A Identification Schema has an invalid namespace prefix.
 
 * Object type: `PDFAIdentification`
 * Test condition: `partPrefix == "pdfaid" && conformancePrefix == "pdfaid" &&
@@ -1880,13 +2023,13 @@ A property of the PDF/A Identification Schema has an invalid namespace prefix
 
 ### Requirement
 
-
-*The document catalog dictionary shall include a MarkInfo dictionary whose sole entry, Marked, shall have a value of true*
-
+*The document catalog dictionary shall include a MarkInfo dictionary whose sole entry, Marked, shall have a value of true.*
 
 ### Error details
 
-/Marked entry of the MarkInfo dictionary is not present in the document catalog or is set to false
+Marked entry of the MarkInfo dictionary is not present in the document catalog or is set to false.
+
+This setting indicates that the file conforms to the Tagged PDF conventions.
 
 * Object type: `CosDocument`
 * Test condition: `Marked == true`
@@ -1900,13 +2043,13 @@ A property of the PDF/A Identification Schema has an invalid namespace prefix
 
 ### Requirement
 
-
-*The logical structure of the conforming file shall be described by a structure hierarchy rooted in the StructTreeRoot entry of the document catalog dictionary, as described in PDF Reference 9.6*
-
+*The logical structure of the conforming file shall be described by a structure hierarchy rooted in the StructTreeRoot entry of the document catalog dictionary, as described in PDF Reference 9.6.*
 
 ### Error details
 
-StructTreeRoot entry is not present in the document catalog
+StructTreeRoot entry is not present in the document catalog.
+
+The logical structure of a document is described by a hierarchy of objects called the structure hierarchy or structure tree. At the root of the hierarchy is a dictionary object called the structure tree root, located via the StructTreeRoot entry in the document catalog.
 
 * Object type: `PDDocument`
 * Test condition: `StructTreeRoot_size == 1`
@@ -1920,13 +2063,11 @@ StructTreeRoot entry is not present in the document catalog
 
 ### Requirement
 
-
-*Each structure element dictionary in the structure hierarchy shall have a Type entry with the name value of StructElem*
-
+*Each structure element dictionary in the structure hierarchy shall have a Type entry with the name value of StructElem.*
 
 ### Error details
 
-Missing or invalid Type entry in the structure element dictionary
+Missing or invalid Type entry in the structure element dictionary.
 
 * Object type: `PDStructElem`
 * Test condition: `Type == "StructElem"`
@@ -1935,18 +2076,19 @@ Missing or invalid Type entry in the structure element dictionary
 * Additional references: 
   * PDF 1.4 Reference, 9.6.1
 
-
 ## Rule 6.9-1
 
 ### Requirement
 
-
-*The NeedAppearances flag of the interactive form dictionary shall either not be present or shall be false*
-
+*The NeedAppearances flag of the interactive form dictionary shall either not be present or shall be false.*
 
 ### Error details
 
-The interactive form dictionary contains the NeedAppearances flag with value true
+The interactive form dictionary contains the NeedAppearances flag with value true.
+
+This flag specifies whether to construct appearance streams and appearance dictionaries for all widget annotations in the document. 
+
+Every form field shall have an appearance dictionary associated with the field's data. A conforming reader shall render the field according to the appearance dictionary without regard to the form data. Requiring an appearance dictionary ensures the reliable rendering of the form.
 
 * Object type: `PDAcroForm`
 * Test condition: `NeedAppearances == null || NeedAppearances == false`
@@ -1957,13 +2099,13 @@ The interactive form dictionary contains the NeedAppearances flag with value tru
 
 ### Requirement
 
-
-*A Widget annotation dictionary or Field dictionary shall not contain the A or AA keys*
-
+*A Widget annotation dictionary or Field dictionary shall not contain the A or AA keys.*
 
 ### Error details
 
-A Widget annotation contains either A or AA entry
+A Widget annotation contains either A or AA entry.
+
+These entries define arbitrary JavaScript actions that can alter values of interactive forms and their visual appearance.
 
 * Object type: `PDAnnot`
 * Test condition: `Subtype != "Widget" || (A_size == 0 && AA_size == 0)`
@@ -1974,13 +2116,13 @@ A Widget annotation contains either A or AA entry
 
 ### Requirement
 
-
-*A Widget annotation dictionary or Field dictionary shall not contain the A or AA keys*
-
+*A Widget annotation dictionary or Field dictionary shall not contain the A or AA keys.*
 
 ### Error details
 
-A Form field dictionary contains the AA entry
+A Form field dictionary contains the AA entry. 
+
+This entry define arbitrary JavaScript actions that can alter values of interactive forms and their visual appearance.
 
 * Object type: `PDFormField`
 * Test condition: `AA_size == 0`
