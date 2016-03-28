@@ -945,27 +945,20 @@ A Font dictionary has missing or invalid Type entry
 * Levels: A, B
 * Additional references: 
   * PDF 1.4 Reference, 5.5.1 - Table 5.8
-
   * PDF 1.4 Reference, 5.5.4 - Table 5.9
-
   * PDF 1.4 Reference, 5.6.3 - Table 5.13
-
   * PDF 1.4 Reference, 5.6.5 - Table 5.17
-
 
 ## Rule 6.3.2-2
 
 ### Requirement
 
-
 *All fonts used in a conforming file shall conform to the font specifications defined in PDF Reference 5.5. 
-			Subtype - name - (Required) The type of font; must be "Type1" for Type 1 fonts, "MMType1" for multiple master fonts, "TrueType" for TrueType fonts
-			"Type3" for Type 3 fonts, "Type0" for Type 0 fonts and "CIDFontType0" or "CIDFontType2" for CID fonts*
-
+<br/>Subtype - name - (Required) The type of font; must be "Type1" for Type 1 fonts, "MMType1" for multiple master fonts, "TrueType" for TrueType fonts "Type3" for Type 3 fonts, "Type0" for Type 0 fonts and "CIDFontType0" or "CIDFontType2" for CID fonts.*
 
 ### Error details
 
-A Font dictionary has missing or invalid Subtype entry
+A Font dictionary has missing or invalid Subtype entry.
 
 * Object type: `PDFont`
 * Test condition: `Subtype == "Type1" || Subtype == "MMType1" || Subtype == "TrueType" || Subtype == "Type3" || Subtype == "Type0" 
@@ -974,26 +967,20 @@ A Font dictionary has missing or invalid Subtype entry
 * Levels: A, B
 * Additional references: 
   * PDF 1.4 Reference, 5.5.1 - Table 5.8
-
   * PDF 1.4 Reference, 5.5.4 - Table 5.9
-
   * PDF 1.4 Reference, 5.6.3 - Table 5.13
-
   * PDF 1.4 Reference, 5.6.5 - Table 5.17
-
 
 ## Rule 6.3.2-3
 
 ### Requirement
 
-
 *All fonts used in a conforming file shall conform to the font specifications defined in PDF Reference 5.5. 
-			BaseFont - name - (Required) The PostScript name of the font*
-
+<br/>BaseFont - name - (Required) The PostScript name of the font.*
 
 ### Error details
 
-A BaseFont entry is missing or has invalid type
+A BaseFont entry is missing or has invalid type.
 
 * Object type: `PDFont`
 * Test condition: `Subtype == "Type3" || fontName != null`
@@ -1001,22 +988,16 @@ A BaseFont entry is missing or has invalid type
 * Levels: A, B
 * Additional references: 
   * PDF 1.4 Reference, 5.5.1 - Table 5.8
-
   * PDF 1.4 Reference, 5.5.4 - Table 5.9
-
   * PDF 1.4 Reference, 5.6.3 - Table 5.13
-
   * PDF 1.4 Reference, 5.6.5 - Table 5.17
-
 
 ## Rule 6.3.2-4
 
 ### Requirement
 
-
 *All fonts used in a conforming file shall conform to the font specifications defined in PDF Reference 5.5. 
-			FirstChar - integer - (Required except for the standard 14 fonts) The first character code defined in the font's Widths array*
-
+<br/>FirstChar - integer - (Required except for the standard 14 fonts) The first character code defined in the font's Widths array.*
 
 ### Error details
 
@@ -1028,22 +1009,18 @@ A non-standard simple font dictionary has missing or invalid FirstChar entry
 * Levels: A, B
 * Additional references: 
   * PDF 1.4 Reference, 5.5.1 - Table 5.8
-
   * PDF 1.4 Reference, 5.5.4 - Table 5.9
-
 
 ## Rule 6.3.2-5
 
 ### Requirement
 
-
 *All fonts used in a conforming file shall conform to the font specifications defined in PDF Reference 5.5. 
-			FirstChar - integer - (Required except for the standard 14 fonts) The first character code defined in the font's Widths array*
-
+<br/>FirstChar - integer - (Required except for the standard 14 fonts) The first character code defined in the font's Widths array.*
 
 ### Error details
 
-A non-standard simple font dictionary has missing or invalid LastChar entry
+A non-standard simple font dictionary has missing or invalid LastChar entry.
 
 * Object type: `PDSimpleFont`
 * Test condition: `isStandard == true || LastChar != null`
@@ -1051,22 +1028,18 @@ A non-standard simple font dictionary has missing or invalid LastChar entry
 * Levels: A, B
 * Additional references: 
   * PDF 1.4 Reference, 5.5.1 - Table 5.8
-
   * PDF 1.4 Reference, 5.5.4 - Table 5.9
-
 
 ## Rule 6.3.2-6
 
 ### Requirement
 
-
 *All fonts used in a conforming file shall conform to the font specifications defined in PDF Reference 5.5. 
-			Widths - array - (Required except for the standard 14 fonts; indirect reference preferred) An array of (LastChar − FirstChar + 1) widths*
-
+<br/>Widths - array - (Required except for the standard 14 fonts; indirect reference preferred) An array of (LastChar − FirstChar + 1) widths.*
 
 ### Error details
 
-Widths array is missing or has invalid size
+Widths array is missing or has invalid size.
 
 * Object type: `PDSimpleFont`
 * Test condition: `isStandard == true || (Widths_size != null && Widths_size == LastChar - FirstChar + 1)`
@@ -1074,22 +1047,20 @@ Widths array is missing or has invalid size
 * Levels: A, B
 * Additional references: 
   * PDF 1.4 Reference, 5.5.1 - Table 5.8
-
   * PDF 1.4 Reference, 5.5.4 - Table 5.9
-
 
 ## Rule 6.3.3-1
 
 ### Requirement
 
-
 *For any given composite (Type 0) font referenced within a conforming file, the CIDSystemInfo entries of its 
-			CIDFont and CMap dictionaries shall be compatible*
-
+CIDFont and CMap dictionaries shall be compatible.*
 
 ### Error details
 
-Registry and Ordering entries in the CIDFont and CMap dictionaries of a Type 0 font are not compatible
+Registry and Ordering entries in the CIDFont and CMap dictionaries of a Type 0 font are not compatible.
+
+In other words, the Registry and Ordering strings of the CIDSystemInfo dictionaries for that font shall be identical, unless the value of the CMap dictionary UserCMap key is "Identity-H" or "Identity-V".
 
 * Object type: `PDType0Font`
 * Test condition: `areRegistryOrderingCompatible == true`
@@ -1098,19 +1069,21 @@ Registry and Ordering entries in the CIDFont and CMap dictionaries of a Type 0 f
 * Additional references: 
   * PDF 1.4 Reference, 5.6.2
 
-
 ## Rule 6.3.3-2
 
 ### Requirement
 
-
 *For all Type 2 CIDFonts, the CIDFont dictionary shall contain a CIDToGIDMap entry that shall be a stream mapping 
-			from CIDs to glyph indices or the name Identity, as described in PDF Reference Table 5.13*
-
+from CIDs to glyph indices or the name Identity, as described in PDF Reference Table 5.13.*
 
 ### Error details
 
-A Type 2 CIDFont dictionary has missing or invalid CIDToGIDMap entry
+A Type 2 CIDFont dictionary has missing or invalid CIDToGIDMap entry.
+
+For Type 2, the CIDFont program is actually a TrueType font program, which has no native notion of CIDs. In a TrueType font program, glyph descriptions are identified by glyph index values. Glyph indices are internal to the font and are not
+defined consistently from one font to another. Instead, a TrueType font program contains a "cmap" table that provides mappings directly from character codes to glyph indices for one or more predefined encodings.
+
+If the TrueType font program is embedded, the Type 2 CIDFont dictionary must contain a CIDToGIDMap entry that maps CIDs to the glyph indices for the appropriate glyph descriptions in that font program.
 
 * Object type: `PDCIDFont`
 * Test condition: `Subtype != "CIDFontType2" || CIDToGIDMap != null`
