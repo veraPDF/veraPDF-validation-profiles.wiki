@@ -25,7 +25,6 @@ File header does not start at byte offset 0 or does not correctly identify the v
 *The file header line shall be immediately followed by a comment consisting of a % character followed by at 
 least four characters, each of whose encoded byte values shall have a decimal value greater than 127.*
 
-
 ### Error details
 
 Binary comment in the file header is missing or does not conform to Rule 6.1.2-2. 
@@ -41,9 +40,7 @@ The presence of encoded character byte values greater than decimal 127 near the 
 
 ### Requirement
 
-
-*The file trailer dictionary shall contain the ID keyword. The file trailer referred to is either the last trailer dictionary in a PDF file, as described in PDF Reference 3.4.4 and 3.4.5, or the first page trailer in a linearized PDF file, as described in PDF Reference F.2*
-
+*The file trailer dictionary shall contain the ID keyword. The file trailer referred to is either the last trailer dictionary in a PDF file, as described in PDF Reference 3.4.4 and 3.4.5, or the first page trailer in a linearized PDF file, as described in PDF Reference F.2.*
 
 ### Error details
 
@@ -65,7 +62,7 @@ last updated. When a file is first written, both identifiers are set to the same
 
 ### Requirement
 
-*The keyword Encrypt shall not be used in the trailer dictionary*
+*The keyword Encrypt shall not be used in the trailer dictionary.*
 
 ### Error details
 
@@ -83,9 +80,7 @@ access permissions.
 
 ### Requirement
 
-
 *No data shall follow the last end-of-file marker except a single optional end-of-line marker.*
-
 
 ### Error details
 
@@ -119,7 +114,6 @@ As a result of this optimization, the ID of the linearized PDF can be fount in t
 * Additional references: 
   * ISO 19005-1:2005/Cor.2:2011, 6.1.3
   * Rule 6.1.3-1
-
 
 ## Rule 6.1.4-1
 
@@ -981,6 +975,12 @@ A Font dictionary has missing or invalid Subtype entry.
 ### Error details
 
 A BaseFont entry is missing or has invalid type.
+
+For Type 1 fonts, this is usually the value of the FontName entry in the font program. The PostScript name of the font can be used to find the font’s definition in the viewer application or its environment. It is also the name that will be used when printing to a PostScript output device.
+
+For TrueType fonts the value of BaseFont is determined in one of two ways:
+* the PostScript name that is an optional entry in the "name" table of the TrueType font itself.
+* In the absence of such an entry in the "name" table, a PostScript name is derived from the name by which the font is known in the host operating system.
 
 * Object type: `PDFont`
 * Test condition: `Subtype == "Type3" || fontName != null`
