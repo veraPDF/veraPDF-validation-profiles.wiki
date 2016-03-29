@@ -22,8 +22,7 @@ File header does not start at byte offset 0 or does not correctly identify the v
 
 ### Requirement
 
-*The file header line shall be immediately followed by a comment consisting of a % character followed by at 
-least four characters, each of whose encoded byte values shall have a decimal value greater than 127.*
+>*The file header line shall be immediately followed by a comment consisting of a % character followed by at least four characters, each of whose encoded byte values shall have a decimal value greater than 127.*
 
 ### Error details
 
@@ -40,7 +39,7 @@ The presence of encoded character byte values greater than decimal 127 near the 
 
 ### Requirement
 
-*The file trailer dictionary shall contain the ID keyword. The file trailer referred to is either the last trailer dictionary in a PDF file, as described in PDF Reference 3.4.4 and 3.4.5, or the first page trailer in a linearized PDF file, as described in PDF Reference F.2.*
+>*The file trailer dictionary shall contain the ID keyword. The file trailer referred to is either the last trailer dictionary in a PDF file, as described in PDF Reference 3.4.4 and 3.4.5, or the first page trailer in a linearized PDF file, as described in PDF Reference F.2.*
 
 ### Error details
 
@@ -62,7 +61,7 @@ last updated. When a file is first written, both identifiers are set to the same
 
 ### Requirement
 
-*The keyword Encrypt shall not be used in the trailer dictionary.*
+>*The keyword Encrypt shall not be used in the trailer dictionary.*
 
 ### Error details
 
@@ -80,7 +79,7 @@ access permissions.
 
 ### Requirement
 
-*No data shall follow the last end-of-file marker except a single optional end-of-line marker.*
+>*No data shall follow the last end-of-file marker except a single optional end-of-line marker.*
 
 ### Error details
 
@@ -97,7 +96,7 @@ The trailer of a PDF file enables an application reading the file to quickly fin
 
 ### Requirement
 
-*In a linearized PDF, if the ID keyword is present in both the first page trailer dictionary and the last trailer dictionary, the value to both instances of the ID keyword shall be identical.*
+>*In a linearized PDF, if the ID keyword is present in both the first page trailer dictionary and the last trailer dictionary, the value to both instances of the ID keyword shall be identical.*
 
 ### Error details
 
@@ -119,7 +118,7 @@ As a result of this optimization, the ID of the linearized PDF can be fount in t
 
 ### Requirement
 
-*In a cross reference subsection header the starting object number and the range shall be separated by a single SPACE character (20h).*
+>*In a cross reference subsection header the starting object number and the range shall be separated by a single SPACE character (20h).*
 
 ### Error details
 
@@ -138,7 +137,7 @@ The cross-reference table is the only part of a PDF file with a fixed format; th
 
 ### Requirement
 
-*The xref keyword and the cross reference subsection header shall be separated by a single EOL marker.*
+>*The xref keyword and the cross reference subsection header shall be separated by a single EOL marker.*
 
 ### Error details
 
@@ -157,7 +156,7 @@ As mentioned in Rule 6.1.4-1, any variations in cross reference table format may
 
 ### Requirement
 
-*Hexadecimal strings shall contain an even number of non-white-space characters.*
+>*Hexadecimal strings shall contain an even number of non-white-space characters.*
 
 ### Error details
 
@@ -186,7 +185,7 @@ White-space characters are defined as NULL (00h), TAB (09h), LINE FEED (0Ah), FO
 
 ### Requirement
 
-*All non-white-space characters in hexadecimal strings shall be in the range 0 to 9, A to F or a to f.*
+>*All non-white-space characters in hexadecimal strings shall be in the range 0 to 9, A to F or a to f.*
 
 ### Error details
 
@@ -203,7 +202,7 @@ Hexadecimal string contains non-white-space characters outside the range 0 to 9,
 
 ### Requirement
 
-*The value of the Length key specified in the stream dictionary shall match the number of bytes in the file following the LINE FEED character after the stream keyword and preceding the EOL marker before the endstream keyword.*
+>*The value of the Length key specified in the stream dictionary shall match the number of bytes in the file following the LINE FEED character after the stream keyword and preceding the EOL marker before the endstream keyword.*
 
 ### Error details
 
@@ -220,7 +219,7 @@ Every stream dictionary has a Length entry that indicates how many bytes of the 
 
 ### Requirement
 
-*The stream keyword shall be followed either by a CARRIAGE RETURN (0Dh) and LINE FEED (0Ah) character sequence or by a single LINE FEED character. The endstream keyword shall be preceded by an EOL marker.*
+>*The stream keyword shall be followed either by a CARRIAGE RETURN (0Dh) and LINE FEED (0Ah) character sequence or by a single LINE FEED character. The endstream keyword shall be preceded by an EOL marker.*
 
 ### Error details
 
@@ -237,7 +236,7 @@ These requirements remove potential ambiguity regarding the ending of stream con
 
 ### Requirement
 
-*A stream object dictionary shall not contain the F, FFilter, or FDecodeParms keys.*
+>*A stream object dictionary shall not contain the F, FFilter, or FDecodeParms keys.*
 
 ### Error details
 
@@ -256,7 +255,7 @@ These keys are used to point to document content external to the file. The expli
 
 ### Requirement
 
-*The object number and generation number shall be separated by a single white-space character. The generation number and obj keyword shall be separated by a single white-space character. The object number and endobj keyword shall each be preceded by an EOL marker. The obj and endobj keywords shall each be followed by an EOL marker.*
+>*The object number and generation number shall be separated by a single white-space character. The generation number and obj keyword shall be separated by a single white-space character. The object number and endobj keyword shall each be preceded by an EOL marker. The obj and endobj keywords shall each be followed by an EOL marker.*
 
 ### Error details
 
@@ -273,7 +272,7 @@ The definition of an indirect object in a PDF file consists of its object number
 
 ### Requirement
 
-*The LZWDecode filter shall not be permitted.*
+>*The LZWDecode filter shall not be permitted.*
 
 ### Error details
 
@@ -290,7 +289,7 @@ The use of the LZW compression algorithm has been subject to intellectual proper
 
 ### Requirement
 
-*The LZWDecode filter shall not be permitted*
+>*The LZWDecode filter shall not be permitted*
 
 ### Error details
 
@@ -309,7 +308,7 @@ Inline images are defined directly within the content stream in which it will be
 
 ### Requirement
 
-*A file specification dictionary, as defined in PDF 3.10.2, shall not contain the EF key.*
+>*A file specification dictionary, as defined in PDF 3.10.2, shall not contain the EF key.*
 
 ### Error details
 
@@ -330,7 +329,7 @@ preservation efforts.
 
 ### Requirement
 
-*A file's name dictionary, as defined in PDF Reference 3.6.3, shall not contain the EmbeddedFiles key.*
+>*A file's name dictionary, as defined in PDF Reference 3.6.3, shall not contain the EmbeddedFiles key.*
 
 ### Error details
 
@@ -349,7 +348,7 @@ PDF/A-1 standard does not permit embedded files. This requirement was relaxed in
 
 ### Requirement
 
-*Largest Integer value is 2,147,483,647. Smallest integer value is -2,147,483,648.*
+>*Largest Integer value is 2,147,483,647. Smallest integer value is -2,147,483,648.*
 
 ### Error details
 
@@ -366,7 +365,7 @@ Integer value is out of range.
 
 ### Requirement
 
-*Absolute real value must be less than or equal to 32767.0.*
+>*Absolute real value must be less than or equal to 32767.0.*
 
 ### Error details
 
@@ -383,7 +382,7 @@ Real value is out of range.
 
 ### Requirement
 
-*Maximum length of a string (in bytes) is 65535.*
+>*Maximum length of a string (in bytes) is 65535.*
 
 ### Error details
 
@@ -400,7 +399,7 @@ Maximum length of a String (65535) is exceeded.
 
 ### Requirement
 
-*Maximum length of a name (in bytes) is 127.*
+>*Maximum length of a name (in bytes) is 127.*
 
 ### Error details
 
@@ -417,7 +416,7 @@ Maximum length of a Name (127) is exceeded.
 
 ### Requirement
 
-*Maximum capacity of an array (in elements) is 8191.*
+>*Maximum capacity of an array (in elements) is 8191.*
 
 ### Error details
 
@@ -434,7 +433,7 @@ Maximum capacity of an array (8191) is exceeded.
 
 ### Requirement
 
-*Maximum capacity of a dictionary (in entries) is 4095.*
+>*Maximum capacity of a dictionary (in entries) is 4095.*
 
 ### Error details
 
@@ -451,7 +450,7 @@ Maximum capacity of a dictionary (4095) is exceeded.
 
 ### Requirement
 
-*Maximum number of indirect objects in a PDF file is 8,388,607.*
+>*Maximum number of indirect objects in a PDF file is 8,388,607.*
 
 ### Error details
 
@@ -468,7 +467,7 @@ Maximum number of indirect objects (8,388,607) in a PDF file is exceeded.
 
 ### Requirement
 
-*Maximum depth of graphics state nesting by q and Q operators is 28.*
+>*Maximum depth of graphics state nesting by q and Q operators is 28.*
 
 ### Error details
 
@@ -485,7 +484,7 @@ Maximum depth of graphics state nesting (q and Q operators) is exceeded.
 
 ### Requirement
 
-*Maximum number of DeviceN components is 8.*
+>*Maximum number of DeviceN components is 8.*
 
 ### Error details
 
@@ -502,7 +501,7 @@ Maximum number of DeviceN components (8) is exceeded.
 
 ### Requirement
 
-*Maximum value of a CID (character identifier) is 65,535.*
+>*Maximum value of a CID (character identifier) is 65,535.*
 
 ### Error details
 
@@ -519,7 +518,7 @@ Maximum value of a CID (65,535) is exceeded.
 
 ### Requirement
 
-*The document catalog dictionary shall not contain a key with the name OCProperties.*
+>*The document catalog dictionary shall not contain a key with the name OCProperties.*
 
 ### Error details
 
@@ -536,7 +535,7 @@ The explicit prohibition of the OCProperties key has the implicit effect of disa
 
 ### Requirement
 
-*A PDF/A-1 OutputIntent is an OutputIntent dictionary, as defined by PDF Reference 9.10.4, that is included in the file's OutputIntents array and has GTS_PDFA1 as the value of its S key and a valid ICC profile stream as the value its DestOutputProfile key.*
+>*A PDF/A-1 OutputIntent is an OutputIntent dictionary, as defined by PDF Reference 9.10.4, that is included in the file's OutputIntents array and has GTS_PDFA1 as the value of its S key and a valid ICC profile stream as the value its DestOutputProfile key.*
 
 ### Error details
 
@@ -565,8 +564,7 @@ It is generally accepted in practice that PDF/A-1 documents may use any ICC colo
 
 ### Requirement
 
-*If a file's OutputIntents array contains more than one entry, then all entries that contain a DestOutputProfile
-key shall have as the value of that key the same indirect object, which shall be a valid ICC profile stream.*
+>*If a file's OutputIntents array contains more than one entry, then all entries that contain a DestOutputProfile key shall have as the value of that key the same indirect object, which shall be a valid ICC profile stream.*
 
 ### Error details
 
@@ -585,7 +583,7 @@ The requirement for all output intent dictionaries to share the same output ICC 
 
 ### Requirement
 
-*All ICCBased colour spaces shall be embedded as ICC profile streams as described in PDF Reference 4.5*
+>*All ICCBased colour spaces shall be embedded as ICC profile streams as described in PDF Reference 4.5*
 
 ### Error details
 
@@ -607,47 +605,10 @@ ICC profiles can be used in PDF documents to identify the source color spaces. S
 
 ### Requirement
 
-*DeviceRGB may be used only if the file has a PDF/A-1 OutputIntent that uses an RGB colour space.*
+>*DeviceRGB may be used only if the file has a PDF/A-1 OutputIntent that uses an RGB colour space.*
 
 ### Error details
-
-DeviceRGB colour space is used without RGB-based output intent ICC profile.
-
-A conforming PDF/A document may use either the DeviceRGB or DeviceCMYK colour space but shall not use both. If an
-uncalibrated colour space is used in a file then that file shall contain an PDF/A-1 OutputIntent specifying the output ICC profiles with matching colour space.
-
-When rendering colours specified in a device-dependent colour space a conforming reader shall use the file's
-PDF/A-1 OutputIntent dictionary as the source colour space. This guarantees unambigous and device-independent representation of all colours used in the conforming PDF/A document.
-
-* Object type: `PDDeviceRGB`
-* Test condition: `gOutputCS != null && gOutputCS == "RGB "`
-* Specification: ISO 19005-1:2005
-* Levels: A, B
-
-## Rule 6.2.3-3
-
-### Requirement
-
-*DeviceCMYK may be used only if the file has a PDF/A-1 OutputIntent that uses a CMYK colour space.*
-
-### Error details
-
-DeviceCMYK colour space is used without CMYK-based output intent ICC profile.
-
-A conforming PDF/A document may use either the DeviceRGB or DeviceCMYK colour space but shall not use both. If an
-uncalibrated colour space is used in a file then that file shall contain an PDF/A-1 OutputIntent specifying the output ICC profiles with matching colour space.
-
-When rendering colours specified in a device-dependent colour space a conforming reader shall use the file's
-PDF/A-1 OutputIntent dictionary as the source colour space. This guarantees unambigous and device-independent representation of all colours used in the conforming PDF/A document.
-
-* Object type: `PDDeviceCMYK`
-* Test condition: `gOutputCS != null && gOutputCS == "CMYK"`
-* Specification: ISO 19005-1:2005
-* Levels: A, B
-
-## Rule 6.2.3-4
-
-### Requirement
+>*### Requirement
 
 *If an uncalibrated colour space is used in a file then that file shall contain a PDF/A-1 OutputIntent, as defined in 6.2.2.*
 
@@ -684,7 +645,7 @@ black = 1.0 – gray
 ### Requirement
 
 
-*All ICCBased colour spaces shall be embedded as ICC profile streams as described in PDF Reference 4.5.*
+>*All ICCBased colour spaces shall be embedded as ICC profile streams as described in PDF Reference 4.5.*
 
 ### Error details
 
@@ -708,7 +669,7 @@ use the Alternate colour space specified in an ICC profile stream dictionary.
 
 ### Requirement
 
-*An Image dictionary shall not contain the Alternates key.*
+>*An Image dictionary shall not contain the Alternates key.*
 
 ### Error details
 
@@ -727,7 +688,7 @@ Alternate images provide a straightforward and backward-compatible way to includ
 
 ### Requirement
 
-*An XObject dictionary (Image or Form) shall not contain the OPI key.*
+>*An XObject dictionary (Image or Form) shall not contain the OPI key.*
 
 ### Error details
 
@@ -750,7 +711,7 @@ Similar to Rule 6.2.4-1, this mechanism is prohibited in PDF/A-compliant documen
 
 ### Requirement
 
-*If an Image dictionary contains the Interpolate key, its value shall be false.*
+>*If an Image dictionary contains the Interpolate key, its value shall be false.*
 
 ### Error details
 
@@ -772,7 +733,7 @@ However, the interpolation algorithm is implementation-dependent and is not spec
 
 ### Requirement
 
-*A form XObject dictionary shall not contain the Subtype2 key with a value of PS or the PS key.*
+>*A form XObject dictionary shall not contain the Subtype2 key with a value of PS or the PS key.*
 
 ### Error details
 
@@ -791,7 +752,7 @@ In earlier versions of PDF, a content stream can include PostScript language fra
 
 ### Requirement
 
-*A conforming file shall not contain any reference XObjects.*
+>*A conforming file shall not contain any reference XObjects.*
 
 ### Error details
 
@@ -812,7 +773,7 @@ As this makes the inital PDF document depentent on the presence of external reso
 
 ### Requirement
 
-*A conforming file shall not contain any PostScript XObjects.*
+>*A conforming file shall not contain any PostScript XObjects.*
 
 ### Error details
 
@@ -833,7 +794,7 @@ with reliable and predictable rendering. See Rule 6.2.5-1 for more detail.
 
 ### Requirement
 
-*An ExtGState dictionary shall not contain the TR key.*
+>*An ExtGState dictionary shall not contain the TR key.*
 
 ### Error details
 
@@ -856,7 +817,7 @@ As this may lead in significantly different visual appearance of PDF documents o
 
 ### Requirement
 
-*An ExtGState dictionary shall not contain the TR2 key with a value other than Default.*
+>*An ExtGState dictionary shall not contain the TR2 key with a value other than Default.*
 
 ### Error details
 
@@ -875,7 +836,7 @@ The TR2 key has the same meaning as TR key (see Rule 6.2.8-1) except that the va
 
 ### Requirement
 
-*Where a rendering intent is specified, its value shall be one of the four values defined in PDF Reference RelativeColorimetric, AbsoluteColorimetric, Perceptual or Saturation.*
+>*Where a rendering intent is specified, its value shall be one of the four values defined in PDF Reference RelativeColorimetric, AbsoluteColorimetric, Perceptual or Saturation.*
 
 ### Error details
 
@@ -899,7 +860,7 @@ However, that the exact set of rendering intents supported may vary from one out
 
 ### Requirement
 
-*A content stream shall not contain any operators not defined in PDF Reference even if such operators are bracketed by the BX/EX compatibility operators.*
+>*A content stream shall not contain any operators not defined in PDF Reference even if such operators are bracketed by the BX/EX compatibility operators.*
 
 ### Error details
 
@@ -925,9 +886,9 @@ PDF Reference its use is implicitly prohibited by PDF/A-1 specification.
 
 ### Requirement
 
-*All fonts used in a conforming file shall conform to the font specifications defined in PDF Reference 5.5. 
-<br/>
-Type - name - (Required) The type of PDF object that this dictionary describes; must be Font for a font dictionary.*
+>*All fonts used in a conforming file shall conform to the font specifications defined in PDF Reference 5.5.*
+
+>*Type - name - (Required) The type of PDF object that this dictionary describes; must be Font for a font dictionary.*
 
 ### Error details
 
@@ -947,8 +908,9 @@ A Font dictionary has missing or invalid Type entry
 
 ### Requirement
 
-*All fonts used in a conforming file shall conform to the font specifications defined in PDF Reference 5.5. 
-<br/>Subtype - name - (Required) The type of font; must be "Type1" for Type 1 fonts, "MMType1" for multiple master fonts, "TrueType" for TrueType fonts "Type3" for Type 3 fonts, "Type0" for Type 0 fonts and "CIDFontType0" or "CIDFontType2" for CID fonts.*
+>*All fonts used in a conforming file shall conform to the font specifications defined in PDF Reference 5.5.*
+
+>*Subtype - name - (Required) The type of font; must be "Type1" for Type 1 fonts, "MMType1" for multiple master fonts, "TrueType" for TrueType fonts "Type3" for Type 3 fonts, "Type0" for Type 0 fonts and "CIDFontType0" or "CIDFontType2" for CID fonts.*
 
 ### Error details
 
@@ -971,8 +933,9 @@ The correct value of the Subtype entry in the font dictionary is critical for th
 
 ### Requirement
 
-*All fonts used in a conforming file shall conform to the font specifications defined in PDF Reference 5.5. 
-<br/>BaseFont - name - (Required) The PostScript name of the font.*
+>*All fonts used in a conforming file shall conform to the font specifications defined in PDF Reference 5.5.*
+
+>*BaseFont - name - (Required) The PostScript name of the font.*
 
 ### Error details
 
@@ -996,8 +959,9 @@ For TrueType fonts the value of BaseFont is determined in one of two ways. It is
 
 ### Requirement
 
-*All fonts used in a conforming file shall conform to the font specifications defined in PDF Reference 5.5. 
-<br/>FirstChar - integer - (Required except for the standard 14 fonts) The first character code defined in the font's Widths array.*
+>*All fonts used in a conforming file shall conform to the font specifications defined in PDF Reference 5.5.*
+
+>*FirstChar - integer - (Required except for the standard 14 fonts) The first character code defined in the font's Widths array.*
 
 ### Error details
 
@@ -1024,8 +988,9 @@ These fonts, or their font metrics and suitable substitution fonts, are guarante
 
 ### Requirement
 
-*All fonts used in a conforming file shall conform to the font specifications defined in PDF Reference 5.5. 
-<br/>FirstChar - integer - (Required except for the standard 14 fonts) The first character code defined in the font's Widths array.*
+>*All fonts used in a conforming file shall conform to the font specifications defined in PDF Reference 5.5.*
+
+>*FirstChar - integer - (Required except for the standard 14 fonts) The first character code defined in the font's Widths array.*
 
 ### Error details
 
@@ -1046,8 +1011,9 @@ See also Rule 6.3.2-4.
 
 ### Requirement
 
-*All fonts used in a conforming file shall conform to the font specifications defined in PDF Reference 5.5. 
-<br/>Widths - array - (Required except for the standard 14 fonts; indirect reference preferred) An array of (LastChar − FirstChar + 1) widths.*
+>*All fonts used in a conforming file shall conform to the font specifications defined in PDF Reference 5.5.*
+
+>*Widths - array - (Required except for the standard 14 fonts; indirect reference preferred) An array of (LastChar − FirstChar + 1) widths.*
 
 ### Error details
 
@@ -1068,8 +1034,7 @@ See also Rule 6.3.2-4.
 
 ### Requirement
 
-*For any given composite (Type 0) font referenced within a conforming file, the CIDSystemInfo entries of its 
-CIDFont and CMap dictionaries shall be compatible.*
+>*For any given composite (Type 0) font referenced within a conforming file, the CIDSystemInfo entries of its CIDFont and CMap dictionaries shall be compatible.*
 
 ### Error details
 
@@ -1090,8 +1055,7 @@ PDF/A-1 standard requires that the Registry and Ordering strings of the CIDSyste
 
 ### Requirement
 
-*For all Type 2 CIDFonts, the CIDFont dictionary shall contain a CIDToGIDMap entry that shall be a stream mapping 
-from CIDs to glyph indices or the name Identity, as described in PDF Reference Table 5.13.*
+>*For all Type 2 CIDFonts, the CIDFont dictionary shall contain a CIDToGIDMap entry that shall be a stream mapping from CIDs to glyph indices or the name Identity, as described in PDF Reference Table 5.13.*
 
 ### Error details
 
@@ -1114,7 +1078,7 @@ If the TrueType font program is embedded, the Type 2 CIDFont dictionary must con
 
 ### Requirement
 
-*All CMaps used within a conforming file, except Identity-H and Identity-V, shall be embedded in that file as described in PDF Reference 5.6.4.*
+>*All CMaps used within a conforming file, except Identity-H and Identity-V, shall be embedded in that file as described in PDF Reference 5.6.4.*
 
 ### Error details
 
@@ -1139,7 +1103,7 @@ The "Identity−H" and "Identity−V" CMaps are two predefined CMap names that c
 
 ### Requirement
 
-*For those CMaps that are embedded, the integer value of the WMode entry in the CMap dictionary shall be identical to the WMode value in the embedded CMap stream.*
+>*For those CMaps that are embedded, the integer value of the WMode entry in the CMap dictionary shall be identical to the WMode value in the embedded CMap stream.*
 
 ### Error details
 
@@ -1159,7 +1123,7 @@ In case of embedded CMap file, the writing mode is specified in two different pl
 ### Requirement
 
 
-*The font programs for all fonts used within a conforming file shall be embedded within that file, as defined in PDF Reference 5.8, except when the fonts are used exclusively with text rendering mode 3.*
+>*The font programs for all fonts used within a conforming file shall be embedded within that file, as defined in PDF Reference 5.8, except when the fonts are used exclusively with text rendering mode 3.*
 
 
 ### Error details
@@ -1180,7 +1144,7 @@ Text rendering mode 3 specifies that glyphs are not stroked, filled or used as a
 
 ### Requirement
 
-*Embedded font programs shall define all font glyphs referenced for rendering with a conforming file.*
+>*Embedded font programs shall define all font glyphs referenced for rendering with a conforming file.*
 
 ### Error details
 
@@ -1199,7 +1163,7 @@ There is no exemption from the requirements of this rule for the 14 standard Typ
 
 ### Requirement
 
-*For all Type 1 font subsets referenced within a conforming file, the font descriptor dictionary shall include a CharSet string listing the character names defined in the font subset, as described in PDF Reference Table 5.18.*
+>*For all Type 1 font subsets referenced within a conforming file, the font descriptor dictionary shall include a CharSet string listing the character names defined in the font subset, as described in PDF Reference Table 5.18.*
 
 ### Error details
 
@@ -1218,8 +1182,7 @@ Font subsets are acceptable by PDF/A as long as the embedded font programs provi
 
 ### Requirement
 
-*For all CIDFont subsets referenced within a conforming file, the font descriptor dictionary shall include a
-CIDSet stream identifying which CIDs are present in the embedded CIDFont file, as described in PDF Reference Table 5.20.*
+>*For all CIDFont subsets referenced within a conforming file, the font descriptor dictionary shall include a CIDSet stream identifying which CIDs are present in the embedded CIDFont file, as described in PDF Reference Table 5.20.*
 
 ### Error details
 
@@ -1241,7 +1204,7 @@ See also Rule 6.3.5-2.
 
 ### Requirement
 
-*For every font embedded in a conforming file, the glyph width information stored in the Widths entry of the font dictionary and in the embedded font program shall be consistent.*
+>*For every font embedded in a conforming file, the glyph width information stored in the Widths entry of the font dictionary and in the embedded font program shall be consistent.*
 
 ### Error details
 
@@ -1258,7 +1221,7 @@ This requirement is necessary to ensure predictable font rendering, regardless o
 
 ### Requirement
 
-*All non-symbolic TrueType fonts shall specify MacRomanEncoding or WinAnsiEncoding, either as the value of the Encoding entry in the font dictionary or as the value of the BaseEncoding entry in the dictionary that is the value of the Encoding entry in the font dictionary. If the value of the Encoding entry is a dictionary, it shall not contain a Differences entry.*
+>*All non-symbolic TrueType fonts shall specify MacRomanEncoding or WinAnsiEncoding, either as the value of the Encoding entry in the font dictionary or as the value of the BaseEncoding entry in the dictionary that is the value of the Encoding entry in the font dictionary. If the value of the Encoding entry is a dictionary, it shall not contain a Differences entry.*
 
 ### Error details
 
@@ -1284,7 +1247,7 @@ it uses the standard names for those characters. The characters in this characte
 
 ### Requirement
 
-*All symbolic TrueType fonts shall not specify an Encoding entry in the font dictionary.*
+>*All symbolic TrueType fonts shall not specify an Encoding entry in the font dictionary.*
 
 ### Error details
 
@@ -1306,7 +1269,7 @@ A Font is called symbolic if it contains characters outside the Adobe standard L
 
 ### Requirement
 
-*Font programs' "cmap" tables for all symbolic TrueType fonts shall contain exactly one encoding.*
+>*Font programs' "cmap" tables for all symbolic TrueType fonts shall contain exactly one encoding.*
 
 ### Error details
 
@@ -1331,7 +1294,7 @@ A Font is called symbolic if it contains characters outside the Adobe standard L
 
 ### Requirement
 
-*If an SMask key appears in an ExtGState dictionary, its value shall be None.*
+>*If an SMask key appears in an ExtGState dictionary, its value shall be None.*
 
 ### Error details
 
@@ -1352,7 +1315,7 @@ This provision anlong with Rules 6.4-2 to 6.4-6 prohibits the use of transparenc
 
 ### Requirement
 
-*An XObject dictionary shall not contain the SMask key.*
+>*An XObject dictionary shall not contain the SMask key.*
 
 ### Error details
 
@@ -1373,8 +1336,9 @@ This provision anlong with Rules 6.4-1 and 6.4.3 to 6.4-6 prohibits the use of t
 
 ### Requirement
 
-*A Group object with an S key with a value of Transparency shall not be included in a form XObject. 
-A Group object with an S key with a value of Transparency shall not be included in a page dictionary.*
+>*A Group object with an S key with a value of Transparency shall not be included in a form XObject.*
+
+>*A Group object with an S key with a value of Transparency shall not be included in a page dictionary.*
 
 ### Error details
 
@@ -1398,7 +1362,7 @@ This provision anlong with Rules 6.4-1, 6.4-2 and 6.4.4 to 6.4-6 prohibits the u
 
 ### Requirement
 
-*The following keys, if present in an ExtGState object, shall have the values shown: BM - Normal or Compatible.*
+>*The following keys, if present in an ExtGState object, shall have the values shown: BM - Normal or Compatible.*
 
 ### Error details
 
@@ -1421,7 +1385,7 @@ This provision anlong with Rules 6.4-1 to 6.4-3, 6.4.5 and 6.4-6 prohibits the u
 
 ### Requirement
 
-*The following keys, if present in an ExtGState object, shall have the values shown: CA - 1.0.*
+>*The following keys, if present in an ExtGState object, shall have the values shown: CA - 1.0.*
 
 ### Error details
 
@@ -1442,7 +1406,7 @@ This provision anlong with Rules 6.4-1 to 6.4-4 and 6.4-6 prohibits the use of t
 
 ### Requirement
 
-*The following keys, if present in an ExtGState object, shall have the values shown: ca - 1.0.*
+>*The following keys, if present in an ExtGState object, shall have the values shown: ca - 1.0.*
 
 ### Error details
 
@@ -1463,8 +1427,7 @@ This provision anlong with Rules 6.4-1 to 6.4-5 prohibits the use of transparenc
 
 ### Requirement
 
-*Annotation types not defined in PDF Reference shall not be permitted. Additionally, the FileAttachment, 
-Sound and Movie types shall not be permitted.*
+>*Annotation types not defined in PDF Reference shall not be permitted. Additionally, the FileAttachment, Sound and Movie types shall not be permitted.*
 
 ### Error details
 
@@ -1488,7 +1451,7 @@ Support for multimedia content is outside the scope of PDF/A-1, and, thus, annot
 
 ### Requirement
 
-*An annotation dictionary shall not contain the CA key with a value other than 1.0.*
+>*An annotation dictionary shall not contain the CA key with a value other than 1.0.*
 
 ### Error details
 
@@ -1508,8 +1471,7 @@ The CA key specifies the constant opacity value to be used in painting the annot
 
 ### Requirement
 
-*An annotation dictionary shall contain the F key. The F key’s Print flag bit shall be set to 1 and its Hidden,
-Invisible and NoView flag bits shall be set to 0.*
+>*An annotation dictionary shall contain the F key. The F key’s Print flag bit shall be set to 1 and its Hidden, Invisible and NoView flag bits shall be set to 0.*
 
 ### Error details
 
@@ -1536,8 +1498,7 @@ The restrictions on annotation flags prevent the use of annotations that are hid
 
 ### Requirement
 
-*An annotation dictionary shall not contain the C array or the IC array unless the colour space of the
-DestOutputProfile in the PDF/A-1 OutputIntent dictionary, defined in 6.2.2, is RGB.*
+>*An annotation dictionary shall not contain the C array or the IC array unless the colour space of the DestOutputProfile in the PDF/A-1 OutputIntent dictionary, defined in 6.2.2, is RGB.*
 
 ### Error details
 
@@ -1555,7 +1516,7 @@ appearance stream are indirectly defined by means of the PDF/A-1 OutputIntent. S
 
 ### Requirement
 
-*For all annotation dictionaries containing an AP key, the appearance dictionary that it defines as its value shall contain only the N key. If an annotation dictionary's Subtype key has a value of Widget and its FT key has a value of Btn, the value of the N key shall be an appearance subdictionary; otherwise the value of the N key shall be an appearance stream.*
+>*For all annotation dictionaries containing an AP key, the appearance dictionary that it defines as its value shall contain only the N key. If an annotation dictionary's Subtype key has a value of Widget and its FT key has a value of Btn, the value of the N key shall be an appearance subdictionary; otherwise the value of the N key shall be an appearance stream.*
 
 ### Error details
 
@@ -1582,7 +1543,7 @@ Even if a Button form field has only one state, it is still required to have an 
 
 ### Requirement
 
-*The Launch, Sound, Movie, ResetForm, ImportData and JavaScript actions shall not be permitted. Additionally, the deprecated set-state and no-op actions shall not be permitted. The Hide action shall not be permitted.*
+>*The Launch, Sound, Movie, ResetForm, ImportData and JavaScript actions shall not be permitted. Additionally, the deprecated set-state and no-op actions shall not be permitted. The Hide action shall not be permitted.*
 
 ### Error details
 
@@ -1602,7 +1563,7 @@ Support for multimedia content is outside the scope of PDF/A-1. The ResetForm ac
 
 ### Requirement
 
-*Named actions other than NextPage, PrevPage, FirstPage, and LastPage shall not be permitted.*
+>*Named actions other than NextPage, PrevPage, FirstPage, and LastPage shall not be permitted.*
 
 ### Error details
 
@@ -1622,7 +1583,7 @@ any document using them will not be portable.
 
 ### Requirement
 
-*Interactive form fields shall not perform actions of any type.*
+>*Interactive form fields shall not perform actions of any type.*
 
 ### Error details
 
@@ -1639,7 +1600,7 @@ Such actions may modify the values of the forms and alter the visual representat
 
 ### Requirement
 
-*A Widget annotation dictionary shall not include an AA entry for an additional-actions dictionary.*
+>*A Widget annotation dictionary shall not include an AA entry for an additional-actions dictionary.*
 
 ### Error details
 
@@ -1654,7 +1615,7 @@ A Widget annotation contains an additional-actions dictionary (AA entry).
 
 ### Requirement
 
-*A Field dictionary shall not include an AA entry for an additional-actions dictionary.*
+>*A Field dictionary shall not include an AA entry for an additional-actions dictionary.*
 
 ### Error details
 
@@ -1673,7 +1634,7 @@ preservation efforts.
 
 ### Requirement
 
-*The document catalog dictionary shall not include an AA entry for an additional-actions dictionary.*
+>*The document catalog dictionary shall not include an AA entry for an additional-actions dictionary.*
 
 ### Error details
 
@@ -1692,7 +1653,7 @@ preservation efforts.
 
 ### Requirement
 
-*The document catalog dictionary of a conforming file shall contain the Metadata key.*
+>*The document catalog dictionary of a conforming file shall contain the Metadata key.*
 
 ### Error details
 
@@ -1713,7 +1674,7 @@ A metadata stream can be attached to a document through the Metadata entry in th
 
 ### Requirement
 
-*Metadata object stream dictionaries shall not contain the Filter key.*
+>*Metadata object stream dictionaries shall not contain the Filter key.*
 
 ### Error details
 
@@ -1731,7 +1692,7 @@ streams as plain text that is visible to non-PDF aware tools.
 
 ### Requirement
 
-*If a document information dictionary does appear at a document, then all of its entries that have analogous properties in predefined XMP schemas, shall also be embedded in the file in XMP form with equivalent values.*
+>*If a document information dictionary does appear at a document, then all of its entries that have analogous properties in predefined XMP schemas, shall also be embedded in the file in XMP form with equivalent values.*
 
 ### Error details
 
@@ -1752,7 +1713,7 @@ their analogous XMP properties has the implicit effect of providing unambiguous 
 
 ### Requirement
 
-*The bytes attribute shall not be used in the header of an XMP packet.*
+>*The bytes attribute shall not be used in the header of an XMP packet.*
 
 ### Error details
 
@@ -1769,7 +1730,7 @@ Both the bytes and encoding attributes are deprecated in XMP Specification.
 
 ### Requirement
 
-*The encoding attribute shall not be used in the header of an XMP packet.*
+>*The encoding attribute shall not be used in the header of an XMP packet.*
 
 ### Error details
 
@@ -1786,7 +1747,7 @@ Both the bytes and encoding attributes are deprecated in XMP Specification.
 
 ### Requirement
 
-*Extension schema descriptions shall be specified using the PDF/A extension schema description schema defined in this clause.*
+>*Extension schema descriptions shall be specified using the PDF/A extension schema description schema defined in this clause.*
 
 ### Error details
 
@@ -1806,8 +1767,7 @@ An extension schema is any XMP schema that is not defined in XMP Specification. 
 
 ### Requirement
 
-*The extension schema container schema uses the namespace URI "http://www.aiim.org/pdfa/ns/extension/". 
-The required schema namespace prefix is pdfaExtension. pdfaExtension:schemas - Bag Schema - Description of extension schemas.*
+>*The extension schema container schema uses the namespace URI "http://www.aiim.org/pdfa/ns/extension/". The required schema namespace prefix is pdfaExtension. pdfaExtension:schemas - Bag Schema - Description of extension schemas.*
 
 ### Error details
 
@@ -1827,7 +1787,7 @@ Extension schema container srotes a sequence of extension schemas defined in the
 
 ### Requirement
 
-*The Schema type is an XMP structure containing the definition of an extension schema. The field namespace URI is "http://www.aiim.org/pdfa/ns/schema#". The required field namespace prefix is pdfaSchema. The Schema type includes the following fields: pdfaSchema:schema (Text), pdfaSchema:namespaceURI (URI), pdfaSchema:prefix (Text), pdfaSchema:property (Seq Property), pdfaSchema:valueType (Seq ValueType).*
+>*The Schema type is an XMP structure containing the definition of an extension schema. The field namespace URI is "http://www.aiim.org/pdfa/ns/schema#". The required field namespace prefix is pdfaSchema. The Schema type includes the following fields: pdfaSchema:schema (Text), pdfaSchema:namespaceURI (URI), pdfaSchema:prefix (Text), pdfaSchema:property (Seq Property), pdfaSchema:valueType (Seq ValueType).*
 
 
 ### Error details
@@ -1850,9 +1810,7 @@ Invalid Extension Schema definition.
 
 ### Requirement
 
-*The Property type defined is an XMP structure containing the definition of a schema property. The
-field namespace URI is "http://www.aiim.org/pdfa/ns/property#". The required field namespace prefix is
-pdfaProperty. The Property type includes the following fields: pdfaProperty:name (Text), pdfaProperty:valueType (Open Choice of Text), pdfaProperty:category (Closed Choice of Text), pdfaProperty:description (Text).*
+>*The Property type defined is an XMP structure containing the definition of a schema property. The field namespace URI is "http://www.aiim.org/pdfa/ns/property#". The required field namespace prefix is pdfaProperty. The Property type includes the following fields: pdfaProperty:name (Text), pdfaProperty:valueType (Open Choice of Text), pdfaProperty:category (Closed Choice of Text), pdfaProperty:description (Text).*
 
 ### Error details
 
@@ -1872,8 +1830,7 @@ Invalid Property type definition in an extension schema.
 
 ### Requirement
 
-*The ValueType type is an XMP structure containing the definition of all property value
-types used by embedded extension schemas that are not defined in the XMP Specification. The field namespace URI is "http://www.aiim.org/pdfa/ns/type#". The required field namespace prefix is pdfaType. The ValueType type includes the following fields: pdfaType:type (Text), pdfaType:namespaceURI (URI), pdfaType:prefix (Text), pdfaType:description (Text), pdfaType:field (Seq Field).*
+>*The ValueType type is an XMP structure containing the definition of all property value types used by embedded extension schemas that are not defined in the XMP Specification. The field namespace URI is "http://www.aiim.org/pdfa/ns/type#". The required field namespace prefix is pdfaType. The ValueType type includes the following fields: pdfaType:type (Text), pdfaType:namespaceURI (URI), pdfaType:prefix (Text), pdfaType:description (Text), pdfaType:field (Seq Field).*
 
 ### Error details
 
@@ -1894,8 +1851,7 @@ Invalid ValueType type definition in an extension schema.
 
 ### Requirement
 
-*The Field type defined in Table 6 is an XMP structure containing the definition of a property value type field. The field 
-namespace URI is "http://www.aiim.org/pdfa/ns/field#". The required field namespace prefix is pdfaField. The Field type contains the following fields: pdfaField:name (Text), pdfaField:valueType (Open Choice of Text), pdfaField:description (Text).*
+>*The Field type defined in Table 6 is an XMP structure containing the definition of a property value type field. The field namespace URI is "http://www.aiim.org/pdfa/ns/field#". The required field namespace prefix is pdfaField. The Field type contains the following fields: pdfaField:name (Text), pdfaField:valueType (Open Choice of Text), pdfaField:description (Text).*
 
 ### Error details
 
@@ -1914,7 +1870,7 @@ Invalid Field type definition in an extension schema.
 
 ### Requirement
 
-*The metadata stream shall conform to XMP Specification and well formed PDFAExtension Schema for all extensions.*
+>*The metadata stream shall conform to XMP Specification and well formed PDFAExtension Schema for all extensions.*
 
 ### Error details
 
@@ -1932,8 +1888,7 @@ The serialization of the metadata stream does not conform to XMP Specification.
 
 ### Requirement
 
-*Properties specified in XMP form shall use either the predefined schemas defined in XMP Specification, 
-or extension schemas that comply with XMP Specification.*
+>*Properties specified in XMP form shall use either the predefined schemas defined in XMP Specification, or extension schemas that comply with XMP Specification.*
 
 ### Error details
 
@@ -1948,7 +1903,7 @@ A property is either not defined in XMP Specification, or is not defined in any 
 
 ### Requirement
 
-*The PDF/A version and conformance level of a file shall be specified using the PDF/A Identification extension schema.*
+>*The PDF/A version and conformance level of a file shall be specified using the PDF/A Identification extension schema.*
 
 ### Error details
 
@@ -1963,7 +1918,7 @@ The document metadata stream does not contain a PDF/A Identification Schema.
 
 ### Requirement
 
-*The value of pdfaid:part shall be the part number of ISO 19005 to which the file conforms.*
+>*The value of pdfaid:part shall be the part number of ISO 19005 to which the file conforms.*
 
 ### Error details
 
@@ -1978,8 +1933,7 @@ The "part" property of the PDF/A Identification Schema is not equal to 1 for a P
 
 ### Requirement
 
-*A Level A conforming file shall specify the value of pdfaid:conformance as A. A Level B conforming file shall
-specify the value of pdfaid:conformance as B.*
+>*A Level A conforming file shall specify the value of pdfaid:conformance as A. A Level B conforming file shall specify the value of pdfaid:conformance as B.*
 
 ### Error details
 
@@ -2005,9 +1959,7 @@ As Level B requirements for a strict subset of Level A requirements, validation 
 
 ### Requirement
 
-*The PDF/A Identification schema defined in Table 8 uses the namespace URI "http://www.aiim.org/pdfa/ns/id/". 
-The required schema namespace prefix is pdfaid. It contains the following fields: pdfaid:part (Open Choice of Integer), 
-pdfaid:amd (Open Choice of Text), pdfaid:conformance (Open Choice of Text).*
+>*The PDF/A Identification schema defined in Table 8 uses the namespace URI "http://www.aiim.org/pdfa/ns/id/". The required schema namespace prefix is pdfaid. It contains the following fields: pdfaid:part (Open Choice of Integer), pdfaid:amd (Open Choice of Text), pdfaid:conformance (Open Choice of Text).*
 
 ### Error details
 
@@ -2023,7 +1975,7 @@ A property of the PDF/A Identification Schema has an invalid namespace prefix.
 
 ### Requirement
 
-*The document catalog dictionary shall include a MarkInfo dictionary whose sole entry, Marked, shall have a value of true.*
+>*The document catalog dictionary shall include a MarkInfo dictionary whose sole entry, Marked, shall have a value of true.*
 
 ### Error details
 
@@ -2043,7 +1995,7 @@ This setting indicates that the file conforms to the Tagged PDF conventions.
 
 ### Requirement
 
-*The logical structure of the conforming file shall be described by a structure hierarchy rooted in the StructTreeRoot entry of the document catalog dictionary, as described in PDF Reference 9.6.*
+>*The logical structure of the conforming file shall be described by a structure hierarchy rooted in the StructTreeRoot entry of the document catalog dictionary, as described in PDF Reference 9.6.*
 
 ### Error details
 
@@ -2063,7 +2015,7 @@ The logical structure of a document is described by a hierarchy of objects calle
 
 ### Requirement
 
-*Each structure element dictionary in the structure hierarchy shall have a Type entry with the name value of StructElem.*
+>*Each structure element dictionary in the structure hierarchy shall have a Type entry with the name value of StructElem.*
 
 ### Error details
 
@@ -2080,7 +2032,7 @@ Missing or invalid Type entry in the structure element dictionary.
 
 ### Requirement
 
-*The NeedAppearances flag of the interactive form dictionary shall either not be present or shall be false.*
+>*The NeedAppearances flag of the interactive form dictionary shall either not be present or shall be false.*
 
 ### Error details
 
@@ -2099,7 +2051,7 @@ Every form field shall have an appearance dictionary associated with the field's
 
 ### Requirement
 
-*A Widget annotation dictionary or Field dictionary shall not contain the A or AA keys.*
+>*A Widget annotation dictionary or Field dictionary shall not contain the A or AA keys.*
 
 ### Error details
 
@@ -2116,7 +2068,7 @@ These entries define arbitrary JavaScript actions that can alter values of inter
 
 ### Requirement
 
-*A Widget annotation dictionary or Field dictionary shall not contain the A or AA keys.*
+>*A Widget annotation dictionary or Field dictionary shall not contain the A or AA keys.*
 
 ### Error details
 
