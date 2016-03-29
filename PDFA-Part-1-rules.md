@@ -1,4 +1,5 @@
 # PDF/A-1 validation rules
+
 ## Rule 6.1.2-1
 
 ### Requirement
