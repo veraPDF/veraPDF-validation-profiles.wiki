@@ -2090,12 +2090,16 @@ This entry define arbitrary JavaScript actions that can alter values of interact
 
 ### Error details
 
-Form field does not have an appearance dictionary associated with the field's data.
+A form field does not have an appearance dictionary associated with the field's data.
 
 A conforming reader shall render the field according to the appearance dictionary without regard to the form data. Requiring an appearance dictionary 
 ensures the reliable rendering of the form.
 
+Interactive forms use widget annotations to represent the appearance of fields and to manage user interactions.
+
 * Object type: `PDAnnot`
-* Test condition: `Subtype != "Widget" || FT == null || AP != null`
+* Test condition: `Subtype != "Widget" || AP != null`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Additional references:
+  * PDF 1.4 Reference, 8.4.5, Widget Annotations
