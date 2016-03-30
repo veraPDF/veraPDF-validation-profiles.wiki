@@ -2069,7 +2069,7 @@ The file specification dictionary for an embedded file does not contain the AFRe
 Missing or empty Name entry of the optional content configuration dictionary
 
 * Object type: `PDOCConfig`
-* Test condition: `Name != null && Name.length > 0`
+* Test condition: `Name != null && Name.length() > 0`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 
