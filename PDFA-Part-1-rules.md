@@ -609,9 +609,51 @@ ICC profiles can be used in PDF documents to identify the source color spaces. S
 >*DeviceRGB may be used only if the file has a PDF/A-1 OutputIntent that uses an RGB colour space.*
 
 ### Error details
->*### Requirement
 
-*If an uncalibrated colour space is used in a file then that file shall contain a PDF/A-1 OutputIntent, as defined in 6.2.2.*
+DeviceRGB colour space is used without RGB-based output intent ICC profile.
+
+A conforming PDF/A document may use either DeviceRGB or DeviceCMYK colour spaces, but shall not use both. In an uncalibrated 
+colour space is used in a file then that file shall contain an PDF/A-1 OutputIntent specifying the output ICC profile with
+matching colour space.
+
+When rendering colours specified in a device-dependent colour space a conforming reader shall use file's PDF/A-1 OutputIntent
+dictionary as the source colour space. This guarantees unambiguous and device-independent representation of all colours used
+in the conforming PDF/A document.
+
+* Object type: `PDDeviceRGB`
+* Test condition: `gOutputCS != null && gOutputCS == "RGB "`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+
+## Rule 6.2.3-3
+
+### Requirement
+
+>*DeviceCMYK may be used only if the file has a PDF/A-1 OutputIntent that uses an CMYK colour space.*
+
+### Error details
+
+DeviceCMYK colour space is used without RGB-based output intent ICC profile.
+
+A conforming PDF/A document may use either DeviceRGB or DeviceCMYK colour spaces, but shall not use both. In an uncalibrated 
+colour space is used in a file then that file shall contain an PDF/A-1 OutputIntent specifying the output ICC profile with
+matching colour space.
+
+When rendering colours specified in a device-dependent colour space a conforming reader shall use file's PDF/A-1 OutputIntent
+dictionary as the source colour space. This guarantees unambiguous and device-independent representation of all colours used
+in the conforming PDF/A document.
+
+* Object type: `PDDeviceRGB`
+* Test condition: `gOutputCS != null && gOutputCS == "CMYK "`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+
+
+## Rule 6.2.3-4
+
+### Requirement
+
+>*If an uncalibrated colour space is used in a file then that file shall contain a PDF/A-1 OutputIntent, as defined in 6.2.2.*
 
 ### Error details
 
