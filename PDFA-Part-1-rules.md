@@ -643,8 +643,8 @@ When rendering colours specified in a device-dependent colour space a conforming
 dictionary as the source colour space. This guarantees unambiguous and device-independent representation of all colours used
 in the conforming PDF/A document.
 
-* Object type: `PDDeviceRGB`
-* Test condition: `gOutputCS != null && gOutputCS == "CMYK "`
+* Object type: `PDDeviceCMYK`
+* Test condition: `gOutputCS != null && gOutputCS == "CMYK"`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 
