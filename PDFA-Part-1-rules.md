@@ -170,7 +170,7 @@ hexadecimal digits (0–9 and either A–F or a–f) enclosed within angle brack
 
 Each pair of hexadecimal digits defines one byte of the string. White-space characters (such as space, tab, carriage return, line feed, and form feed) are ignored.
 
-### veraPDF Technical Workgroup Notes
+### PDF Validation Technical Working Group notes
 
 White-space characters are defined as NULL (00h), TAB (09h), LINE FEED (0Ah), FORM FEED (0Ch), CARRIGE RETURN (0Dh), SPACE (20h). They may appear within hexadecimal strings for formatting purposes:
 
@@ -548,7 +548,7 @@ The BToA information in ICC profiles connects the PDF colour space with the colo
 
 The ICC specification is an evolving standard. The ICCBased color spaces supported in PDF 1.3 are based on ICC specification version 3.3; those in PDF 1.4 are based on the ICC specification ICC.1:1998-09 and its addendum ICC.1A:1999-04. 
 
-### veraPDF Technical Workgroup Notes
+### PDF Validation Technical Working Group notes
 
 It is generally accepted in practice that PDF/A-1 documents may use any ICC colour profiles with their internal version number "major.minor", where "major" number is 2 or less. Such output profiles are fully backward compatible with the ICC specification ICC.1A:1999-04, which has internal version number "2.3".
 
@@ -1569,7 +1569,7 @@ An annotation can define as many as three separate appearances. The normal appea
 
 In accordance with the PDF 1.4 Specification, 8.4.4, a Button form field needs to have multiple appearance states, each one associated with the specific values that the button can take.
 
-### veraPDF Technical Workgroup Note
+### PDF Validation Technical Working Group notes
 
 Even if a Button form field has only one state, it is still required to have an appearance subdictionary with a single key as its default (and only) state. 
 
