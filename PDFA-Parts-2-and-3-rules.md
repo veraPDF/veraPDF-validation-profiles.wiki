@@ -918,7 +918,7 @@ The document uses the blend mode not defined in ISO 32000-1:2008.
 * Object type: `PDExtGState`
 * Test condition: `BM == null || BM == "Normal" || BM == "Compatible" || BM == "Multiply" || BM == "Screen" || BM == "Overlay" || BM == "Darken" ||
 			BM == "Lighten" || BM == "ColorDodge" || BM == "ColorBurn" || BM == "HardLight" || BM == "SoftLight" || BM == "Difference" || BM == "Exclusion" ||
-			BM == "Hue" || BM == "Saturation" || BM == "Color" || BM == "Limunosity"`
+			BM == "Hue" || BM == "Saturation" || BM == "Color" || BM == "Luminosity"`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
