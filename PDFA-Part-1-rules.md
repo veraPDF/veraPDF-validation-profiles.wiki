@@ -2053,24 +2053,6 @@ The logical structure of a document is described by a hierarchy of objects calle
 * Additional references: 
   * PDF 1.4 Reference, 9.6.1
 
-
-## Rule 6.8.3-2
-
-### Requirement
-
->*Each structure element dictionary in the structure hierarchy shall have a Type entry with the name value of StructElem.*
-
-### Error details
-
-Missing or invalid Type entry in the structure element dictionary.
-
-* Object type: `PDStructElem`
-* Test condition: `Type == "StructElem"`
-* Specification: ISO 19005-1:2005
-* Levels: A
-* Additional references: 
-  * PDF 1.4 Reference, 9.6.1
-
 ## Rule 6.9-1
 
 ### Requirement
