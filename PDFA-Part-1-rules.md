@@ -1187,18 +1187,20 @@ Text rendering mode 3 specifies that glyphs are not stroked, filled or used as a
 
 ### Requirement
 
->*Embedded font programs shall define all font glyphs referenced for rendering with a conforming file.*
+>*The font programs for all fonts used within a conforming file shall be embedded within that file, as defined in PDF Reference 5.8, except when the fonts are used exclusively with text rendering mode 3.*
 
 ### Error details
 
-Not all glyphs referenced for rendering are present in the embedded font program.
+Not all glyphs referenced for rendering are present in the embedded font program, which is used with text rendering modes other than 3.
 
 All conforming PDF/A readers shall use the embedded fonts, rather than other locally resident, substituted or simulated fonts, for rendering.
+
+The fonts used exclusively with text rendering mode 3 (invisible) are excempt from this requirement. OCR solutions often use such invisible fonts on top of the original scanned image to enable selection and copying of recognized text.
 
 There is no exemption from the requirements of this rule for the 14 standard Type 1 fonts. See Rule 6.3.2-4 for the list of all standard fonts.
 
 * Object type: `Glyph`
-* Test condition: `isGlyphPresent == true`
+* Test condition: `renderingMode == 3 || isGlyphPresent == true`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 
