@@ -50,7 +50,7 @@ External file referencescan be made more reliable by including a file identifier
 last updated. When a file is first written, both identifiers are set to the same value. If both identifiers match when a file reference is resolved, it is very likely that the correct file has been found; if only the first identifier matches, then a different version of the correct file has been found.
 
 * Object type: `CosDocument`
-* Test condition: `lastID != null`
+* Test condition: `lastID != null && lastID.length() > 0`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
@@ -194,7 +194,7 @@ Spacings of keywords 'stream' and 'endstream' do not conform to Rule 6.1.7-2.
 These requirements remove potential ambiguity regarding the ending of stream content.
 
 * Object type: `CosStream`
-* Test condition: `streamKeywordCRLFCompliant && endstreamKeywordEOLCompliant`
+* Test condition: `streamKeywordCRLFCompliant == true && endstreamKeywordEOLCompliant == true`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 
@@ -546,7 +546,7 @@ The output intent dictionary contains entry DestOutputProfileRef, which is not p
   * ISO15930-7:2010, Annex A
 
 
-## Rule 6.2.4-1
+## Rule 6.2.4.2-1
 
 ### Requirement
 
@@ -565,12 +565,32 @@ The embedded ICC profile is either invalid or does not satisfy PDF 1.7 requireme
   * ISO 32000-1:2008, 8.6.5.5
 
 
-## Rule 6.2.4-2
+## Rule 6.2.4.2-2
+
+### Requirement
+
+>*Overprint mode (as set by the OPM value in an ExtGState dictionary) shall not be one (1) when an ICCBased CMYK colour space is used and when overprinting for stroke or fill or both is set to true.*
+
+
+### Error details
+
+Overprint mode (OPM) is set to 1 when an ICCBased CMYK colour space is used with enabled overprinting.
+
+* Object type: `PDICCBasedCMYK`
+* Test condition: `overprintFlag == false || OPM == 0`
+* Specifications: ISO 19005-2:2011, ISO 19005-3:2012
+* Levels: A, B, U
+* Additional references: 
+  * ISO 32000-1:2008, 8.6.7
+
+
+## Rule 6.2.4.3-2
 
 ### Requirement
 
 
->*DeviceRGB shall only be used if a device independent DefaultRGB colour space has been set when the DeviceRGB colour space is used, or if the file has a PDF/A OutputIntent that contains an RGB destination profile.*
+>*DeviceRGB shall only be used if a device independent DefaultRGB colour space has been set when the DeviceRGB colour space is used,
+			or if the file has a PDF/A OutputIntent that contains an RGB destination profile.*
 
 
 ### Error details
@@ -582,7 +602,7 @@ DeviceRGB colour space is used without RGB output intent profile
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 
-## Rule 6.2.4-3
+## Rule 6.2.4.3-3
 
 ### Requirement
 
@@ -599,7 +619,7 @@ DeviceCMYK colour space is used without CMYK output intent profile
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 
-## Rule 6.2.4-4
+## Rule 6.2.4.3-4
 
 ### Requirement
 
@@ -614,7 +634,7 @@ DeviceGray colour space is used without an ICC output intent profile.
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 
-## Rule 6.2.4-5
+## Rule 6.2.4.4-1
 
 ### Requirement
 
@@ -632,7 +652,7 @@ A colorant of the DeviceN color space is not defined in the Colorants dictionary
   * ISO32000-1:2008, 8.6.6.5, Table 71
 
 
-## Rule 6.2.4-6
+## Rule 6.2.4.4-2
 
 ### Requirement
 
@@ -924,6 +944,27 @@ The document uses the blend mode not defined in ISO 32000-1:2008.
 * Additional references: 
   * ISO32000-1:2008, 11.3.5, Tables 136-137
 
+
+## Rule 6.2.10-2
+
+### Requirement
+
+
+>*If the document does not contain a PDF/A OutputIntent, then all Page objects that contain transparency shall include the Group key, and the attribute dictionary that forms the value of that Group key shall include a CS entry whose value shall be used as the default blending colour space.*
+
+
+### Error details
+
+The page contains transparent objects with no blending colour space defined.
+
+* Object type: `PDPage`
+* Test condition: `gOutputCS != null || groupCS_size != 0 || containsTransparency == false`
+* Specifications: ISO 19005-2:2011, ISO 19005-3:2012
+* Levels: A, B, U
+* Additional references: 
+  * ISO32000-1:2008, 11.3.4
+
+
 ## Rule 6.2.11.2-1
 
 ### Requirement
@@ -1168,14 +1209,16 @@ The font program is not embedded
 
 ### Requirement
 
->*Embedded fonts shall define all glyphs referenced for rendering within the conforming file.*
+
+>*Embedded fonts shall define all glyphs referenced for rendering within the conforming file. A font referenced for use solely in rendering mode 3 is therefore not rendered and is thus exempt from the embedding requirement.*
+
 
 ### Error details
 
 Not all glyphs referenced for rendering are present in the embedded font program.
 
 * Object type: `Glyph`
-* Test condition: `isGlyphPresent == true`
+* Test condition: `renderingMode == 3 || isGlyphPresent == true`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 
@@ -1220,7 +1263,7 @@ A CID Font subset does not define CIDSet entry in its Descriptor dictionary
 Glyph width information in the embedded font program is not consistent with the Widths entry of the font dictionary.
 
 * Object type: `Glyph`
-* Test condition: `isWidthConsistent == true`
+* Test condition: `renderingMode == 3 || isWidthConsistent == true`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 
@@ -1285,6 +1328,23 @@ The embedded font program for a symbolic TrueType font contains more than one cm
 * Test condition: `isSymbolic == false || nrCmaps == 1 || cmap30Present == true`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
+
+## Rule 6.2.11.7-1
+
+### Requirement
+
+
+>*The Unicode values specified in the ToUnicode CMap shall all be greater than zero (0), but not equal to either U+FEFF or U+FFFE.*
+
+
+### Error details
+
+The font does not define Unicode character map or some glyphs have invalid Unicode value
+
+* Object type: `Glyph`
+* Test condition: `toUnicode != null && toUnicode.indexOf("\u0000") == -1 && toUnicode.indexOf("\uFFFE") == -1 && toUnicode.indexOf("\uFEFF")  == -1`
+* Specifications: ISO 19005-2:2011, ISO 19005-3:2012
+* Levels: A, U
 
 ## Rule 6.2.11.8-1
 
@@ -1440,7 +1500,7 @@ A Form field dictionary contains the AA entry.
 
 ### Error details
 
-The interactive form dictionary contains the NeedAppearances flag with value trueþ
+The interactive form dictionary contains the NeedAppearances flag with value true.
 
 * Object type: `PDAcroForm`
 * Test condition: `NeedAppearances == null || NeedAppearances == false`
@@ -1476,6 +1536,48 @@ A document's Catalog contains NeedsRendering flag set to true.
 * Test condition: `NeedsRendering == false`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
+
+## Rule 6.4.3-1
+
+### Requirement
+
+
+>*When computing the digest for the file, it shall be computed over the entire file, including the signature dictionary but excluding the PDF Signature itself.*
+
+
+### Error details
+
+ByteRanbe array of the digital signature does not cover the entire file (excluding the PDF Signature itself)
+
+* Object type: `PDSignature`
+* Test condition: `doesByteRangeCoverEntireDocument == true`
+* Specifications: ISO 19005-2:2011, ISO 19005-3:2012
+* Levels: A, B, U
+* Additional references: 
+  * ISO 19005-2:2011, Annex B
+  * ISO 32000-1:2008, 12.8.1
+
+
+## Rule 6.4.3-2
+
+### Requirement
+
+
+>*The PDF Signature (a DER-encoded PKCS#7 binary data object) shall be placed into the Contents entry of the signature dictionary. The PKCS#7 object shall conform to the PKCS#7 specification in RFC 2315. At minimum, it shall include the signer's X.509 signing certificate and there shall only be a single signer (e.g. a single "SignerInfo" structure) in the PDF Signature.*
+
+
+### Error details
+
+The DER-encoded PKCS#7 binary data object representing a PDF Signature does not conform to PDF/A-2 requirements
+
+* Object type: `PKCSDataObject`
+* Test condition: `signingCertificatePresent == true && SignerInfoCount == 1`
+* Specifications: ISO 19005-2:2011, ISO 19005-3:2012
+* Levels: A, B, U
+* Additional references: 
+  * ISO 19005-2:2011, Annex B
+  * RFC 2315, 
+
 
 ## Rule 6.5.1-1
 
@@ -1800,6 +1902,46 @@ A property of the PDF/A Identification Schema has an invalid namespace prefix.
 			(corrPrefix == null || corrPrefix == "pdfaid")`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
+
+## Rule 6.7.2-1
+
+### Requirement
+
+
+>*The document catalog dictionary shall include a MarkInfo dictionary containing an entry, Marked, whose value shall be true.*
+
+
+### Error details
+
+/Marked entry of the MarkInfo dictionary is not present in the document catalog or is set to false.
+
+* Object type: `CosDocument`
+* Test condition: `Marked == true`
+* Specifications: ISO 19005-2:2011, ISO 19005-3:2012
+* Levels: A
+* Additional references: 
+  * ISO 32000-1, 14.7.1
+
+
+## Rule 6.7.3-1
+
+### Requirement
+
+
+>*The logical structure of the conforming file shall be described by a structure hierarchy rooted in the StructTreeRoot entry of the document's Catalog dictionary, as described in ISO 32000-1:2008, 14.7.*
+
+
+### Error details
+
+StructTreeRoot entry is not present in the document catalog
+
+* Object type: `PDDocument`
+* Test condition: `StructTreeRoot_size == 1`
+* Specifications: ISO 19005-2:2011, ISO 19005-3:2012
+* Levels: A
+* Additional references: 
+  * ISO 32000-1:2008, 14.7
+
 
 ## Rule 6.8-1
 
