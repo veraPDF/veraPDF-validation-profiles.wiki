@@ -46,7 +46,7 @@ Missing ID in the document trailer.
 
 Processing systems and documents may contain references to PDF files. Simply storing a file name, however, even in a platform-independent format, does not guarantee that the file can be found. Even if the file still exists and its name has not been changed, different server software applications may identify it in different ways. For example, servers running on DOS platforms must convert all file names to 8 characters and a 3-character extension; different servers may use different strategies for converting longer file names to this format.
 
-External file referencescan be made more reliable by including a file identifier in the file itself and using it in addition to the normal platform-based file designation. File identifiers are defined by the optional ID entry in a PDF file�s trailer dictionary. The value of this entry is an array of two strings. The first string is a permanent identifier based on the contents of the file at the time it was originally created, and does not change when the file is incrementally updated. The second string is a changing identifier based on the file's contents at the time it was
+External file referencescan be made more reliable by including a file identifier in the file itself and using it in addition to the normal platform-based file designation. File identifiers are defined by the optional ID entry in a PDF file’s trailer dictionary. The value of this entry is an array of two strings. The first string is a permanent identifier based on the contents of the file at the time it was originally created, and does not change when the file is incrementally updated. The second string is a changing identifier based on the file's contents at the time it was
 last updated. When a file is first written, both identifiers are set to the same value. If both identifiers match when a file reference is resolved, it is very likely that the correct file has been found; if only the first identifier matches, then a different version of the correct file has been found.
 
 * Object type: `CosDocument`
@@ -126,7 +126,7 @@ The cross-reference table is the only part of a PDF file with a fixed format; th
 
 A hexadecimal string contains odd number of non-white-space characters.
 
-Strings in PDF documents may be written as a literal byte sequence or as a hexadecimal string; the latter is useful for including arbitrary binary data in a PDF file. A hexadecimal string is written as a sequence of hexadecimal digits (0�9 and either A�F or a�f) enclosed within angle brackets (< and >):
+Strings in PDF documents may be written as a literal byte sequence or as a hexadecimal string; the latter is useful for including arbitrary binary data in a PDF file. A hexadecimal string is written as a sequence of hexadecimal digits (0–9 and either A–F or a–f) enclosed within angle brackets (< and >):
 
 `<4E6F762073686D6F7A206B6120706F702E>`
 
@@ -1088,7 +1088,7 @@ A non-standard simple font dictionary has missing or invalid LastChar entry
 
 >*All fonts and font programs used in a conforming file, regardless of rendering mode usage, shall conform to the provisions in ISO 32000-1:2008, 9.6 and 9.7, as well as to the font specifications referenced by these provisions.*
 
->*Widths - array - (Required except for the standard 14 fonts; indirect reference preferred) An array of (LastChar − FirstChar + 1) widths*
+>*Widths - array - (Required except for the standard 14 fonts; indirect reference preferred) An array of (LastChar âˆ’ FirstChar + 1) widths*
 
 ### Error details
 
@@ -1556,7 +1556,7 @@ A document's Catalog contains NeedsRendering flag set to true.
 
 ByteRanbe array of the digital signature does not cover the entire file (excluding the PDF Signature itself).
 
-As permitted by ISO 32000-1:2008, 12.8.1, a PDF/A-3 conforming file may contain document, certifying or user rights signatures. Such signatures shall be specified in the PDF through the use of signature fields
+As permitted by ISO 32000-1:2008, 12.8.1, a PDF/A-2 or PDF/A-3 conforming file may contain document, certifying or user rights signatures. Such signatures shall be specified in the PDF through the use of signature fields
 in accordance with ISO 32000-1:2008, 12.7.4.5.
 
 This makes normative a recommendation in ISO 32000-1:2008, 12.8.1. By restricting the ByteRange entry this way, it ensures that there are no bytes in the PDF that are not
