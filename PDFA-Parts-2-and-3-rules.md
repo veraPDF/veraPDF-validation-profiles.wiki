@@ -571,10 +571,11 @@ The embedded ICC profile is either invalid or does not satisfy PDF 1.7 requireme
 
 >*Overprint mode (as set by the OPM value in an ExtGState dictionary) shall not be one (1) when an ICCBased CMYK colour space is used and when overprinting for stroke or fill or both is set to true.*
 
-
 ### Error details
 
 Overprint mode (OPM) is set to 1 when an ICCBased CMYK colour space is used with enabled overprinting.
+
+This prohibition avoids unpredictable overprinting behaviour when overprint mode is 1 if implicit colour conversion is applied as described in ISO 32000-1:2008, 8.6.7.
 
 * Object type: `PDICCBasedCMYK`
 * Test condition: `overprintFlag == false || OPM == 0`
@@ -949,13 +950,14 @@ The document uses the blend mode not defined in ISO 32000-1:2008.
 
 ### Requirement
 
-
 >*If the document does not contain a PDF/A OutputIntent, then all Page objects that contain transparency shall include the Group key, and the attribute dictionary that forms the value of that Group key shall include a CS entry whose value shall be used as the default blending colour space.*
-
 
 ### Error details
 
 The page contains transparent objects with no blending colour space defined.
+
+PDF transparency (as described in ISO 32000-1:2008, Clause 11) may be used in a PDF/A-2 and PDF/A-3 file. This requirement ensures that there is always an explicitly defined transparency blending space
+specified for any content which has associated transparency.
 
 * Object type: `PDPage`
 * Test condition: `gOutputCS != null || groupCS_size != 0 || containsTransparency == false`
@@ -1333,13 +1335,20 @@ The embedded font program for a symbolic TrueType font contains more than one cm
 
 ### Requirement
 
-
 >*The Unicode values specified in the ToUnicode CMap shall all be greater than zero (0), but not equal to either U+FEFF or U+FFFE.*
-
 
 ### Error details
 
-The font does not define Unicode character map or some glyphs have invalid Unicode value
+The font does not define Unicode character map or some glyphs have invalid Unicode value.
+
+The font dictionary of all fonts, regardless of their rendering mode usage, shall include a ToUnicode entry whose value is a CMap stream object that maps character codes for at least all referenced glyphs
+to Unicode values, as described in ISO 32000-1:2008, 9.10.3, unless the font meets at least one of the following four conditions:
+- fonts that use the predefined encodings MacRomanEncoding, MacExpertEncoding or WinAnsiEncoding;
+- Type 1 and Type 3 fonts where the glyph names of the glyphs referenced are all contained in the Adobe Glyph List or the set of named characters in the Symbol font, as defined in ISO 32000-1:2008, Annex D;
+- Type 0 fonts whose descendant CIDFont uses the Adobe-GB1, Adobe-CNS1, Adobe-Japan1 or Adobe-Korea1 character collections.
+- Non-symbolic TrueType fonts.
+
+This requirement ensures that the values in the ToUnicode CMap will be useful values and not simply placeholders.
 
 * Object type: `Glyph`
 * Test condition: `toUnicode != null && toUnicode.indexOf("\u0000") == -1 && toUnicode.indexOf("\uFFFE") == -1 && toUnicode.indexOf("\uFEFF")  == -1`
@@ -1541,13 +1550,17 @@ A document's Catalog contains NeedsRendering flag set to true.
 
 ### Requirement
 
-
 >*When computing the digest for the file, it shall be computed over the entire file, including the signature dictionary but excluding the PDF Signature itself.*
-
 
 ### Error details
 
-ByteRanbe array of the digital signature does not cover the entire file (excluding the PDF Signature itself)
+ByteRanbe array of the digital signature does not cover the entire file (excluding the PDF Signature itself).
+
+As permitted by ISO 32000-1:2008, 12.8.1, a PDF/A-3 conforming file may contain document, certifying or user rights signatures. Such signatures shall be specified in the PDF through the use of signature fields
+in accordance with ISO 32000-1:2008, 12.7.4.5.
+
+This makes normative a recommendation in ISO 32000-1:2008, 12.8.1. By restricting the ByteRange entry this way, it ensures that there are no bytes in the PDF that are not
+covered by the digest, other than the PDF signature itself.
 
 * Object type: `PDSignature`
 * Test condition: `doesByteRangeCoverEntireDocument == true`
@@ -1556,6 +1569,7 @@ ByteRanbe array of the digital signature does not cover the entire file (excludi
 * Additional references: 
   * ISO 19005-2:2011, Annex B
   * ISO 32000-1:2008, 12.8.1
+  * ISO 32000-1:2008, 12.7.4.5
 
 
 ## Rule 6.4.3-2
