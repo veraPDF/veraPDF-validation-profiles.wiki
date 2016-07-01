@@ -305,6 +305,48 @@ Inline images are defined directly within the content stream in which it will be
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 
+## Rule 6.1.12-1
+
+### Requirement
+
+
+>*No keys other than UR3 and DocMDP shall be present in a permissions dictionary (ISO 32000-1:2008, 12.8.4, Table 258).*
+
+
+### Error details
+
+The document permissions dictionary contains keys other than UR3 and DocMDP.
+
+* Object type: `PDPerms`
+* Test condition: `containsOtherEntries == false`
+* Specifications: ISO 19005-2:2011, ISO 19005-3:2012
+* Levels: A, B, U
+* Additional references: 
+  * ISO 32000-1:2008, 12.8.4
+
+
+## Rule 6.1.12-2
+
+### Requirement
+
+
+>*If DocMDP is present, then the Signature References dictionary (ISO 32000-1:2008, 12.8.1, Table 253) shall not contain the keys DigestLocation, DigestMethod, and DigestValue.*
+
+
+### Error details
+
+The Signature References dictionary contains one of the keys DigestLocation, DigestMethod, or DigestValue in presence of DocMDP entry in the permissions dictionary.
+
+These restrictions are present to ensure that functionality such as obsolete versions of the "User Rights" dictionary do not appear in a document conforming to ISO 19005-2 and ISO 19005-3.
+
+* Object type: `PDSigRef`
+* Test condition: `permsContainDocMDP == false || containsDigestEntries == false`
+* Specifications: ISO 19005-2:2011, ISO 19005-3:2012
+* Levels: A, B, U
+* Additional references: 
+  * ISO 32000-1:2008, 12.8.1
+
+
 ## Rule 6.1.13-1
 
 ### Requirement
@@ -451,10 +493,10 @@ Maximum value of a CID (65535) is exceeded.
 
 ### Error details
 
-One of the bage boundaries is out of range (3-14400) in one of the directions.
+One of the page boundaries is out of range (3-14400) in one of the directions.
 
 * Object type: `CosBBox`
-* Test condition: `top - bottom >= 3 && top - bottom <= 14400 && right - left >= 3 && right - left <= 14400`
+* Test condition: `Math.abs(top - bottom) >= 3 && Math.abs(top - bottom) <= 14400 && Math.abs(right - left) >= 3 && Math.abs(right - left) <= 14400`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 
@@ -1955,6 +1997,26 @@ StructTreeRoot entry is not present in the document catalog
 * Levels: A
 * Additional references: 
   * ISO 32000-1:2008, 14.7
+
+
+## Rule 6.7.3-2
+
+### Requirement
+
+
+>*All non-standard structure types shall be mapped to the nearest functionally equivalent standard type, as defined in ISO 32000-1:2008, 14.8.4, in the role map dictionary of the structure tree root.*
+
+
+### Error details
+
+Non-standard structure type is not mapped to a standard type.
+
+* Object type: `PDStructElem`
+* Test condition: `standardType != null`
+* Specifications: ISO 19005-2:2011, ISO 19005-3:2012
+* Levels: A
+* Additional references: 
+  * ISO 32000-1:2008, 14.8.4
 
 
 ## Rule 6.8-1
