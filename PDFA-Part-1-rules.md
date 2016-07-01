@@ -2055,17 +2055,39 @@ The logical structure of a document is described by a hierarchy of objects calle
 * Additional references: 
   * PDF 1.4 Reference, 9.6.1
 
+
+## Rule 6.8.3-2
+
+### Requirement
+
+
+>*All non-standard structure types shall be mapped to the nearest functionally equivalent standard type, as defined in PDF Reference 9.7.4, in the role map dictionary of the structure tree root.*
+
+### Error details
+
+Non-standard structure type is not mapped to a standard type.
+
+* Object type: `PDStructElem`
+* Test condition: `standardType != null`
+* Specification: ISO 19005-1:2005
+* Levels: A
+* Additional references: 
+  * PDF 1.4 Reference, 9.7.4
+
+
 ## Rule 6.9-1
 
 ### Requirement
 
+
 >*The NeedAppearances flag of the interactive form dictionary shall either not be present or shall be false.*
+
 
 ### Error details
 
 The interactive form dictionary contains the NeedAppearances flag with value true.
 
-This flag specifies whether to construct appearance streams and appearance dictionaries for all widget annotations in the document. 
+This flag specifies whether to construct appearance streams and appearance dictionaries for all widget annotations in the document.
 
 Every form field shall have an appearance dictionary associated with the field's data. A conforming reader shall render the field according to the appearance dictionary without regard to the form data. Requiring an appearance dictionary ensures the reliable rendering of the form.
 
