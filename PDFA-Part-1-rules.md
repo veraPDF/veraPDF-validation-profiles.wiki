@@ -1728,6 +1728,12 @@ The metadata object stream dictionary contains the Filter key.
 The explicit prohibition of the Filter key has the implicit effect of preserving the contents of XMP metadata
 streams as plain text that is visible to non-PDF aware tools.
 
+### PDF Validation Technical Working Group notes
+
+All requirements in the PDF/A-1 standard pertaining to XMP metadata address only the document level XMP package (the /Metadata entry in the document Catalog), and font metadata. But the ISO 19005-1 clause 6.7.2 "Metadata object stream dictionaries shall not contain the Filter key" explicitly requires all XMP Metadata streams in PDF/A-1 documents to be uncompressed, that is contain no /Filter key. 
+
+However, all other non-document Metadata streams may not conform to XMP or even to XML format. 
+
 * Object type: `PDMetadata`
 * Test condition: `Filter == null`
 * Specification: ISO 19005-1:2005
