@@ -1368,7 +1368,7 @@ An XObject contains an SMask key.
 
 The SMask key in XObject dictionaries specifies a subsidiary image XObject defining a soft-mask image to be used as a source of mask shape or mask opacity values in the PDF transparent imaging model.
 
-This provision anlong with Rules 6.4-1 and 6.4.3 to 6.4-6 prohibits the use of transparency within a conforming PDF/A-1 document.
+This provision anlong with Rules 6.4-1 and 6.4-3 to 6.4-6 prohibits the use of transparency within a conforming PDF/A-1 document.
 
 * Object type: `PDXObject`
 * Test condition: `SMask_size == 0`
@@ -1391,10 +1391,10 @@ A transparency group is present in a form XObject or page dictionary.
 
 A group XObject is a special type of form XObject that can be used to group graphical elements together as a unit for various purposes. It is distinguished by the presence of the optional Group entry in the form dictionary. The value of this entry is a subsidiary group attributes dictionary describing the properties of the group.
 
-A transparency group XObject is defined as a group whole S (subtype) key has value Transparency. It represents a
+A transparency group XObject is defined as a group whose S (subtype) key has value Transparency. It represents a
 transparency group for use in the PDF transparent imaging model.
 
-This provision anlong with Rules 6.4-1, 6.4-2 and 6.4.4 to 6.4-6 prohibits the use of transparency within a conforming PDF/A-1 document.
+This provision anlong with Rules 6.4-1, 6.4-2 and 6.4-4 to 6.4-6 prohibits the use of transparency within a conforming PDF/A-1 document.
 
 * Object type: `PDGroup`
 * Test condition: `S != "Transparency"`
@@ -1417,7 +1417,7 @@ The BM key in the ExtGState dictionary specifies the current blend mode to be us
 
 The "Normal" blend mode selects the source color, ignoring the backdrop and, thus, corresponding to the traditional non-transparent imaging model. An additional standard blend mode, "Compatible", is a vestige of an earlier design and is no longer needed, but is still recognized for the sake of compatibility; its effect is equivalent to that of the "Normal" blend mode.
 
-This provision anlong with Rules 6.4-1 to 6.4-3, 6.4.5 and 6.4-6 prohibits the use of transparency within a conforming PDF/A-1 document.
+This provision anlong with Rules 6.4-1 to 6.4-3, 6.4-5 and 6.4-6 prohibits the use of transparency within a conforming PDF/A-1 document.
 
 * Object type: `PDExtGState`
 * Test condition: `BM == null || BM == "Normal" || BM == "Compatible"`
