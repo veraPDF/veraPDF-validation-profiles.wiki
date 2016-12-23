@@ -6,7 +6,6 @@
 
 >*The % character of the file header shall occur at byte offset 0 of the file. The first line of a PDF file is a header identifying the version of the PDF specification to which the file conforms.*
 
-
 ### Error details
 
 File header does not start at byte offset 0 or does not correctly identify the version of the PDF document.
@@ -17,7 +16,6 @@ File header does not start at byte offset 0 or does not correctly identify the v
 * Levels: A, B
 * Additional references: 
   * PDF 1.4 Reference, 3.4.1
-
 
 ## Rule 6.1.2-2
 
@@ -48,7 +46,7 @@ Missing ID keyword in the document trailer.
 
 Processing systems and documents may contain references to PDF files. Simply storing a file name, however, even in a platform-independent format, does not guarantee that the file can be found. Even if the file still exists and its name has not been changed, different server software applications may identify it in different ways. For example, servers running on DOS platforms must convert all file names to 8 characters and a 3-character extension; different servers may use different strategies for converting longer file names to this format.
 
-External file referencescan be made more reliable by including a file identifier in the file itself and using it in addition to the normal platform-based file designation. File identifiers are defined by the optional ID entry in a PDF file’s trailer dictionary. The value of this entry is an array of two strings. The first string is a permanent identifier based on the contents of the file at the time it was originally created, and does not change when the file is incrementally updated. The second string is a changing identifier based on the file's contents at the time it was
+External file references can be made more reliable by including a file identifier in the file itself and using it in addition to the normal platform-based file designation. File identifiers are defined by the optional ID entry in a PDF file’s trailer dictionary. The value of this entry is an array of two strings. The first string is a permanent identifier based on the contents of the file at the time it was originally created, and does not change when the file is incrementally updated. The second string is a changing identifier based on the file's contents at the time it was
 last updated. When a file is first written, both identifiers are set to the same value. If both identifiers match when a file reference is resolved, it is very likely that the correct file has been found; if only the first identifier matches, then a different version of the correct file has been found.
 
 * Object type: `CosDocument`
@@ -290,7 +288,7 @@ The use of the LZW compression algorithm has been subject to intellectual proper
 
 ### Requirement
 
->*The LZWDecode filter shall not be permitted*
+>*The LZWDecode filter shall not be permitted.*
 
 ### Error details
 
@@ -336,7 +334,7 @@ preservation efforts.
 
 The document contains embedded files (EmbeddedFiles key is present in the file's name dictionary).
 
-PDF/A-1 standard does not permit embedded files. This requirement was relaxed in PDF/A-2 to embed other PDF documenbts conforming to either PDF/A-1 or PDF/A-2, and in PDF/A-3 to allow any embedded files.
+PDF/A-1 standard does not permit embedded files. This requirement was relaxed in PDF/A-2 to embed other PDF documents conforming to either PDF/A-1 or PDF/A-2, and in PDF/A-3 to allow any embedded files.
 
 * Object type: `CosDocument`
 * Test condition: `EmbeddedFiles_size == 0`
@@ -404,7 +402,7 @@ Maximum length of a String (65535) is exceeded.
 
 ### Error details
 
-Maximum length of a Name (127) is exceeded.
+Maximum length of a Name (127 bytes) is exceeded.
 
 * Object type: `CosName`
 * Test condition: `internalRepresentation.length() <= 127`
@@ -559,7 +557,6 @@ It is generally accepted in practice that PDF/A-1 documents may use any ICC colo
 * Additional references: 
   * PDF 1.4 Reference, 9.4.10
   * International Color Consortium, [ICC Specifications](http://color.org/icc_specs2.xalter)
-
 
 ## Rule 6.2.2-2
 
@@ -1516,7 +1513,7 @@ The CA key specifies the constant opacity value to be used in painting the annot
 
 ### Requirement
 
->*An annotation dictionary shall contain the F key. The F key’s Print flag bit shall be set to 1 and its Hidden, Invisible and NoView flag bits shall be set to 0.*
+>*An annotation dictionary shall contain the F key. The F key's Print flag bit shall be set to 1 and its Hidden, Invisible and NoView flag bits shall be set to 0.*
 
 ### Error details
 
@@ -1601,7 +1598,7 @@ Support for multimedia content is outside the scope of PDF/A-1. The ResetForm ac
 * Specification: ISO 19005-1:2005/Corr.2:2011
 * Levels: A, B
 * Additional references: 
-  * ISO19005-1:2005/Cor.2:2011, 6.6.1
+  * ISO 19005-1:2005/Cor.2:2011, 6.6.1
 
 
 ## Rule 6.6.1-2
@@ -1743,11 +1740,11 @@ However, all other non-document Metadata streams may not conform to XMP or even 
 
 ### Requirement
 
->*If a document information dictionary does appear at a document, then all of its entries that have analogous properties in predefined XMP schemas, shall also be embedded in the file in XMP form with equivalent values.*
+>*If [a document information dictionary appears in a document], then all of its entries that have analogous properties in predefined XMP schemas … shall also be embedded in the file in XMP form with equivalent values.*
 
 ### Error details
 
-Some of document information dictionary entries' that have analogous properties in predefined XMP schemas do not embedded or have not equivalent values in the file in XMP form.
+Some of the document information dictionary entries that have analogous properties in predefined XMP schemas are not embedded, or do not have equivalent values, in XMP form.
 
 The explicit requirement for equivalence between the values of document information dictionary entries and
 their analogous XMP properties has the implicit effect of providing unambiguous interpretation of that property's value.
@@ -1758,7 +1755,6 @@ their analogous XMP properties has the implicit effect of providing unambiguous 
 * Levels: A, B
 * Additional references: 
   * ISO 19005-1:2005/Cor.1:2007/Cor.2:2011, 6.7.3
-
 
 ## Rule 6.7.5-1
 
@@ -1798,13 +1794,13 @@ Both the bytes and encoding attributes are deprecated in XMP Specification.
 
 ### Requirement
 
->*Extension schema descriptions shall be specified using the PDF/A extension schema description schema defined in this clause.*
+>*[Extension schema] descriptions shall be specified using the PDF/A extension schema container schema defined in this clause.*
 
 ### Error details
 
 An extension schema object contains fields not defined by the specification.
 
-An extension schema is any XMP schema that is not defined in XMP Specification. All objects of the extension shcemas and their fields are specified in ISO 19005-1:2005, 6.7.8 and its technical corrigenda. 
+An extension schema is any XMP schema that is not defined in the XMP Specification. All objects of the extension schemas and their fields are specified in ISO 19005-1:2005, 6.7.8 and its technical corrigenda. 
 
 * Object type: `ExtensionSchemaObject`
 * Test condition: `containsUndefinedFields == false`
@@ -1813,18 +1809,17 @@ An extension schema is any XMP schema that is not defined in XMP Specification. 
 * Additional references: 
   * ISO 19005-1:2005/Cor.1:2007, 6.7.8
 
-
 ## Rule 6.7.8-2
 
 ### Requirement
 
->*The extension schema container schema uses the namespace URI "http://www.aiim.org/pdfa/ns/extension/". The required schema namespace prefix is pdfaExtension. pdfaExtension:schemas - Bag Schema - Description of extension schemas.*
+>*The extension schema container schema … uses the namespace URI "http://www.aiim.org/pdfa/ns/extension/". The required schema namespace prefix is pdfaExtension. [The container schema includes the following property: pdfaExtension:schemas (Bag).]*
 
 ### Error details
 
 Invalid syntax of the extension schema container.
 
-Extension schema container srotes a sequence of extension schemas defined in the XMP package.
+Extension schema container stores a sequence of extension schemas defined in the XMP package.
 
 * Object type: `ExtensionSchemasContainer`
 * Test condition: `isValidBag == true && prefix == "pdfaExtension"`
@@ -1838,7 +1833,7 @@ Extension schema container srotes a sequence of extension schemas defined in the
 
 ### Requirement
 
->*The Schema type is an XMP structure containing the definition of an extension schema. The field namespace URI is "http://www.aiim.org/pdfa/ns/schema#". The required field namespace prefix is pdfaSchema. The Schema type includes the following fields: pdfaSchema:schema (Text), pdfaSchema:namespaceURI (URI), pdfaSchema:prefix (Text), pdfaSchema:property (Seq Property), pdfaSchema:valueType (Seq ValueType).*
+>*The Schema type … is an XMP structure containing the definition of an extension schema. The field namespace URI is "http://www.aiim.org/pdfa/ns/schema#". The required field namespace prefix is pdfaSchema. [The Schema type includes the following fields: pdfaSchema:schema (Text), pdfaSchema:namespaceURI (URI), pdfaSchema:prefix (Text), pdfaSchema:property (Seq Property), pdfaSchema:valueType (Seq ValueType).]*
 
 
 ### Error details
@@ -1861,7 +1856,7 @@ Invalid Extension Schema definition.
 
 ### Requirement
 
->*The Property type defined is an XMP structure containing the definition of a schema property. The field namespace URI is "http://www.aiim.org/pdfa/ns/property#". The required field namespace prefix is pdfaProperty. The Property type includes the following fields: pdfaProperty:name (Text), pdfaProperty:valueType (Open Choice of Text), pdfaProperty:category (Closed Choice of Text), pdfaProperty:description (Text).*
+>*The Property type … is an XMP structure containing the description of a schema property. The field namespace URI is "http://www.aiim.org/pdfa/ns/property#". The required field namespace prefix is pdfaProperty. [The Property type includes the following fields: pdfaProperty:name (Text), pdfaProperty:valueType (Open Choice of Text), pdfaProperty:category (Closed Choice of Text), pdfaProperty:description (Text).]*
 
 ### Error details
 
@@ -1881,7 +1876,7 @@ Invalid Property type definition in an extension schema.
 
 ### Requirement
 
->*The ValueType type is an XMP structure containing the definition of all property value types used by embedded extension schemas that are not defined in the XMP Specification. The field namespace URI is "http://www.aiim.org/pdfa/ns/type#". The required field namespace prefix is pdfaType. The ValueType type includes the following fields: pdfaType:type (Text), pdfaType:namespaceURI (URI), pdfaType:prefix (Text), pdfaType:description (Text), pdfaType:field (Seq Field).*
+>*The ValueType type … is an XMP structure containing the definition of all property value types used by embedded extension schemas that are not defined in XMP Specification. The field namespace URI is "http://www.aiim.org/pdfa/ns/type#". The required field namespace prefix is pdfaType. [The ValueType type includes the following fields: pdfaType:type (Text), pdfaType:namespaceURI (URI), pdfaType:prefix (Text), pdfaType:description (Text), pdfaType:field (Seq Field).]*
 
 ### Error details
 
@@ -1902,7 +1897,7 @@ Invalid ValueType type definition in an extension schema.
 
 ### Requirement
 
->*The Field type defined in Table 6 is an XMP structure containing the definition of a property value type field. The field namespace URI is "http://www.aiim.org/pdfa/ns/field#". The required field namespace prefix is pdfaField. The Field type contains the following fields: pdfaField:name (Text), pdfaField:valueType (Open Choice of Text), pdfaField:description (Text).*
+>*The Field type … is an XMP structure containing the definition of a property value type field. The field namespace URI is "http://www.aiim.org/pdfa/ns/field#". The required field namespace prefix is pdfaField. [The Field type contains the following fields: pdfaField:name (Text), pdfaField:valueType (Open Choice of Text), pdfaField:description (Text).]*
 
 ### Error details
 
@@ -2010,7 +2005,7 @@ As Level B requirements form a strict subset of Level A requirements, validation
 
 ### Requirement
 
->*The PDF/A Identification schema defined in Table 8 uses the namespace URI "http://www.aiim.org/pdfa/ns/id/". The required schema namespace prefix is pdfaid. It contains the following fields: pdfaid:part (Open Choice of Integer), pdfaid:amd (Open Choice of Text), pdfaid:conformance (Open Choice of Text).*
+>*The [PDF/A] Identification schema … uses the namespace URI "http://www.aiim.org/pdfa/ns/id/". The required schema namespace prefix is pdfaid. [The Identification schema contains the following properties: pdfaid:part (Open Choice of Integer), pdfaid:amd (Open Choice of Text), pdfaid:conformance (Open Choice of Text).]*
 
 ### Error details
 
@@ -2041,7 +2036,6 @@ This setting indicates that the file conforms to the Tagged PDF conventions.
 * Additional references: 
   * PDF 1.4 Reference, 9.7.1
 
-
 ## Rule 6.8.3-1
 
 ### Requirement
@@ -2061,11 +2055,9 @@ The logical structure of a document is described by a hierarchy of objects calle
 * Additional references: 
   * PDF 1.4 Reference, 9.6.1
 
-
 ## Rule 6.8.3-2
 
 ### Requirement
-
 
 >*All non-standard structure types shall be mapped to the nearest functionally equivalent standard type, as defined in PDF Reference 9.7.4, in the role map dictionary of the structure tree root.*
 
@@ -2080,14 +2072,11 @@ Non-standard structure type is not mapped to a standard type.
 * Additional references: 
   * PDF 1.4 Reference, 9.7.4
 
-
 ## Rule 6.9-1
 
 ### Requirement
 
-
 >*The NeedAppearances flag of the interactive form dictionary shall either not be present or shall be false.*
-
 
 ### Error details
 
@@ -2106,11 +2095,11 @@ Every form field shall have an appearance dictionary associated with the field's
 
 ### Requirement
 
->*A Widget annotation dictionary or Field dictionary shall not contain the A or AA keys.*
+>*A Widget annotation dictionary … shall not contain the A or AA keys.*
 
 ### Error details
 
-A Widget annotation contains either A or AA entry.
+A Widget annotation contains either the A or AA entry.
 
 These entries define arbitrary JavaScript actions that can alter values of interactive forms and their visual appearance.
 
@@ -2123,7 +2112,7 @@ These entries define arbitrary JavaScript actions that can alter values of inter
 
 ### Requirement
 
->*A Widget annotation dictionary or Field dictionary shall not contain the A or AA keys.*
+>*[A] Field dictionary shall not contain the A or AA keys.*
 
 ### Error details
 
