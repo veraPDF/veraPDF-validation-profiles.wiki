@@ -1151,7 +1151,7 @@ WMode entry in the embedded CMap and in the CMap dictionary are not identical.
 
 A CMap also specifies the writing mode (horizontal or vertical) for any CIDFont with which the CMap is combined. This determines which metrics are to be used when glyphs are painted from that font.
 
-In case of embedded CMap file, the writing mode is specified in two different places: in the PDF dictionary associated with the embedded CMap, and inside the embedded CMap file itself. To aviod any ambiguities, PDF/A standard requires that values of these two writing modes coincide.
+In case of embedded CMap file, the writing mode is specified in two different places: in the PDF dictionary associated with the embedded CMap, and inside the embedded CMap file itself. To avoid any ambiguities, PDF/A standard requires that values of these two writing modes coincide.
 
 * Object type: `CMapFile`
 * Test condition: `WMode == dictWMode`
@@ -1320,7 +1320,7 @@ The embedded font program for a symbolic TrueType font contains more than one cm
 A TrueType font program's built-in encoding maps directly from character codes to glyph descriptions, using an internal data structure called a "cmap" (not to be confused with the CMap from Rules 6.3.3-3 and 6.3.3-4). A TrueType font
 program can contain multiple encodings that are intended for use on different platforms (such as Mac OS and Windows).
 
-A Font is called symbolic if it contains characters outside the Adobe standard Latin character set. It is marked by special flag in its font descriptor dictionary. Such fonts may use implementation-specific glyph names and are required by PDF/A-1 standard to have to Encoding entry in its font dictionary (see Rule 6.3.7-2). In addition to this, the corresponding embedded TrueType program shall have only one cmap subtable to aviod ambiguities in the mapping from character codes to glyph indices in the embedded font.
+A Font is called symbolic if it contains characters outside the Adobe standard Latin character set. It is marked by special flag in its font descriptor dictionary. Such fonts may use implementation-specific glyph names and are required by PDF/A-1 standard to have to Encoding entry in its font dictionary (see Rule 6.3.7-2). In addition to this, the corresponding embedded TrueType program shall have only one cmap subtable to avoid ambiguities in the mapping from character codes to glyph indices in the embedded font.
 
 * Object type: `TrueTypeFontProgram`
 * Test condition: `isSymbolic == false || nrCmaps == 1`
