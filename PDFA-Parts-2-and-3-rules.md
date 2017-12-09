@@ -2027,7 +2027,7 @@ Non-standard structure type is not mapped to a standard type.
 
 ### Error details
 
-An embedded file dictionary doe snot contain the MIME type information (Subtype entry).
+An embedded file dictionary does not contain the MIME type information (Subtype entry).
 
 * Object type: `EmbeddedFile`
 * Test condition: `Subtype != null`
