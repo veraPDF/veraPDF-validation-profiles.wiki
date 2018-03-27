@@ -2064,6 +2064,29 @@ The file specification dictionary for an embedded file does not contain the AFRe
 * Specifications: ISO 19005-3:2012
 * Levels: A, B, U
 
+## Rule 6.8-4
+
+### Requirement
+
+>*The additional information provided for associated files as well as the usage requirements for associated files indicate the relationship between the embedded file and the PDF document or the part of the PDF document with which it is associated.*
+
+### Error details
+
+The file specification dictionary for an embedded file is not associated with the PDF document or any of its parts.
+
+Each file attachment in a PDF/A-3 document must be referenced from one of the following objects in the PDF document:
+- Catalog dictionary, if the file is associated with the with the document as a whole
+- Page dictionary, if the file is associated with one of the document pages
+- marked content property dictionary, if the file is associated with a specific part of page contents
+- XObject dictionary, if the file is associated with an image or a form XObject
+- structure element dictionary, if the file is associated with any element in the document's logical structure
+- Annotation dictionary, if the file is associated with any annotation 
+
+* Object type: `CosFileSpecification`
+* Test condition: `isAssociatedFile == true`
+* Specifications: ISO 19005-3:2012
+* Levels: A, B, U
+
 ## Rule 6.9-1
 
 ### Requirement
