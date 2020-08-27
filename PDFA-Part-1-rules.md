@@ -1,5 +1,4 @@
 # PDF/A-1 validation rules
-
 ## Rule 6.1.2-1
 
 ### Requirement
@@ -318,7 +317,7 @@ of EF key has the implicit effect of disallowing embedded files that can create 
 preservation efforts.
 
 * Object type: `CosFileSpecification`
-* Test condition: `EF_size == 0`
+* Test condition: `containsEF == false`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
@@ -337,7 +336,7 @@ The document contains embedded files (EmbeddedFiles key is present in the file's
 PDF/A-1 standard does not permit embedded files. This requirement was relaxed in PDF/A-2 to embed other PDF documents conforming to either PDF/A-1 or PDF/A-2, and in PDF/A-3 to allow any embedded files.
 
 * Object type: `CosDocument`
-* Test condition: `EmbeddedFiles_size == 0`
+* Test condition: `containsEmbeddedFiles == false`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
@@ -506,8 +505,8 @@ Maximum number of DeviceN components (8) is exceeded.
 
 Maximum value of a CID (65,535) is exceeded.
 
-* Object type: `CIDGlyph`
-* Test condition: `CID <= 65535`
+* Object type: `CMapFile`
+* Test condition: `maximalCID <= 65535`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
@@ -591,7 +590,7 @@ ICC profiles can be used in PDF documents to identify the source color spaces. S
 
 * Object type: `ICCInputProfile`
 * Test condition: `(deviceClass == "prtr" || deviceClass == "mntr" || deviceClass == "scnr" || deviceClass == "spac") && 
-			(colorSpace == "RGB " || colorSpace == "CMYK" || colorSpace == "GRAY" || colorSpace == "LAB ") && version < 3.0`
+			(colorSpace == "RGB " || colorSpace == "CMYK" || colorSpace == "GRAY" || colorSpace == "Lab ") && version < 3.0`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
@@ -698,7 +697,7 @@ A conforming reader shall render ICCBased colour spaces as specified by the ICC 
 use the Alternate colour space specified in an ICC profile stream dictionary.
 
 * Object type: `ICCProfile`
-* Test condition: `N != null && ((N == 1 && colorSpace == "GRAY") || (N == 3 && (colorSpace == "RGB " || colorSpace == "LAB ")) || (N == 4 && colorSpace == "CMYK"))`
+* Test condition: `N != null && ((N == 1 && colorSpace == "GRAY") || (N == 3 && (colorSpace == "RGB " || colorSpace == "Lab ")) || (N == 4 && colorSpace == "CMYK"))`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
@@ -718,7 +717,7 @@ Alternates key is present in the Image dictionary.
 Alternate images provide a straightforward and backward-compatible way to include multiple versions of an image in a PDF file for different purposes. These variant representations of the image may differ, for example, in resolution or in color space. The primary goal is to reduce the need to maintain separate versions of a PDF document for low-resolution on-screen viewing and highresolution printing. However, this mechanism is prohibited in PDF/A-compliant documents, as it introduces risks of choosing different images for rendering.
 
 * Object type: `PDXImage`
-* Test condition: `Alternates_size == 0`
+* Test condition: `containsAlternates == false`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references:
@@ -740,7 +739,7 @@ it passes through a filter known as an OPI server, which replaces the proxies wi
 Similar to Rule 6.2.4-1, this mechanism is prohibited in PDF/A-compliant documents, as it introduces risks of unpredictable PDF rendering.
 
 * Object type: `PDXObject`
-* Test condition: `OPI_size == 0`
+* Test condition: `containsOPI == false`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references:
@@ -782,7 +781,7 @@ The form XObject dictionary contains a PS key or Subtype2 key with value PS.
 In earlier versions of PDF, a content stream can include PostScript language fragments. These fragments are used only when printing to a PostScript output device; they have no effect either when viewing the document on-screen or when printing to a non-PostScript device. In addition, applications that understand PDF are unlikely to be able to interpret the PostScript fragments. Hence, this capability should be used with extreme caution and only if there is no other way to achieve the same result. Inappropriate use of PostScript XObjects can cause PDF files to print incorrectly.
 
 * Object type: `PDXForm`
-* Test condition: `(Subtype2 == null || Subtype2 != "PS") && PS_size == 0`
+* Test condition: `(Subtype2 == null || Subtype2 != "PS") && containsPS == false`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references:
@@ -803,7 +802,7 @@ Reference XObjects enable one PDF document to import content from another. The d
 As this makes the inital PDF document depentent on the presence of external resources, this mechanism is not permitted in PDF/A-compliant documents.
 
 * Object type: `PDXForm`
-* Test condition: `Ref_size == 0`
+* Test condition: `containsRef == false`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references:
@@ -1070,11 +1069,29 @@ See also Rule 6.3.2-4.
   * PDF 1.4 Reference, 5.5.4 - Table 5.9
   * Rule 6.3.2-4
 
+## Rule 6.3.2-7
+
+### Requirement
+
+>*All fonts used in a conforming file shall conform to the font specifications defined in PDF Reference 5.5. The subtype is the value of the Subtype key, if present, in the font file stream dictionary. The only valid values of this key in PDF 1.4 are Type1C - Type 1–equivalent font program represented in the Compact Font Format (CFF) and CIDFontType0C - Type 0 CIDFont program represented in the Compact Font Format (CFF).*
+
+### Error details
+
+Unsupported font file format of the embedded font.
+
+* Object type: `PDFont`
+* Test condition: `fontFileSubtype == null || fontFileSubtype == "Type1C" || fontFileSubtype == "CIDFontType0C"`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+* Additional references: 
+  * PDF 1.4 Reference, 5.8 - Table 5.22,
+  * Adobe Technical Note #5176, The Compact Font Format Specification
+
 ## Rule 6.3.3-1
 
 ### Requirement
 
->*For any given composite (Type 0) font referenced within a conforming file, the CIDSystemInfo entries of its CIDFont and CMap dictionaries shall be compatible.*
+>*For any given composite (Type 0) font referenced within a conforming file, the CIDSystemInfo entries of its CIDFont and CMap dictionaries shall be compatible. In other words, the Registry and Ordering strings of the CIDSystemInfo dictionaries for that font shall be identical, unless the value of the Encoding key in the font dictionary is Identity-H or Identity-V.*
 
 ### Error details
 
@@ -1085,17 +1102,18 @@ CIDFont and CMap dictionaries contain a CIDSystemInfo entry specifying the chara
 PDF/A-1 standard requires that the Registry and Ordering strings of the CIDSystemInfo dictionaries for that font shall be identical, unless the value of the CMap dictionary UserCMap key is "Identity-H" or "Identity-V".
 
 * Object type: `PDType0Font`
-* Test condition: `areRegistryOrderingCompatible == true`
+* Test condition: `cmapName == &quot;Identity-H&quot; || cmapName == &quot;Identity-V&quot; || areRegistryOrderingCompatible == true`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
-  * PDF 1.4 Reference, 5.6.2
+  * PDF 1.4 Reference, 5.6.2,
+  * ISO 19005-1:2005/Cor.2:2011, 6.3.3
 
 ## Rule 6.3.3-2
 
 ### Requirement
 
->*For all Type 2 CIDFonts, the CIDFont dictionary shall contain a CIDToGIDMap entry that shall be a stream mapping from CIDs to glyph indices or the name Identity, as described in PDF Reference Table 5.13.*
+>*For all Type 2 CIDFonts that are used for rendering, the CIDFont dictionary shall contain a CIDToGIDMap entry that shall be a stream mapping from CIDs to glyph indices or the name Identity, as described in PDF Reference Table 5.13*
 
 ### Error details
 
@@ -1107,12 +1125,12 @@ defined consistently from one font to another. Instead, a TrueType font program 
 If the TrueType font program is embedded, the Type 2 CIDFont dictionary must contain a CIDToGIDMap entry that maps CIDs to the glyph indices for the appropriate glyph descriptions in that font program.
 
 * Object type: `PDCIDFont`
-* Test condition: `Subtype != "CIDFontType2" || CIDToGIDMap != null`
+* Test condition: `Subtype != "CIDFontType2" || CIDToGIDMap != null || renderingMode == 3`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
-  * PDF 1.4 Reference, 5.6.3 - Table 5.13
-
+  * PDF 1.4 Reference, 5.6.3 - Table 5.13,
+  * ISO 19005-1:2005/Cor.2:2011, 6.3.3
 
 ## Rule 6.3.3-3
 
@@ -1138,7 +1156,6 @@ The "Identity−H" and "Identity−V" CMaps are two predefined CMap names that c
 * Additional references: 
   * PDF 1.4 Reference, 5.6.4
 
-
 ## Rule 6.3.3-4
 
 ### Requirement
@@ -1162,9 +1179,7 @@ In case of embedded CMap file, the writing mode is specified in two different pl
 
 ### Requirement
 
-
 >*The font programs for all fonts used within a conforming file shall be embedded within that file, as defined in PDF Reference 5.8, except when the fonts are used exclusively with text rendering mode 3.*
-
 
 ### Error details
 
@@ -1173,18 +1188,17 @@ The font program is not embedded.
 Text rendering mode 3 specifies that glyphs are not stroked, filled or used as a clipping boundary. A font referenced for use solely in this mode is therefore not rendered and is thus exempt from the embedding requirement.
 
 * Object type: `PDFont`
-* Test condition: `Subtype == "Type3" || Subtype == "Type0" || fontFile_size == 1`
+* Test condition: `Subtype == "Type3" || Subtype == "Type0" || renderingMode == 3 || fontFile_size == 1`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
   * PDF 1.4 Reference, 5.8
 
-
 ## Rule 6.3.5-1
 
 ### Requirement
 
->*The font programs for all fonts used within a conforming file shall be embedded within that file, as defined in PDF Reference 5.8, except when the fonts are used exclusively with text rendering mode 3.*
+>*Embedded font programs shall define all font glyphs referenced for rendering with conforming file.*
 
 ### Error details
 
@@ -1197,7 +1211,7 @@ The fonts used exclusively with text rendering mode 3 (invisible) are excempt fr
 There is no exemption from the requirements of this rule for the 14 standard Type 1 fonts. See Rule 6.3.2-4 for the list of all standard fonts.
 
 * Object type: `Glyph`
-* Test condition: `renderingMode == 3 || isGlyphPresent == true`
+* Test condition: `renderingMode == 3 || isGlyphPresent == null || isGlyphPresent == true`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 
@@ -1246,7 +1260,7 @@ See also Rule 6.3.5-2.
 
 ### Requirement
 
->*For every font embedded in a conforming file, the glyph width information stored in the Widths entry of the font dictionary and in the embedded font program shall be consistent.*
+>*For every font embedded in a conforming file and used for rendering, the glyph width information in the font dictionary and in the embedded font program shall be consistent.*
 
 ### Error details
 
@@ -1255,15 +1269,17 @@ Glyph width information in the embedded font program is not consistent with the 
 This requirement is necessary to ensure predictable font rendering, regardless of whether a given reader uses the metrics in the Widths entry or those in the font program.
 
 * Object type: `Glyph`
-* Test condition: `isWidthConsistent == true`
+* Test condition: `renderingMode == 3 || isWidthConsistent == null || isWidthConsistent == true`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
+* Additional references: 
+  * ISO19005-1:2005/Cor.2:2011, 6.3.6
 
 ## Rule 6.3.7-1
 
 ### Requirement
 
->*All non-symbolic TrueType fonts shall specify MacRomanEncoding or WinAnsiEncoding, either as the value of the Encoding entry in the font dictionary or as the value of the BaseEncoding entry in the dictionary that is the value of the Encoding entry in the font dictionary. If the value of the Encoding entry is a dictionary, it shall not contain a Differences entry.*
+>*All non-symbolic TrueType fonts shall have either MacRomanEncoding or WinAnsiEncoding as the value for the Encoding key in the Font dictionary or as the value for the BaseEncoding key in the dictionary which is the value of the Encoding key in the Font dictionary. In addition, no non-symbolic TrueType font shall define a Differences array unless all of the glyph names in the Differences array are listed in the Adobe Glyph List and the embedded font program contains at least the Microsoft Unicode (3,1 – Platform ID=3, Encoding ID=1) encoding in the 'cmap' table.*
 
 ### Error details
 
@@ -1331,6 +1347,27 @@ A Font is called symbolic if it contains characters outside the Adobe standard L
   * PDF 1.4 Reference, 5.5.5
   * PDF 1.4 Reference, Section D.1, "Latin Character Set and Encodings."
   * Rule 6.3.7-2
+
+## Rule 6.3.8-1
+
+### Requirement
+
+>*The font dictionary shall include a ToUnicode entry whose value is a CMap stream object that maps character codes to Unicode values, as described in PDF Reference 5.9, unless the font meets any of the following three conditions:*
+
+>-*fonts that use the predefined encodings MacRomanEncoding, MacExpertEncoding or WinAnsiEncoding, or that use the predefined Identity-H or Identity-V CMaps;*
+
+>-*Type 1 fonts whose character names are taken from the Adobe standard Latin character set or the set of named characters in the Symbol font, as defined in PDF Reference Appendix D;*
+
+>-*Type 0 fonts whose descendant CIDFont uses the Adobe-GB1, Adobe-CNS1, Adobe-Japan1 orAdobe-Korea1 character collections.*
+
+### Error details
+
+The font does not define Unicode character map
+
+* Object type: `Glyph`
+* Test condition: `toUnicode != null`
+* Specification: ISO 19005-1:2005
+* Levels: A
 
 ## Rule 6.4-1
 
@@ -1574,7 +1611,7 @@ Even if a Button form field has only one state, it is still required to have an 
 
 * Object type: `PDAnnot`
 * Test condition: `AP == null || ( AP == "N" && ( ((Subtype != "Widget" || FT != "Btn") && N_type == "Stream")
-			|| (Subtype == "Widget" && FT == "Btn" && N_type == "Dict") ) )`
+			|| (Subtype == "Widget" && FT == "Btn" && N_type == "Dict" && appearance_size > 0) ) )`
 * Specification: ISO 19005-1:2005/Corr.2:2011
 * Levels: A, B
 * Additional references: 
@@ -1634,7 +1671,7 @@ Interactive form field contains an action object ('A' key).
 Such actions may modify the values of the forms and alter the visual representation of the document.
 
 * Object type: `PDAnnot`
-* Test condition: `Subtype != "Widget" || A_size == 0`
+* Test condition: `Subtype != "Widget" || containsA == false`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 
@@ -1649,7 +1686,7 @@ Such actions may modify the values of the forms and alter the visual representat
 A Widget annotation contains an additional-actions dictionary (AA entry).
 
 * Object type: `PDAnnot`
-* Test condition: `Subtype != "Widget" || AA_size == 0`
+* Test condition: `Subtype != "Widget" || containsAA == false`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 
@@ -1668,7 +1705,7 @@ entry has the implicit effect of disallowing JavaScript actions that can create 
 preservation efforts.
 
 * Object type: `PDFormField`
-* Test condition: `AA_size == 0`
+* Test condition: `containsAA == false`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 
@@ -1687,7 +1724,7 @@ entry has the implicit effect of disallowing JavaScript actions that can create 
 preservation efforts.
 
 * Object type: `PDDocument`
-* Test condition: `AA_size == 0`
+* Test condition: `containsAA == false`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 
@@ -1828,29 +1865,22 @@ Extension schema container stores a sequence of extension schemas defined in the
 * Additional references: 
   * ISO 19005-1:2005/Cor.1:2007, 6.7.8
 
-
 ## Rule 6.7.8-3
 
 ### Requirement
 
 >*The Schema type … is an XMP structure containing the definition of an extension schema. The field namespace URI is "http://www.aiim.org/pdfa/ns/schema#". The required field namespace prefix is pdfaSchema. [The Schema type includes the following fields: pdfaSchema:schema (Text), pdfaSchema:namespaceURI (URI), pdfaSchema:prefix (Text), pdfaSchema:property (Seq Property), pdfaSchema:valueType (Seq ValueType).]*
 
-
 ### Error details
 
 Invalid Extension Schema definition.
 
 * Object type: `ExtensionSchemaDefinition`
-* Test condition: `(isSchemaValidText == true && (schemaPrefix == null || schemaPrefix == "pdfaSchema") ) && 
-			(isNamespaceURIValidURI == true && ( (ExtensionSchemaProperties_size == 0 && namespaceURIPrefix == null) || namespaceURIPrefix == "pdfaSchema" ) ) &&
-			(isPrefixValidText == true && (prefixPrefix == null || prefixPrefix == "pdfaSchema") ) &&
-			(isPropertyValidSeq == true && (propertyPrefix == null || propertyPrefix == "pdfaSchema") ) &&
-			(isValueTypeValidSeq == true && (valueTypePrefix == null || valueTypePrefix == "pdfaSchema") )`
+* Test condition: `(isSchemaValidText == true && schemaPrefix == "pdfaSchema") && (isNamespaceURIValidURI == true && namespaceURIPrefix == "pdfaSchema") && (isPrefixValidText == true && prefixPrefix == "pdfaSchema") && (isPropertyValidSeq == true && propertyPrefix == "pdfaSchema") && (isValueTypeValidSeq == true && (valueTypePrefix == null || valueTypePrefix == "pdfaSchema") )`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
   * ISO 19005-1:2005/Cor.1:2007, 6.7.8
-
 
 ## Rule 6.7.8-4
 
@@ -1883,11 +1913,7 @@ Invalid Property type definition in an extension schema.
 Invalid ValueType type definition in an extension schema.
 
 * Object type: `ExtensionSchemaValueType`
-* Test condition: `(isTypeValidText == true && typePrefix == "pdfaType" ) && 
-			(isNamespaceURIValidURI == true && namespaceURIPrefix == "pdfaType" ) &&
-			(isPrefixValidText == true && (prefixPrefix == null || prefixPrefix == "pdfaType") ) &&
-			(isDescriptionValidText == true && descriptionPrefix == "pdfaType" ) &&
-			(isFieldValidSeq == true && fieldPrefix == "pdfaType")`
+* Test condition: `(isTypeValidText == true && typePrefix == "pdfaType") && (isNamespaceURIValidURI == true && namespaceURIPrefix == "pdfaType") && (isPrefixValidText == true && prefixPrefix == "pdfaType") && (isDescriptionValidText == true && descriptionPrefix == "pdfaType" ) && (isFieldValidSeq == true && (fieldPrefix == null || fieldPrefix == "pdfaType") )`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
@@ -2021,7 +2047,7 @@ A property of the PDF/A Identification Schema has an invalid namespace prefix.
 
 ### Requirement
 
->*The document catalog dictionary shall include a MarkInfo dictionary whose sole entry, Marked, shall have a value of true.*
+>*The document catalog dictionary shall include a MarkInfo dictionary with a Marked entry in it, whose value shall be true.*
 
 ### Error details
 
@@ -2104,28 +2130,11 @@ A Widget annotation contains either the A or AA entry.
 These entries define arbitrary JavaScript actions that can alter values of interactive forms and their visual appearance.
 
 * Object type: `PDAnnot`
-* Test condition: `Subtype != "Widget" || (A_size == 0 && AA_size == 0)`
+* Test condition: `Subtype != "Widget" || (containsA == false && containsAA == false)`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 
 ## Rule 6.9-3
-
-### Requirement
-
->*[A] Field dictionary shall not contain the A or AA keys.*
-
-### Error details
-
-A Form field dictionary contains the AA entry. 
-
-This entry define arbitrary JavaScript actions that can alter values of interactive forms and their visual appearance.
-
-* Object type: `PDFormField`
-* Test condition: `AA_size == 0`
-* Specification: ISO 19005-1:2005
-* Levels: A, B
-
-## Rule 6.9-4
 
 ### Requirement
 
