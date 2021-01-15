@@ -192,7 +192,7 @@ These requirements remove potential ambiguity regarding the ending of stream con
 
 ### Requirement
 
->*A stream dictionary shall not contain the F, FFilter, or FDecodeParams keys.*
+>*A stream dictionary shall not contain the F, FFilter, or FDecodeParms keys.*
 
 ### Error details
 
@@ -911,7 +911,7 @@ JPEG2000 image has bit-depth parameters outside of the permitted rante 1 to 38.
 The form XObject dictionary contains a PS key, or a Subtype2 key with value PS, or an OPI key.
 
 * Object type: `PDXForm`
-* Test condition: `(Subtype2 == null || Subtype2 != "PS") && containsPS == false == 0 && containsOPI == false`
+* Test condition: `(Subtype2 == null || Subtype2 != "PS") && containsPS == false && containsOPI == false`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 
@@ -1117,7 +1117,7 @@ Font Widths array is missing or has invalid size.
 
 ### Requirement
 
->*All fonts used in a conforming file shall conform to the font specifications defined in PDF Reference 5.5. The subtype is the value of the Subtype key, if present, in the font file stream dictionary. The only valid values of this key in PDF 1.4 are Type1C - Type 1–equivalent font program represented in the Compact Font Format (CFF), CIDFontType0C - Type 0 CIDFont program represented in the Compact Font Format (CFF) and OpenType - OpenType® font program, as described in the OpenType Specification v.1.4.*
+>*All fonts used in a conforming file shall conform to the font specifications defined in PDF Reference 5.5. The subtype is the value of the Subtype key, if present, in the font file stream dictionary. The only valid values of this key in PDF 1.7 are Type1C - Type 1–equivalent font program represented in the Compact Font Format (CFF), CIDFontType0C - Type 0 CIDFont program represented in the Compact Font Format (CFF) and OpenType - OpenType® font program, as described in the OpenType Specification v.1.4.*
 
 ### Error details
 
@@ -1489,21 +1489,6 @@ One of the annotation flags Hidden, Invisible, ToggleNoView, or NoView is set to
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 
-## Rule 6.3.2-3
-
-### Requirement
-
->*Text annotations should set the NoZoom and NoRotate flag bits of the F key to 1.*
-
-### Error details
-
-Text annotation has one of the flags NoZoom or NoRotate set to 0.
-
-* Object type: `PDAnnot`
-* Test condition: `Subtype != "Text" || (F != null && (F & 8) == 8 && (F & 16) == 16)`
-* Specifications: ISO 19005-2:2011, ISO 19005-3:2012
-* Levels: A, B, U
-
 ## Rule 6.3.3-1
 
 ### Requirement
@@ -1515,7 +1500,7 @@ Text annotation has one of the flags NoZoom or NoRotate set to 0.
 An annotation does not contain an appearance dictionary.
 
 * Object type: `PDAnnot`
-* Test condition: `(width == 0 && height ==0) || Subtype == "Popup" || Subtype == "Link" || AP != null`
+* Test condition: `(width == 0 && height == 0) || Subtype == "Popup" || Subtype == "Link" || AP != null`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 
@@ -1539,14 +1524,14 @@ Annotation's appearance dictionary contains entries other than N or the N entry 
 
 ### Requirement
 
->*A Widget annotation dictionary or Field dictionary shall not contain the A or AA keys.*
+>*A Widget annotation dictionary shall not contains the A or AA keys.*
 
 ### Error details
 
 A Widget annotation contains either A or AA entry.
 
-* Object type: `PDAnnot`
-* Test condition: `Subtype != "Widget" || (containsA == false && containsAA == false)`
+* Object type: `PDWidgetAnnot`
+* Test condition: `containsA == false && containsAA == false`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 
@@ -1554,7 +1539,7 @@ A Widget annotation contains either A or AA entry.
 
 ### Requirement
 
->*A Widget annotation dictionary or Field dictionary shall not contain the A or AA keys.*
+>*A Field dictionary shall not contains the A or AA keys.*
 
 ### Error details
 
@@ -1643,15 +1628,15 @@ covered by the digest, other than the PDF signature itself.
 
 ### Error details
 
-The DER-encoded PKCS#7 binary data object representing a PDF Signature does not conform to PDF/A-2 requirements
+The DER-encoded PKCS#7 binary data object representing a PDF Signature does not conform to PDF/A-2 and PDF/A-3 requirements
 
 * Object type: `PKCSDataObject`
 * Test condition: `signingCertificatePresent == true && SignerInfoCount == 1`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
-  * ISO 19005-2:2011, Annex B
-  * RFC 2315, 
+  * ISO 19005-2:2011, Annex B,
+  * RFC 2315
 
 ## Rule 6.5.1-1
 
@@ -2075,7 +2060,7 @@ The MIME type information (Subtype entry) of an embedded file is missing or inva
 The file specification dictionary for an embedded file does not contain either F or EF key.
 
 * Object type: `CosFileSpecification`
-* Test condition: `containsEF == false == 0 || (F != null && UF != null)`
+* Test condition: `containsEF == false || (F != null && UF != null)`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 
