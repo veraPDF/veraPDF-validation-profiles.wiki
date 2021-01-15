@@ -1357,7 +1357,7 @@ The XMP Package contains encoding attribute.
 
 ### Error details
 
-%1
+A metadata stream is serialized icorrectly and can not be parsed.
 
 * Object type: `XMPPackage`
 * Test condition: `isSerializationValid`
@@ -1389,7 +1389,7 @@ The document metadata stream doesn't contains PDF/A Identification Schema.
 
 ### Error details
 
-The "part" property of the PDF/A Identification Schema is %1 instead of 4 for PDF/A-4 conforming file.
+The "part" property of the PDF/A Identification Schema is does not match the PDF/A profile part number.
 
 * Object type: `PDFAIdentification`
 * Test condition: `part == 4`
