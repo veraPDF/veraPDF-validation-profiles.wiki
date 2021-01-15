@@ -472,7 +472,7 @@ LI element contains not a Lbl or LBody elements
 Natural language for text in ActualText attribute cannot be determined
 
 * Object type: `PDStructElem`
-* Test condition: `ActualText == null || Lang_size != 0 || gSizeCatalogLang != 0`
+* Test condition: `ActualText == null || Lang_size != 0 || parentLang != null || gSizeCatalogLang != 0`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.2-22
@@ -486,7 +486,7 @@ Natural language for text in ActualText attribute cannot be determined
 Natural language for text in Alt attribute cannot be determined
 
 * Object type: `PDStructElem`
-* Test condition: `Alt == null || Lang_size != 0 || gSizeCatalogLang != 0`
+* Test condition: `Alt == null || Lang_size != 0 || parentLang != null || gSizeCatalogLang != 0`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.2-23
@@ -500,7 +500,7 @@ Natural language for text in Alt attribute cannot be determined
 Natural language for text in E attribute cannot be determined
 
 * Object type: `PDStructElem`
-* Test condition: `E == null || Lang_size != 0 || gSizeCatalogLang != 0`
+* Test condition: `E == null || Lang_size != 0 || parentLang != null || gSizeCatalogLang != 0`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.2-24
@@ -898,14 +898,14 @@ The file is encrypted but does not contain a P entry in its encryption dictionar
 
 ### Requirement
 
->*An annotation, excluding annotations of subtype Widget, Popup or Link, shall nested within an Annot tag*
+>*An annotation, excluding annotations of subtype Widget, Popup or Link, shall be nested within an Annot tag*
 
 ### Error details
 
 An annotation, excluding annotations of subtype Widget, Popup or Link, is not nested within an Annot tag
 
 * Object type: `PDAnnot`
-* Test condition: `Subtype == 'Widget' || Subtype == 'Popup' || Subtype == 'Link' || structParentType == 'Annot'`
+* Test condition: `Subtype == 'Widget' || Subtype == 'Popup' || Subtype == 'Link' || isOutsideCropBox == true || (F & 2) == 2 || structParentType == 'Annot'`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.18.1-2
@@ -932,8 +932,8 @@ An annotation (except annotations of type Link, Widget or Popup, or hidden annot
 
 A form field whose hidden flag is not set and whose rectangle is not outside the crop-box and does not have a TU key and its Widget annotations do not have alternative descriptions (in the form of an Alt entry in the enclosing structure element)
 
-* Object type: `PDAnnot`
-* Test condition: `Subtype != 'Widget' || isOutsideCropBox == true || (F & 2) == 2 || (TU != null && TU != '') || (Alt != null && Alt != '')`
+* Object type: `PDWidgetAnnot`
+* Test condition: `isOutsideCropBox == true || (F & 2) == 2 || (TU != null && TU != '') || (Alt != null && Alt != '')`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.18.2-1
@@ -946,8 +946,8 @@ A form field whose hidden flag is not set and whose rectangle is not outside the
 
 An annotation of subtype TrapNet exists
 
-* Object type: `PDAnnot`
-* Test condition: `Subtype != 'TrapNet'`
+* Object type: `PDTrapNetAnnot`
+* Test condition: `isOutsideCropBox == true || (F & 2) == 2`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.18.3-1
@@ -974,8 +974,8 @@ A page containing an annotation does not contain a Tabs key or has a Tabs key wi
 
 A widget annotation is not nested within a Form tag
 
-* Object type: `PDAnnot`
-* Test condition: `Subtype != 'Widget' || structParentType == 'Form'`
+* Object type: `PDWidgetAnnot`
+* Test condition: `structParentType == 'Form' || isOutsideCropBox == true || (F & 2) == 2`
 * Specification: ISO 14289-1:2014
 * Additional references:
   * ISO 32000-1, 14.8.4.5
@@ -990,8 +990,8 @@ A widget annotation is not nested within a Form tag
 
 A link annotation is not nested within a Link tag
 
-* Object type: `PDAnnot`
-* Test condition: `Subtype != 'Link' || structParentType == 'Link'`
+* Object type: `PDLinkAnnot`
+* Test condition: `structParentType == 'Link' || isOutsideCropBox == true || (F & 2) == 2`
 * Specification: ISO 14289-1:2014
 * Additional references:
   * ISO 32000-1, 14.8.4.4.2
@@ -1006,8 +1006,8 @@ A link annotation is not nested within a Link tag
 
 A link annotation does not include an alternate description in the Contents Key
 
-* Object type: `PDAnnot`
-* Test condition: `Subtype != 'Link' || (Contents != null && Contents != '')`
+* Object type: `PDLinkAnnot`
+* Test condition: `(Contents != null && Contents != '') || isOutsideCropBox == true || (F & 2) == 2`
 * Specification: ISO 14289-1:2014
 * Additional references:
   * ISO 32000-1, 14.9.3
@@ -1054,9 +1054,11 @@ Alt key is missing from the media clip data dictionary
 
 A PrinterMark annotation is included in logical structure
 
-* Object type: `PDAnnot`
-* Test condition: `Subtype != 'PrinterMark' || structParentType == null`
+* Object type: `PDPrinterMarkAnnot`
+* Test condition: `structParentType == null || isOutsideCropBox == true || (F & 2) == 2`
 * Specification: ISO 14289-1:2014
+* Additional references:
+  * ISO 32000-1, 14.8.2.2.3
 
 ## Rule 7.20-1
 
