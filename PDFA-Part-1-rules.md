@@ -105,7 +105,7 @@ A linearized PDF file is one that has been organized in a special way to enable 
 As a result of this optimization, the ID of the linearized PDF can be fount in two different places: in the last document trailer and in the trailer for the first page, normally located at the beginning of the document. These two IDs shall be identical to avoid any ambiguities in identifying the PDF document by its ID entry. 
 
 * Object type: `CosDocument`
-* Test condition: `(isLinearized != true)|| lastID == null || (firstPageID == lastID)`
+* Test condition: `(isLinearized != true) || lastID == null || (firstPageID == lastID)`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
@@ -554,7 +554,7 @@ It is generally accepted in practice that PDF/A-1 documents may use any ICC colo
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
-  * PDF 1.4 Reference, 9.4.10
+  * PDF 1.4 Reference, 9.10.4
   * International Color Consortium, [ICC Specifications](http://color.org/icc_specs2.xalter)
 
 ## Rule 6.2.2-2
@@ -684,7 +684,7 @@ black = 1.0 – gray
 ### Requirement
 
 
->*All ICCBased colour spaces shall be embedded as ICC profile streams as described in PDF Reference 4.5.*
+>*All ICCBased colour spaces shall be embedded as ICC profile streams as described in PDF Reference 4.5. The number of color components in the color space described by the ICC profile data must match the number of components actually in the ICC profile. As of PDF 1.4, N must be 1, 3, or 4.*
 
 ### Error details
 
@@ -1029,7 +1029,7 @@ These fonts, or their font metrics and suitable substitution fonts, are guarante
 
 >*All fonts used in a conforming file shall conform to the font specifications defined in PDF Reference 5.5.*
 
->*FirstChar - integer - (Required except for the standard 14 fonts) The first character code defined in the font's Widths array.*
+>*LastChar - integer - (Required except for the standard 14 fonts) The last character code defined in the font's Widths array.*
 
 ### Error details
 
@@ -1102,7 +1102,7 @@ CIDFont and CMap dictionaries contain a CIDSystemInfo entry specifying the chara
 PDF/A-1 standard requires that the Registry and Ordering strings of the CIDSystemInfo dictionaries for that font shall be identical, unless the value of the CMap dictionary UserCMap key is "Identity-H" or "Identity-V".
 
 * Object type: `PDType0Font`
-* Test condition: `cmapName == &quot;Identity-H&quot; || cmapName == &quot;Identity-V&quot; || areRegistryOrderingCompatible == true`
+* Test condition: `cmapName == "Identity-H" || cmapName == "Identity-V" || areRegistryOrderingCompatible == true`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
@@ -1358,7 +1358,7 @@ A Font is called symbolic if it contains characters outside the Adobe standard L
 
 >-*Type 1 fonts whose character names are taken from the Adobe standard Latin character set or the set of named characters in the Symbol font, as defined in PDF Reference Appendix D;*
 
->-*Type 0 fonts whose descendant CIDFont uses the Adobe-GB1, Adobe-CNS1, Adobe-Japan1 orAdobe-Korea1 character collections.*
+>-*Type 0 fonts whose descendant CIDFont uses the Adobe-GB1, Adobe-CNS1, Adobe-Japan1 or Adobe-Korea1 character collections.*
 
 ### Error details
 
@@ -1405,7 +1405,7 @@ The SMask key in XObject dictionaries specifies a subsidiary image XObject defin
 This provision, along with Rules 6.4-1 and 6.4-3 to 6.4-6, prohibits the use of transparency within a conforming PDF/A-1 document.
 
 * Object type: `PDXObject`
-* Test condition: `SMask_size == 0`
+* Test condition: `containsSMask == false`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
@@ -1670,8 +1670,8 @@ Interactive form field contains an action object ('A' key).
 
 Such actions may modify the values of the forms and alter the visual representation of the document.
 
-* Object type: `PDAnnot`
-* Test condition: `Subtype != "Widget" || containsA == false`
+* Object type: `PDWidgetAnnot`
+* Test condition: `containsA == false`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 
@@ -1685,8 +1685,8 @@ Such actions may modify the values of the forms and alter the visual representat
 
 A Widget annotation contains an additional-actions dictionary (AA entry).
 
-* Object type: `PDAnnot`
-* Test condition: `Subtype != "Widget" || containsAA == false`
+* Object type: `PDWidgetAnnot`
+* Test condition: `containsAA == false`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 
@@ -1953,7 +1953,7 @@ The serialization of the metadata stream does not conform to XMP Specification.
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
-  * XMP Specification January 2004, 
+  * XMP Specification January 2004
 
 
 ## Rule 6.7.9-2
@@ -2121,23 +2121,6 @@ Every form field shall have an appearance dictionary associated with the field's
 
 ### Requirement
 
->*A Widget annotation dictionary … shall not contain the A or AA keys.*
-
-### Error details
-
-A Widget annotation contains either the A or AA entry.
-
-These entries define arbitrary JavaScript actions that can alter values of interactive forms and their visual appearance.
-
-* Object type: `PDAnnot`
-* Test condition: `Subtype != "Widget" || (containsA == false && containsAA == false)`
-* Specification: ISO 19005-1:2005
-* Levels: A, B
-
-## Rule 6.9-3
-
-### Requirement
-
 >*Every form field shall have an appearance dictionary associated with the field's data.*
 
 ### Error details
@@ -2149,8 +2132,8 @@ ensures the reliable rendering of the form.
 
 Interactive forms use widget annotations to represent the appearance of fields and to manage user interactions.
 
-* Object type: `PDAnnot`
-* Test condition: `Subtype != "Widget" || AP != null`
+* Object type: `PDWidgetAnnot`
+* Test condition: `AP != null`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references:
