@@ -536,8 +536,8 @@ The embedded PDF/A Output Intent colour profile has invalid header
 
 File's OutputIntents array contains output intent dictionaries with non-matching destination output profiles.
 
-* Object type: `PDOutputIntent`
-* Test condition: `destOutputProfileIndirect == null || gOutputProfileIndirect == null || destOutputProfileIndirect == gOutputProfileIndirect`
+* Object type: `OutputIntents`
+* Test condition: `sameOutputProfileIndirect == true`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 
@@ -803,7 +803,7 @@ Alternates key is present in the Image dictionary.
 
 ### Error details
 
-OPI key is present in the XObject dictionary.
+OPI key is present in the Image dictionary.
 
 * Object type: `PDXImage`
 * Test condition: `containsOPI == false`
@@ -955,10 +955,8 @@ The document contains a PostScript XObject.
 
 The document uses the blend mode not defined in ISO 32000-1:2008.
 
-* Object type: `PDExtGState`
-* Test condition: `BM == null || BM == "Normal" || BM == "Compatible" || BM == "Multiply" || BM == "Screen" || BM == "Overlay" || BM == "Darken" ||
-			BM == "Lighten" || BM == "ColorDodge" || BM == "ColorBurn" || BM == "HardLight" || BM == "SoftLight" || BM == "Difference" || BM == "Exclusion" ||
-			BM == "Hue" || BM == "Saturation" || BM == "Color" || BM == "Luminosity"`
+* Object type: `CosBM`
+* Test condition: `internalRepresentation == "Normal" || internalRepresentation == "Compatible" || internalRepresentation == "Multiply" || internalRepresentation == "Screen" || internalRepresentation == "Overlay" || internalRepresentation == "Darken" || internalRepresentation == "Lighten" || internalRepresentation == "ColorDodge" || internalRepresentation == "ColorBurn" || internalRepresentation == "HardLight" || internalRepresentation == "SoftLight" || internalRepresentation == "Difference" || internalRepresentation == "Exclusion" || internalRepresentation == "Hue" || internalRepresentation == "Saturation" || internalRepresentation == "Color" || internalRepresentation == "Luminosity"`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
@@ -1642,7 +1640,7 @@ The DER-encoded PKCS#7 binary data object representing a PDF Signature does not 
 
 ### Requirement
 
->*The Launch, Sound, Movie, ResetForm, ImportData, Hide, SetOCGState, Rendition, Trans, GoTo3DView and JavaScript actions shall not be permitted. Additionally, the deprecated set-state and noop actions shall not be permitted.*
+>*The Launch, Sound, Movie, ResetForm, ImportData, Hide, SetOCGState, Rendition, Trans, GoTo3DView and JavaScript actions shall not be permitted. Additionally, the deprecated set-state and no-op actions shall not be permitted.*
 
 ### Error details
 
@@ -1784,7 +1782,7 @@ The XMP package uses an encoding different from UTF-8.
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
-  * XMP Specification September 2005, 5 
+  * XMP Specification September 2005, 5 - Embedding XMP Metadata in Application Files - PDF
 
 ## Rule 6.6.2.3-1
 
