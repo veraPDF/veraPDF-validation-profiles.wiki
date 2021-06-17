@@ -571,8 +571,8 @@ A PDF document may conform to several PDF standarda at the same time, such as PD
 
 The requirement for all output intent dictionaries to share the same output ICC profile mimimizes risks that a wrong ICC output profile is used for rendering the PDF document.
 
-* Object type: `PDOutputIntent`
-* Test condition: `destOutputProfileIndirect == null || gOutputProfileIndirect == null || destOutputProfileIndirect == gOutputProfileIndirect`
+* Object type: `OutputIntents`
+* Test condition: `sameOutputProfileIndirect == true`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 
@@ -1228,7 +1228,7 @@ A Type1 font subset does not define CharSet entry in its Descriptor dictionary.
 Font subsets are acceptable by PDF/A as long as the embedded font programs provide glyph definitions for all characters referenced within the file. Embedding the font programs allows any conforming reader to reproduce correctly all glyphs in the manner in which they were originally published without reference to possibly ephemeral external resources.
 
 * Object type: `PDType1Font`
-* Test condition: `fontName.search(/[A-Z]{6}\+/) != 0 || CharSet != null`
+* Test condition: `fontName.search(/[A-Z]{6}\+/) != 0 || (CharSet != null && charSetListsAllGlyphs == true)`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
@@ -1249,7 +1249,7 @@ The CIDSet stream data is organized as a table of bits indexed by CID. The bits 
 See also Rule 6.3.5-2.
 
 * Object type: `PDCIDFont`
-* Test condition: `fontName.search(/[A-Z]{6}\+/) != 0 || CIDSet_size == 1`
+* Test condition: `fontName.search(/[A-Z]{6}\+/) != 0 || (CIDSet_size == 1 && cidSetListsAllGlyphs == true)`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
