@@ -1016,14 +1016,14 @@ A link annotation does not include an alternate description in the Contents Key
 
 ### Requirement
 
->*In the media clip data dictionary, the optional CT key (ISO 32000-1:2008, 13.2.4.2, Table 274) are required. Value of CT should conform to the content type specification described in Internet RFC 2045*
+>*In the media clip data dictionary, the optional CT key (ISO 32000-1:2008, 13.2.4.2, Table 274) is required.*
 
 ### Error details
 
-CT key is missing from the media clip data dictionary or value of CT not conform to the content type specification described in Internet RFC 2045
+CT key is missing from the media clip data dictionary.
 
 * Object type: `PDMediaClip`
-* Test condition: `CT != null && /^[-\w+\.]+\/[-\w+\.]+$/.test(CT)`
+* Test condition: `CT != null`
 * Specification: ISO 14289-1:2014
 * Additional references:
   * ISO 32000-1, 13.2.4.2
@@ -1032,14 +1032,14 @@ CT key is missing from the media clip data dictionary or value of CT not conform
 
 ### Requirement
 
->*In the media clip data dictionary, the optional Alt key (ISO 32000-1:2008, 13.2.4.2, Table 274) are required.*
+>*In the media clip data dictionary, the optional Alt key (ISO 32000-1:2008, 13.2.4.2, Table 274) is required.*
 
 ### Error details
 
 Alt key is missing from the media clip data dictionary
 
 * Object type: `PDMediaClip`
-* Test condition: `Alt != null && Alt != ''`
+* Test condition: `hasCorrectAlt == true`
 * Specification: ISO 14289-1:2014
 * Additional references:
   * ISO 32000-1, 13.2.4.2
