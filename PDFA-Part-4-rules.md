@@ -317,7 +317,7 @@ A content stream contains an operator not defined in ISO 32000-2:2020
 
 ### Requirement
 
->*A content stream that references other objects, such as images and fonts that are necessary to fully render or process the stream, shall have an explicitly associated Resources dictionary as described in ISO 32000-2:2020, 7.8.3.*
+>*A content stream that references other objects, such as images and fonts that are necessary to fully render or process the stream, shall have an explicitly associated Resources dictionary as described in ISO 32000-2:2020, 7.8.3. Such resource dictionaries shall define all named resources referenced by this content stream.*
 
 ### Error details
 
@@ -325,6 +325,23 @@ A content stream refers to resources not defined in an explicitly associated Res
 
 * Object type: `PDResource`
 * Test condition: `isInherited == false`
+* Specification: ISO 19005-4:2020
+* Levels: E, F
+* Additional references:
+  * ISO 32000-2:2020, 7.8.3
+
+## Rule 6.2.2-3
+
+### Requirement
+
+>*A content stream's named resources shall be defined by a resource dictionary, which shall enumerate the named resources needed by the operators in the content stream and the names by which they can be referred to.*
+
+### Error details
+
+A content stream's named resources not define by a resource dictionary, which shall enumerate the named resources needed by the operators in the content stream and the names by which they can be referred to.
+
+* Object type: `PDContentStream`
+* Test condition: `containsUndefinedResource == false`
 * Specification: ISO 19005-4:2020
 * Levels: E, F
 * Additional references:
@@ -366,7 +383,7 @@ OutputIntents array contains output intent dictionaries with non-matching destin
 
 ### Requirement
 
->*In addition, the DestOutputProfileRef key, as defined in ISO 32000-2:2020, 14.11.5, Table 401, shall not be present in any output intent dictionary.*
+>*The DestOutputProfileRef key, as defined in ISO 32000-2:2020, 14.11.5, Table 401, shall not be present in any output intent dictionary.*
 
 ### Error details
 
@@ -413,6 +430,66 @@ Overprint mode (OPM) is set to 1 when an ICCBased CMYK colour space is used with
 * Additional references:
   * ISO 32000-2:2020, 8.6.7
 
+## Rule 6.2.4.2-3
+
+### Requirement
+
+>*An ICCBased colour space shall not be used where the profile is a CMYK destination profile and is identical to that in the current PDF/A OutputIntent or the current transparency blending colorspace.*
+
+### Error details
+
+An ICCBased colour space shall not be used where the profile is a CMYK destination profile and is identical to that in the current PDF/A OutputIntent or the current transparency blending colorspace.
+
+* Object type: `PDICCBasedCMYK`
+* Test condition: `(ICCProfileIndirect == null || (ICCProfileIndirect != gOutputProfileIndirect && ICCProfileIndirect != currentTransparencyProfileIndirect)) && (ICCProfileMD5 == null || (ICCProfileMD5 != gOutputICCProfileMD5 && ICCProfileMD5 != currentTransparencyICCProfileMD5))`
+* Specification: ISO 19005-4:2020
+* Levels: E, F
+
+## Rule 6.2.4.3-2
+
+### Requirement
+
+>*DeviceRGB shall only be used if a device independent DefaultRGB colour space has been set when the DeviceRGB colour space is used or if the current transparency blending space, when the DeviceRGB colour space is used, is a device independent RGB-based colour space or the current PDF/A OutputIntent, when the DeviceRGB colour space is used, contains an 'RGB ' destination profile.*
+
+### Error details
+
+DeviceRGB colour space is used without RGB output intent profile and without current transparency RGB blending space
+
+* Object type: `PDDeviceRGB`
+* Test condition: `(gPageOutputCS == null ? gDocumentOutputCS == 'RGB ' : gPageOutputCS == 'RGB ') || gTransparencyCS == 'RGB ' || gTransparencyCS == 'CalRGB'`
+* Specification: ISO 19005-4:2020
+* Levels: E, F
+
+## Rule 6.2.4.3-3
+
+### Requirement
+
+>*DeviceCMYK shall only be used if a device independent DefaultCMYK colour space has been set when the DeviceCMYK colour space is used or if the current transparency blending space, when the DeviceCMYK colour space is used, is a device independent CMYK-based colour space or the current PDF/A OutputIntent, when the DeviceCMYK colour space is used, contains a 'CMYK' destination profile.*
+
+### Error details
+
+DeviceCMYK colour space is used without CMYK output intent profile and without current transparency CMYK blending space
+
+* Object type: `PDDeviceCMYK`
+* Test condition: `(gPageOutputCS == null ? gDocumentOutputCS == 'CMYK' : gPageOutputCS == 'CMYK') || gTransparencyCS == 'CMYK'`
+* Specification: ISO 19005-4:2020
+* Levels: E, F
+
+## Rule 6.2.4.3-4
+
+### Requirement
+
+>*DeviceGray shall only be used if a device independent DefaultGray colour space has been set when the DeviceGray colour space is used, or if a PDF/A OutputIntent is in effect.*
+
+### Error details
+
+DeviceGray colour space is used without output intent profile
+
+* Object type: `PDDeviceGray`
+* Test condition: `gPageOutputCS != null || gDocumentOutputCS != null`
+* Specification: ISO 19005-4:2020
+* Levels: E, F
+
 ## Rule 6.2.4.4-1
 
 ### Requirement
@@ -453,7 +530,7 @@ Several occurrances of a Separation colour space with the same name are not cons
 
 ### Error details
 
-An graphics state parameter dictionary contains the TR key
+A graphics state parameter dictionary contains the TR key
 
 * Object type: `PDExtGState`
 * Test condition: `TR == null`
@@ -470,7 +547,7 @@ An graphics state parameter dictionary contains the TR key
 
 ### Error details
 
-An graphics state parameter dictionary contains the TR2 key with a value other than Default
+A graphics state parameter dictionary contains the TR2 key with a value other than Default
 
 * Object type: `PDExtGState`
 * Test condition: `TR2 == null || TR2 == "Default"`
@@ -481,11 +558,11 @@ An graphics state parameter dictionary contains the TR2 key with a value other t
 
 ### Requirement
 
->*An graphics state parameter dictionary shall not contain the HTO key*
+>*A graphics state parameter dictionary shall not contain the HTO key*
 
 ### Error details
 
-An graphics state parameter dictionary contains the HTP key
+A graphics state parameter dictionary contains the HTP key
 
 * Object type: `PDExtGState`
 * Test condition: `containsHTO == false`
@@ -547,7 +624,7 @@ Invalid use of TransferFunction key in the Halftone dictionary
 
 ### Error details
 
-Alternates key is present in the Image dictionary(
+Alternates key is present in the Image dictionary
 
 * Object type: `PDXImage`
 * Test condition: `containsAlternates == false`
@@ -562,7 +639,7 @@ Alternates key is present in the Image dictionary(
 
 ### Error details
 
-OPI key is present in the XObject dictionary(
+OPI key is present in the Image dictionary
 
 * Object type: `PDXImage`
 * Test condition: `containsOPI == false`
@@ -1070,8 +1147,8 @@ The glyph has an invalid Unicode value
 
 The ActualText entry contains any PUA values.
 
-* Object type: `PDStructElem`
-* Test condition: `actualTextContainsPUA == false`
+* Object type: `CosActualText`
+* Test condition: `containsPUA == false`
 * Specification: ISO 19005-4:2020
 * Levels: E, F
 
@@ -1157,7 +1234,7 @@ One of the annotation flags Hidden, Invisible, ToggleNoView, or NoView is set to
 
 ### Requirement
 
->*Every annotation (including those whose Subtype value is Widget, as used for form fields), except for the two cases listed below, shall have at least one appearance dictionary: Annotations where the value of the Rect key consists of an array where the value at index 1 is equal to the value at index 3 and the value at index 2 is equal to the value at index 4; - annotations whose Subtype value is Popup or Link.*
+>*Every annotation (including those whose Subtype value is Widget, as used for form fields), except for the two cases listed below, shall have at least one appearance dictionary: Annotations where the value of the Rect key consists of an array where the value at index 1 is equal to the value at index 3 and the value at index 2 is equal to the value at index 4; - annotations whose Subtype value is Popup, Link or Projection.*
 
 ### Error details
 
@@ -1181,7 +1258,7 @@ An annotation does not contain an appearance dictionary
 Annotation's appearance dictionary contains entries other than N or the N entry has an invalid type
 
 * Object type: `PDAnnot`
-* Test condition: `AP == null || ( AP == "N" && ( ((Subtype != "Widget" || FT != "Btn") && N_type == "Stream") || (Subtype == "Widget" && FT == "Btn" && N_type == "Dict"  && appearance_size == 1) ) )`
+* Test condition: `AP == null || ( AP == "N" && ( ((Subtype != "Widget" || FT != "Btn") && N_type == "Stream") || (Subtype == "Widget" && FT == "Btn" && N_type == "Dict"  && appearance_size > 0) ) )`
 * Specification: ISO 19005-4:2020
 * Levels: E, F
 
@@ -1219,7 +1296,7 @@ The interactive form dictionary contains the NeedAppearances flag with value tru
 
 ### Requirement
 
->*The document's interactive form dictionary that forms the value of the AcroForm key in the document's Catalog of a PDF/A-2 file, if present, shall not contain the XFA key.*
+>*The document's interactive form dictionary that forms the value of the AcroForm key in the document's Catalog of a PDF/A-4 file, if present, shall not contain the XFA key.*
 
 ### Error details
 
@@ -1366,11 +1443,28 @@ A metadata stream is serialized icorrectly and can not be parsed.
 * Additional references:
   * ISO 16684-1:2019
 
+## Rule 6.7.2.1-5
+
+### Requirement
+
+>*All metadata streams present in the PDF shall conform to the XMP Specification. The XMP package must be encoded as UTF-8.*
+
+### Error details
+
+The XMP package uses an encoding different from UTF-8.
+
+* Object type: `XMPPackage`
+* Test condition: `actualEncoding == "UTF-8"`
+* Specifications: ISO 19005-4:2020
+* Levels: E, F
+* Additional references:
+  * XMP Specification September 2005, 5 - Embedding XMP Metadata in Application Files - PDF
+
 ## Rule 6.7.3-1
 
 ### Requirement
 
->*The PDF/A version and conformance level of a file shall be specified using the PDF/A Identification extension schema.*
+>*The PDF/A version and conformance level of a file shall be specified using the PDF/A Identification extension schema. The PDF/A Identification schema defined in Table 2 uses the namespace URI "http://www.aiim.org/pdfa/ns/id/".*
 
 ### Error details
 
@@ -1446,6 +1540,21 @@ A property of the PDF/A Identification Schema has an invalid namespace prefix
 * Specification: ISO 19005-4:2020
 * Levels: E, F
 
+## Rule 6.7.3-5
+
+### Requirement
+
+>*The value of pdfaid:rev shall be the four digit year.*
+
+### Error details
+
+The value of pdfaid:rev not the four digit year.
+
+* Object type: `PDFAIdentification`
+* Test condition: `/^\d{4}$/.test(rev)`
+* Specification: ISO 19005-4:2020
+* Levels: E, F
+
 ## Rule 6.9-1
 
 ### Requirement
@@ -1493,6 +1602,23 @@ An embedded file does not comply to either ISO 19005-1, ISO 19005-2 or ISO 19005
 * Specification: ISO 19005-4:2020
 
 ## Rule 6.9-4
+
+### Requirement
+
+>*Each embedded file’s file specification dictionary shall contain an AFRelationship key (ISO 32000-2, 7.11.3) that describes how this embedded file relates to the content of the PDF.*
+
+### Error details
+
+The file specification dictionary for an embedded file does not contain the AFRelationship key
+
+* Object type: `CosFileSpecification`
+* Test condition: `containsEF == false || AFRelationship != null`
+* Specification: ISO 19005-4:2020
+* Levels: E, F
+* Additional references:
+  * ISO 32000-2:2020, 7.11.3
+
+## Rule 6.9-5
 
 ### Requirement
 
@@ -1598,4 +1724,3 @@ The document catalog contains the Requirements key
 * Test condition: `Requirements == null`
 * Specification: ISO 19005-4:2020
 * Levels: E, F
-
