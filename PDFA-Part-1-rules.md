@@ -190,7 +190,7 @@ White-space characters are defined as NULL (00h), TAB (09h), LINE FEED (0Ah), FO
 Hexadecimal string contains non-white-space characters outside the range 0 to 9, A to F or a to f.
 
 * Object type: `CosString`
-* Test condition: `(isHex != true) || containsOnlyHex`
+* Test condition: `(isHex != true) || containsOnlyHex == true`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Other references:
@@ -2097,6 +2097,24 @@ Non-standard structure type is not mapped to a standard type.
 * Levels: A
 * Additional references: 
   * PDF 1.4 Reference, 9.7.4
+
+## Rule 6.8.4-1
+
+### Requirement
+
+>*If the Lang entry is present in the document catalog dictionary or in a structure element dictionary or property list, its value shall be a language identifier as defined by RFC 1766, Tags for the Identification of Languages, as described in PDF Reference 9.8.1.*
+
+### Error details
+
+The Lang value is invalid.
+
+* Object type: `CosLang`
+* Test condition: `unicodeValue == '' || /^[a-zA-Z]{1,8}(-[a-zA-Z]{1,8})*$/.test(unicodeValue)`
+* Specifications: ISO 19005-1:2005
+* Levels: A
+* Additional references:
+  * PDF Reference 1.4, 9.8.1,
+  * RFC 1766, 2
 
 ## Rule 6.9-1
 
