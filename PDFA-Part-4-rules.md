@@ -149,7 +149,7 @@ The number of hexadecimal digits in a hexadecimal string shall always be even
 Hexadecimal string contains non-white-space characters outside the range 0 to 9, A to F or a to f
 
 * Object type: `CosString`
-* Test condition: `(isHex != true) || containsOnlyHex`
+* Test condition: `(isHex != true) || containsOnlyHex == true`
 * Specification: ISO 19005-4:2020
 * Levels: E, F
 
@@ -515,10 +515,10 @@ A colorant of the DeviceN color space is not defined in the Colorants dictionary
 
 ### Error details
 
-Several occurrances of a Separation colour space with the same name are not consistent
+Several occurrences of a Separation colour space with the same name are not consistent
 
 * Object type: `PDSeparation`
-* Test condition: `areTintAndAlternateConsistent == true`
+* Test condition: `name == 'All' || name == 'None' || areTintAndAlternateConsistent == true`
 * Specification: ISO 19005-4:2020
 * Levels: E, F
 
@@ -687,7 +687,7 @@ JPEG2000 image has number of colour channels different from 1, 3 or 4.
 The JPEG2000 image contains more than one colour specification with the best colour fidelity (value 0x01 in the APPROX field).
 
 * Object type: `JPEG2000`
-* Test condition: `nrColorSpaceSpecs == 1 || nrColorSpacesWithApproxField == 1`
+* Test condition: `hasColorSpace == true || nrColorSpaceSpecs == 1 || nrColorSpacesWithApproxField == 1`
 * Specification: ISO 19005-4:2020
 * Levels: E, F
 
@@ -702,7 +702,7 @@ The JPEG2000 image contains more than one colour specification with the best col
 Colour specification of the JPEG2000 image has specification method.
 
 * Object type: `JPEG2000`
-* Test condition: `colrMethod == 1 || colrMethod == 2 || colrMethod == 3`
+* Test condition: `hasColorSpace == true || colrMethod == 1 || colrMethod == 2 || colrMethod == 3`
 * Specification: ISO 19005-4:2020
 * Levels: E, F
 
@@ -717,7 +717,7 @@ Colour specification of the JPEG2000 image has specification method.
 JPEG2000 image uses enumerated colour space 19 (CIEJab), which is not allowed in PDF/A
 
 * Object type: `JPEG2000`
-* Test condition: `colrEnumCS == null || colrEnumCS != 19`
+* Test condition: `hasColorSpace == true || colrEnumCS == null || colrEnumCS != 19`
 * Specification: ISO 19005-4:2020
 * Levels: E, F
 
@@ -1088,7 +1088,7 @@ The embedded font program for a non-symbolic TrueType font does not contain cont
 A non-symbolic TrueType font has encoding different from MacRomanEncoding or WinAnsiEncoding, or the glyphs in the Differences array can not be mapped to the embedded font glyphs via the Adobe Glyph List
 
 * Object type: `PDTrueTypeFont`
-* Test condition: `isSymbolic == true || (Encoding == "MacRomanEncoding" || Encoding == "WinAnsiEncoding") || (Encoding == "Custom" && differencesAreUnicodeCompliant == true)`
+* Test condition: `isSymbolic == true || (Encoding == "MacRomanEncoding" || Encoding == "WinAnsiEncoding") || (containsDifferences == true && differencesAreUnicodeCompliant == true)`
 * Specification: ISO 19005-4:2020
 * Levels: E, F
 
@@ -1334,14 +1334,14 @@ Unknown or not permitted action type
 
 * PDF/A-4 validation:
   * Object type: `PDAnnot`
-  * Test condition: `S == "GoTo" || S == "GoToR" || S == "GotToE" || S == "Thread" || S == "URI" || S == "Named" || S == "SubmitForm" || S == "JavaScript" || S == "RichMediaExecute" || S == "GoToDp"`
+  * Test condition: `S == "GoTo" || S == "GoToR" || S == "GoToE" || S == "Thread" || S == "URI" || S == "Named" || S == "SubmitForm" || S == "JavaScript" || S == "RichMediaExecute" || S == "GoToDp"`
   * Specification: ISO 19005-4:2020
   * Additional references:
      * ISO 32000-2:2010, 12.6.4.1, Table 201
 
 * PDF/A-4e validation:
   * Object type: `PDAnnot`
-  * Test condition: `S == "GoTo" || S == "GoToR" || S == "GotToE" || S == "Thread" || S == "URI" || S == "Named" || S == "SubmitForm" || S == "SetOCGState" || S == "GoTo3DView" || S == "JavaScript" || S == "RichMediaExecute" || S == "GoToDp"`
+  * Test condition: `S == "GoTo" || S == "GoToR" || S == "GoToE" || S == "Thread" || S == "URI" || S == "Named" || S == "SubmitForm" || S == "SetOCGState" || S == "GoTo3DView" || S == "JavaScript" || S == "RichMediaExecute" || S == "GoToDp"`
   * Specification: ISO 19005-4:2020
   * Levels: E
   * Additional references:
