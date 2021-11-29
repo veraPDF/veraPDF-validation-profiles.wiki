@@ -148,7 +148,7 @@ White-space characters are defined as NULL (00h), TAB (09h), LINE FEED (0Ah), FO
 Hexadecimal string contains non-white-space characters outside the range 0 to 9, A to F or a to f.
 
 * Object type: `CosString`
-* Test condition: `(isHex != true) || containsOnlyHex`
+* Test condition: `(isHex != true) || containsOnlyHex == true`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 
@@ -666,10 +666,10 @@ A colorant of the DeviceN color space is not defined in the Colorants dictionary
 
 ### Error details
 
-Several occurrances of a Separation colour space with the same name are not consistent
+Several occurrences of a Separation colour space with the same name are not consistent
 
 * Object type: `PDSeparation`
-* Test condition: `areTintAndAlternateConsistent == true`
+* Test condition: `name == 'All' || name == 'None' || areTintAndAlternateConsistent == true`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 
@@ -851,7 +851,7 @@ JPEG2000 image has number of colour channels different from 1, 3 or 4.
 The JPEG2000 image contains more than one colour specification with the best colour fidelity (value 0x01 in the APPROX field).
 
 * Object type: `JPEG2000`
-* Test condition: `nrColorSpaceSpecs == 1 || nrColorSpacesWithApproxField == 1`
+* Test condition: `hasColorSpace == true || nrColorSpaceSpecs == 1 || nrColorSpacesWithApproxField == 1`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 
@@ -866,7 +866,7 @@ The JPEG2000 image contains more than one colour specification with the best col
 Colour specification of the JPEG2000 image has invalid specification method.
 
 * Object type: `JPEG2000`
-* Test condition: `colrMethod == 1 || colrMethod == 2 || colrMethod == 3`
+* Test condition: `hasColorSpace == true || colrMethod == 1 || colrMethod == 2 || colrMethod == 3`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 
@@ -881,7 +881,7 @@ Colour specification of the JPEG2000 image has invalid specification method.
 JPEG2000 image uses enumerated colour space 19 (CIEJab), which is not allowed in PDF/A.
 
 * Object type: `JPEG2000`
-* Test condition: `colrEnumCS == null || colrEnumCS != 19`
+* Test condition: `hasColorSpace == true || colrEnumCS == null || colrEnumCS != 19`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 
@@ -1330,7 +1330,7 @@ A non-symbolic TrueType font has encoding different from MacRomanEncoding or Win
 
 * Object type: `PDTrueTypeFont`
 * Test condition: `isSymbolic == true || (Encoding == "MacRomanEncoding" || Encoding == "WinAnsiEncoding") || 
-				(Encoding == "Custom" && differencesAreUnicodeCompliant == true)`
+				(containsDifferences == true && differencesAreUnicodeCompliant == true)`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 
@@ -1399,7 +1399,7 @@ to Unicode values, as described in ISO 32000-1:2008, 9.10.3, unless the font mee
 This requirement ensures that the values in the ToUnicode CMap will be useful values and not simply placeholders.
 
 * Object type: `Glyph`
-* Test condition: `toUnicode == null || (toUnicode.indexOf("\u0000") == -1 &amp;&amp; toUnicode.indexOf("\uFFFE") == -1 &amp;&amp; toUnicode.indexOf("\uFEFF")  == -1)`
+* Test condition: `toUnicode == null || (toUnicode.indexOf("\u0000") == -1 && toUnicode.indexOf("\uFFFE") == -1 && toUnicode.indexOf("\uFEFF")  == -1)`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, U
 
@@ -1647,7 +1647,7 @@ The DER-encoded PKCS#7 binary data object representing a PDF Signature does not 
 Unknown or not permitted action type.
 
 * Object type: `PDAction`
-* Test condition: `S == "GoTo" || S == "GoToR" || S == "GotToE" || S == "Thread" || S == "URI" || S == "Named" || S == "SubmitForm"`
+* Test condition: `S == "GoTo" || S == "GoToR" || S == "GoToE" || S == "Thread" || S == "URI" || S == "Named" || S == "SubmitForm"`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
@@ -2018,7 +2018,7 @@ Non-standard structure type is not mapped to a standard type.
 ### Requirement
 
 >*If the Lang entry is present in the document's Catalog dictionary or in a structure element dictionary or property list, its value shall be a language identifier as described in ISO 32000-1:2008, 14.9.2.
-A language identifier shall either be the empty text string, to indicate that the language is unknown, or a Language-Tag as defined in RFC 3066, Tags for the Identification of Languages.</*
+A language identifier shall either be the empty text string, to indicate that the language is unknown, or a Language-Tag as defined in RFC 3066, Tags for the Identification of Languages.*
 
 ### Error details
 
