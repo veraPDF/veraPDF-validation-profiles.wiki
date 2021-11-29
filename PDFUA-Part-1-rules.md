@@ -1263,7 +1263,7 @@ The embedded font program for a non-symbolic TrueType font does not contain any 
 A non-symbolic TrueType font has encoding different from MacRomanEncoding or WinAnsiEncoding, or the glyphs in the Differences array can not be mapped to the embedded font glyphs via the Adobe Glyph List
 
 * Object type: `PDTrueTypeFont`
-* Test condition: `isSymbolic == true || (Encoding == "MacRomanEncoding" || Encoding == "WinAnsiEncoding") || (Encoding == "Custom" && differencesAreUnicodeCompliant == true)`
+* Test condition: `isSymbolic == true || (Encoding == "MacRomanEncoding" || Encoding == "WinAnsiEncoding") || (containsDifferences == true && differencesAreUnicodeCompliant == true)`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.21.6-3
