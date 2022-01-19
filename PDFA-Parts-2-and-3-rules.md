@@ -1156,7 +1156,7 @@ CiDSystemInfo entries the CIDFont and CMap dictionaries of a Type 0 font are not
 A Type 2 CIDFont dictionary has missing or invalid CIDToGIDMap entry.
 
 * Object type: `PDCIDFont`
-* Test condition: `Subtype != "CIDFontType2" || CIDToGIDMap != null`
+* Test condition: `Subtype != "CIDFontType2" || CIDToGIDMap != null || fontFile_size == 0`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
