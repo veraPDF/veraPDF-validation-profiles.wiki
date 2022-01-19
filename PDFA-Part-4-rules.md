@@ -12,7 +12,7 @@ File header does not start at byte offset 0 or does not comply with the requirem
 * Object type: `CosDocument`
 * Test condition: `headerOffset == 0 && /^%PDF-2\.[0-9]$/.test(header)`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.1.2-2
 
@@ -27,7 +27,7 @@ Binary comment in the file header is missing or does not comply PDF/A requiremen
 * Object type: `CosDocument`
 * Test condition: `headerByte1 > 127 && headerByte2 > 127 && headerByte3 > 127 && headerByte4 > 127`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.1.3-1
 
@@ -42,7 +42,7 @@ Missing ID in the document trailer
 * Object type: `CosDocument`
 * Test condition: `lastID != null && lastID.length() > 0`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 14.4
 
@@ -59,7 +59,7 @@ The Encrypt key is present in the trailer dictionary
 * Object type: `CosTrailer`
 * Test condition: `isEncrypted != true`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.1.3-3
 
@@ -74,7 +74,7 @@ Data is present after the last end-of-file marker
 * Object type: `CosDocument`
 * Test condition: `postEOFDataSize == 0`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 7.5.5
 
@@ -91,7 +91,7 @@ The Info key present in the trailer dictionary, but PieceInfo entry does not pre
 * Object type: `CosDocument`
 * Test condition: `containsPieceInfo == true || containsInfo == false`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.1.3-5
 
@@ -106,7 +106,7 @@ Document information dictionary is present and does not contain only a ModDate e
 * Object type: `CosInfo`
 * Test condition: `size == 1 && ModDate != null`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.1.4-1
 
@@ -121,7 +121,7 @@ Spacings after the 'xref' keyword iin the cross reference table do not comply PD
 * Object type: `CosXRef`
 * Test condition: `xrefEOLMarkersComplyPDFA`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.1.5-1
 
@@ -136,7 +136,7 @@ The number of hexadecimal digits in a hexadecimal string shall always be even
 * Object type: `CosString`
 * Test condition: `(isHex != true) || hexCount % 2 == 0`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.1.5-2
 
@@ -151,7 +151,7 @@ Hexadecimal string contains non-white-space characters outside the range 0 to 9,
 * Object type: `CosString`
 * Test condition: `(isHex != true) || containsOnlyHex == true`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.1.6.1-1
 
@@ -166,7 +166,7 @@ Actual length of the stream does not match the value of the Length key in the St
 * Object type: `CosStream`
 * Test condition: `isLengthCorrect`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.1.6.1-2
 
@@ -181,7 +181,7 @@ A stream object dictionary contains one of the F, FFilter, or FDecodeParms keys
 * Object type: `CosStream`
 * Test condition: `F == null && FFilter == null && FDecodeParms == null`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.1.6.1-3
 
@@ -196,7 +196,7 @@ The Subtype entry in the 3D stream dictionary (ISO 32000-2:2020, 13.6.3) has a v
 * Object type: `PD3DStream`
 * Test condition: `Subtype == 'U3D' || Subtype == 'PRC'`
 * Specification: ISO 19005-4:2020
-* Levels: E
+* Levels: 4E
 * Additional references:
   * ISO 19005-4:2020, Annex B
 
@@ -213,7 +213,7 @@ LZW compression is used
 * Object type: `CosFilter`
 * Test condition: ` internalRepresentation == "ASCIIHexDecode" ||  internalRepresentation == "ASCII85Decode" || internalRepresentation == "FlateDecode" ||  internalRepresentation == "RunLengthDecode" || internalRepresentation == "CCITTFaxDecode" ||  internalRepresentation == "JBIG2Decode" || internalRepresentation == "DCTDecode" ||  internalRepresentation == "JPXDecode" || (internalRepresentation == "Crypt" && decodeParms == "Identity") `
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 7.4
 
@@ -230,7 +230,7 @@ The name object does not represent a correct Utf8 byte sequence
 * Object type: `CosUnicodeName`
 * Test condition: `isValidUtf8 == true`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 7.3.5
 
@@ -247,7 +247,7 @@ Spacings of object number and generation number or keywords 'obj' and 'endobj' d
 * Object type: `CosIndirect`
 * Test condition: `spacingCompliesPDFA`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.1.9-1
 
@@ -262,7 +262,7 @@ Inline image uses LZW, Crypt or one of the unknown filters
 * Object type: `CosIIFilter`
 * Test condition: ` internalRepresentation == "ASCIIHexDecode" ||  internalRepresentation == "ASCII85Decode" || internalRepresentation == "FlateDecode" ||  internalRepresentation == "RunLengthDecode" || internalRepresentation == "CCITTFaxDecode" || internalRepresentation == "DCTDecode" || internalRepresentation == "AHx" || internalRepresentation == "A85" || internalRepresentation == "Fl" || internalRepresentation == "RL" || internalRepresentation == "CCF" || internalRepresentation == "DCT" `
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 8.9.7
 
@@ -279,7 +279,7 @@ The document permissions dictionary contains keys other than UR3 and DocMDP
 * Object type: `PDPerms`
 * Test condition: `containsOtherEntries == false`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 12.8.6
 
@@ -296,7 +296,7 @@ The Version key is present and does not comply with the requirements of PDF/A-4 
 * Object type: `PDDocument`
 * Test condition: `Version == null || /^2\.[0-9]$/.test(Version)`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.2-1
 
@@ -311,7 +311,7 @@ A content stream contains an operator not defined in ISO 32000-2:2020
 * Object type: `Op_Undefined`
 * Test condition: `false`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.2-2
 
@@ -326,7 +326,7 @@ A content stream refers to resources not defined in an explicitly associated Res
 * Object type: `PDResource`
 * Test condition: `isInherited == false`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 7.8.3
 
@@ -343,7 +343,7 @@ A content stream's named resources not define by a resource dictionary, which sh
 * Object type: `PDContentStream`
 * Test condition: `containsUndefinedResource == false`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 7.8.3
 
@@ -360,7 +360,7 @@ The embedded PDF/A Output Intent colour profile has invalid header
 * Object type: `ICCOutputProfile`
 * Test condition: `(deviceClass == "prtr" || deviceClass == "mntr") && (colorSpace == "RGB " || colorSpace == "CMYK" || colorSpace == "GRAY") && version < 5.0`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 14.11.5
 
@@ -377,7 +377,7 @@ OutputIntents array contains output intent dictionaries with non-matching destin
 * Object type: `OutputIntents`
 * Test condition: `sameOutputProfileIndirect == true`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.3-3
 
@@ -392,7 +392,7 @@ The output intent dictionary contains forbidden entry DestOutputProfileRef
 * Object type: `PDOutputIntent`
 * Test condition: `containsDestOutputProfileRef == false`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 14.11.5, Table 401
 
@@ -409,7 +409,7 @@ The embedded ICC profile is either invalid or does not satisfy PDF 2.0 requireme
 * Object type: `ICCInputProfile`
 * Test condition: `(deviceClass == "prtr" || deviceClass == "mntr" || deviceClass == "scnr" || deviceClass == "spac") && (colorSpace == "RGB " || colorSpace == "CMYK" || colorSpace == "GRAY" || colorSpace == "Lab ") && version < 5.0`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 8.6.5.5
 
@@ -426,7 +426,7 @@ Overprint mode (OPM) is set to 1 when an ICCBased CMYK colour space is used with
 * Object type: `PDICCBasedCMYK`
 * Test condition: `overprintFlag == false || OPM == 0`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 8.6.7
 
@@ -443,7 +443,7 @@ An ICCBased colour space shall not be used where the profile is a CMYK destinati
 * Object type: `PDICCBasedCMYK`
 * Test condition: `(ICCProfileIndirect == null || (ICCProfileIndirect != gOutputProfileIndirect && ICCProfileIndirect != currentTransparencyProfileIndirect)) && (ICCProfileMD5 == null || (ICCProfileMD5 != gOutputICCProfileMD5 && ICCProfileMD5 != currentTransparencyICCProfileMD5))`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.4.3-2
 
@@ -458,7 +458,7 @@ DeviceRGB colour space is used without RGB output intent profile and without cur
 * Object type: `PDDeviceRGB`
 * Test condition: `(gPageOutputCS == null ? gDocumentOutputCS == 'RGB ' : gPageOutputCS == 'RGB ') || gTransparencyCS == 'RGB ' || gTransparencyCS == 'CalRGB'`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.4.3-3
 
@@ -473,7 +473,7 @@ DeviceCMYK colour space is used without CMYK output intent profile and without c
 * Object type: `PDDeviceCMYK`
 * Test condition: `(gPageOutputCS == null ? gDocumentOutputCS == 'CMYK' : gPageOutputCS == 'CMYK') || gTransparencyCS == 'CMYK'`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.4.3-4
 
@@ -488,7 +488,7 @@ DeviceGray colour space is used without output intent profile
 * Object type: `PDDeviceGray`
 * Test condition: `gPageOutputCS != null || gDocumentOutputCS != null`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.4.4-1
 
@@ -503,7 +503,7 @@ A colorant of the DeviceN color space is not defined in the Colorants dictionary
 * Object type: `PDDeviceN`
 * Test condition: `areColorantsPresent == true`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 8.6.6.5
 
@@ -520,7 +520,7 @@ Several occurrences of a Separation colour space with the same name are not cons
 * Object type: `PDSeparation`
 * Test condition: `name == 'All' || name == 'None' || areTintAndAlternateConsistent == true`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.5-1
 
@@ -535,7 +535,7 @@ A graphics state parameter dictionary contains the TR key
 * Object type: `PDExtGState`
 * Test condition: `TR == null`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 8.4.5
 
@@ -552,7 +552,7 @@ A graphics state parameter dictionary contains the TR2 key with a value other th
 * Object type: `PDExtGState`
 * Test condition: `TR2 == null || TR2 == "Default"`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.5-3
 
@@ -567,7 +567,7 @@ A graphics state parameter dictionary contains the HTP key
 * Object type: `PDExtGState`
 * Test condition: `containsHTO == false`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.5-4
 
@@ -582,7 +582,7 @@ A Halftone has type other than 1 or 5
 * Object type: `PDHalftone`
 * Test condition: `HalftoneType != null && (HalftoneType == 1 || HalftoneType == 5)`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.5-5
 
@@ -597,7 +597,7 @@ A Halftone dictionary contains the HalftoneName key
 * Object type: `PDHalftone`
 * Test condition: `HalftoneName == null`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.5-6
 
@@ -612,7 +612,7 @@ Invalid use of TransferFunction key in the Halftone dictionary
 * Object type: `PDHalftone`
 * Test condition: `colorantName == null || colorantName == 'Default' || ((colorantName == 'Cyan' || colorantName == 'Magenta' || colorantName == 'Yellow' || colorantName == 'Black') ? TransferFunction == null : TransferFunction != null)`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 10.6.5.2, Table 128
 
@@ -629,7 +629,7 @@ Alternates key is present in the Image dictionary
 * Object type: `PDXImage`
 * Test condition: `containsAlternates == false`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.7.1-2
 
@@ -644,7 +644,7 @@ OPI key is present in the Image dictionary
 * Object type: `PDXImage`
 * Test condition: `containsOPI == false`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.7.1-3
 
@@ -659,7 +659,7 @@ The value of the Interpolate key in the Image dictionary is true
 * Object type: `PDXImage`
 * Test condition: `Interpolate == false`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.7.3-1
 
@@ -674,7 +674,7 @@ JPEG2000 image has number of colour channels different from 1, 3 or 4.
 * Object type: `JPEG2000`
 * Test condition: `nrColorChannels == 1 || nrColorChannels == 3 || nrColorChannels == 4`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.7.3-2
 
@@ -689,7 +689,7 @@ The JPEG2000 image contains more than one colour specification with the best col
 * Object type: `JPEG2000`
 * Test condition: `hasColorSpace == true || nrColorSpaceSpecs == 1 || nrColorSpacesWithApproxField == 1`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.7.3-3
 
@@ -704,7 +704,7 @@ Colour specification of the JPEG2000 image has specification method.
 * Object type: `JPEG2000`
 * Test condition: `hasColorSpace == true || colrMethod == 1 || colrMethod == 2 || colrMethod == 3`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.7.3-4
 
@@ -719,7 +719,7 @@ JPEG2000 image uses enumerated colour space 19 (CIEJab), which is not allowed in
 * Object type: `JPEG2000`
 * Test condition: `hasColorSpace == true || colrEnumCS == null || colrEnumCS != 19`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.7.3-5
 
@@ -734,7 +734,7 @@ JPEG2000 image has invalid bit-depth parameters
 * Object type: `JPEG2000`
 * Test condition: `bpccBoxPresent == false && (bitDepth >= 1 && bitDepth <= 38) `
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.8.1-1
 
@@ -749,7 +749,7 @@ The form XObject dictionary contains an OPI key
 * Object type: `PDXForm`
 * Test condition: `containsOPI == false`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.8.2-1
 
@@ -764,7 +764,7 @@ The document contains a reference XObject (Ref key in the form XObject dictionar
 * Object type: `PDXForm`
 * Test condition: `containsRef == false`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.9-1
 
@@ -779,7 +779,7 @@ The document uses the blend mode not defined in ISO 32000-2:2020
 * Object type: `CosBM`
 * Test condition: `internalRepresentation == "Normal" || internalRepresentation == "Compatible" || internalRepresentation == "Multiply" || internalRepresentation == "Screen" || internalRepresentation == "Overlay" || internalRepresentation == "Darken" || internalRepresentation == "Lighten" || internalRepresentation == "ColorDodge" || internalRepresentation == "ColorBurn" || internalRepresentation == "HardLight" || internalRepresentation == "SoftLight" || internalRepresentation == "Difference" || internalRepresentation == "Exclusion" || internalRepresentation == "Hue" || internalRepresentation == "Saturation" || internalRepresentation == "Color" || internalRepresentation == "Luminosity"`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 11.3.5, Tables 134-135
 
@@ -796,7 +796,7 @@ The page contains transparent objects with no blending colour space defined.
 * Object type: `PDPage`
 * Test condition: `gDocumentOutputCS != null || outputColorSpace != null || containsGroupCS == true || containsTransparency == false`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 11.3.4
 
@@ -813,7 +813,7 @@ A Font dictionary has missing or invalid Type entry
 * Object type: `PDFont`
 * Test condition: `Type == "Font"`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 9.6.2.1, Table 109
   * ISO 32000-2:2020, 9.6.4, Table 110
@@ -833,7 +833,7 @@ A Font dictionary has missing or invalid Subtype entry
 * Object type: `PDFont`
 * Test condition: `Subtype == "Type1" || Subtype == "MMType1" || Subtype == "TrueType" || Subtype == "Type3" || Subtype == "Type0" || Subtype == "CIDFontType0" || Subtype == "CIDFontType2"`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 9.6.2.1, Table 109
   * ISO 32000-2:2020, 9.6.2.3
@@ -855,7 +855,7 @@ A BaseFont entry is missing or has invalid type
 * Object type: `PDFont`
 * Test condition: `Subtype == "Type3" || fontName != null`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 9.6.2.1, Table 109
   * ISO 32000-2:2020, 9.7.4.1, Table 115
@@ -874,7 +874,7 @@ A non-standard simple font dictionary has missing or invalid FirstChar entry
 * Object type: `PDSimpleFont`
 * Test condition: `isStandard == true || FirstChar != null`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 9.6.2.1, Table 109
   * ISO 32000-2:2020, 9.6.4, Table 110
@@ -892,7 +892,7 @@ A non-standard simple font dictionary has missing or invalid LastChar entry
 * Object type: `PDSimpleFont`
 * Test condition: `isStandard == true || LastChar != null`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 9.6.2.1, Table 109
   * ISO 32000-2:2020, 9.6.4, Table 110
@@ -910,7 +910,7 @@ Widths array is missing or has invalid size
 * Object type: `PDSimpleFont`
 * Test condition: `isStandard == true || (Widths_size != null && Widths_size == LastChar - FirstChar + 1)`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 9.6.2.1, Table 109
   * ISO 32000-2:2020, 9.6.4, Table 110
@@ -928,7 +928,7 @@ Unsupported font file format of the embedded font
 * Object type: `PDFont`
 * Test condition: `fontFileSubtype == null || fontFileSubtype == "Type1C" || fontFileSubtype == "CIDFontType0C" || fontFileSubtype == "OpenType"`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 9.9.1, Table 124
   * Adobe Technical Note #5176, The Compact Font Format Specification
@@ -947,7 +947,7 @@ CiDSystemInfo entries the CIDFont and CMap dictionaries of a Type 0 font are not
 * Object type: `PDType0Font`
 * Test condition: `cmapName == "Identity-H" || cmapName == "Identity-V" || (areRegistryOrderingCompatible == true && isSupplementCompatible == true)`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.10.3.2-1
 
@@ -960,9 +960,9 @@ CiDSystemInfo entries the CIDFont and CMap dictionaries of a Type 0 font are not
 A Type 2 CIDFont dictionary has missing or invalid CIDToGIDMap entry
 
 * Object type: `PDCIDFont`
-* Test condition: `Subtype != "CIDFontType2" || CIDToGIDMap != null`
+* Test condition: `Subtype != "CIDFontType2" || CIDToGIDMap != null || fontFile_size == 0`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 9.7.4, Table 115
 
@@ -979,7 +979,7 @@ A non-standard CMap is not embedded
 * Object type: `PDCMap`
 * Test condition: `CMapName == "Identity-H" || CMapName == "Identity-V" || CMapName == "GB-EUC-H" || CMapName == "GB-EUC-V" || CMapName == "GBpc-EUC-H" || CMapName == "GBpc-EUC-V" || CMapName == "GBK-EUC-H" || CMapName == "GBK-EUC-V" || CMapName == "GBKp-EUC-H" || CMapName == "GBKp-EUC-V" || CMapName == "GBK2K-H" || CMapName == "GBK2K-V" || CMapName == "UniGB-UCS2-H" || CMapName == "UniGB-UCS2-V" || CMapName == "UniGB-UFT16-H" || CMapName == "UniGB-UFT16-V" || CMapName == "B5pc-H" || CMapName == "B5pc-V" || CMapName == "HKscs-B5-H" || CMapName == "HKscs-B5-V" || CMapName == "ETen-B5-H" || CMapName == "ETen-B5-V" || CMapName == "ETenms-B5-H" || CMapName == "ETenms-B5-V" || CMapName == "CNS-EUC-H" || CMapName == "CNS-EUC-V" || CMapName == "UniCNS-UCS2-H" || CMapName == "UniCNS-UCS2-V" || CMapName == "UniCNS-UFT16-H" || CMapName == "UniCNS-UTF16-V" || CMapName == "83pv-RKSJ-H" || CMapName == "90ms-RKSJ-H" || CMapName == "90ms-RKSJ-V" || CMapName == "90msp-RKSJ-H" || CMapName == "90msp-RKSJ-V" || CMapName == "90pv-RKSJ-H" || CMapName == "Add-RKSJ-H" || CMapName == "Add-RKSJ-V" || CMapName == "EUC-H" || CMapName == "EUC-V" || CMapName == "Ext-RKSJ-H" || CMapName == "Ext-RKSJ-V" || CMapName == "H" || CMapName == "V" || CMapName == "UniJIS-UCS2-H" || CMapName == "UniJIS-UCS2-V" || CMapName == "UniJIS-UCS2-HW-H" || CMapName == "UniJIS-UCS2-HW-V" || CMapName == "UniJIS-UTF16-H" || CMapName == "UniJIS-UTF16-V" || CMapName == "KSC-EUC-H" || CMapName == "KSC-EUC-V" || CMapName == "KSCms-UHC-H" || CMapName == "KSCms-UHC-V" || CMapName == "KSCms-UHC-HW-H" || CMapName == "KSCms-UHC-HW-V" || CMapName == "KSCpc-EUC-H" || CMapName == "UniKS-UCS2-H" || CMapName == "UniKS-UCS2-V" || CMapName == "UniKS-UTF16-H" || CMapName == "UniKS-UTF16-V" || embeddedFile_size == 1`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 9.7.5.2, Table 116
 
@@ -996,7 +996,7 @@ WMode entry in the embedded CMap and in the CMap dictionary are not identical
 * Object type: `CMapFile`
 * Test condition: `WMode == dictWMode`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.10.3.3-3
 
@@ -1011,7 +1011,7 @@ A CMap references another non-standard CMap
 * Object type: `PDReferencedCMap`
 * Test condition: `CMapName == "Identity-H" || CMapName == "Identity-V" || CMapName == "GB-EUC-H" || CMapName == "GB-EUC-V" || CMapName == "GBpc-EUC-H" || CMapName == "GBpc-EUC-V" || CMapName == "GBK-EUC-H" || CMapName == "GBK-EUC-V" || CMapName == "GBKp-EUC-H" || CMapName == "GBKp-EUC-V" || CMapName == "GBK2K-H" || CMapName == "GBK2K-V" || CMapName == "UniGB-UCS2-H" || CMapName == "UniGB-UCS2-V" || CMapName == "UniGB-UFT16-H" || CMapName == "UniGB-UFT16-V" || CMapName == "B5pc-H" || CMapName == "B5pc-V" || CMapName == "HKscs-B5-H" || CMapName == "HKscs-B5-V" || CMapName == "ETen-B5-H" || CMapName == "ETen-B5-V" || CMapName == "ETenms-B5-H" || CMapName == "ETenms-B5-V" || CMapName == "CNS-EUC-H" || CMapName == "CNS-EUC-V" || CMapName == "UniCNS-UCS2-H" || CMapName == "UniCNS-UCS2-V" || CMapName == "UniCNS-UFT16-H" || CMapName == "UniCNS-UTF16-V" || CMapName == "83pv-RKSJ-H" || CMapName == "90ms-RKSJ-H" || CMapName == "90ms-RKSJ-V" || CMapName == "90msp-RKSJ-H" || CMapName == "90msp-RKSJ-V" || CMapName == "90pv-RKSJ-H" || CMapName == "Add-RKSJ-H" || CMapName == "Add-RKSJ-V" || CMapName == "EUC-H" || CMapName == "EUC-V" || CMapName == "Ext-RKSJ-H" || CMapName == "Ext-RKSJ-V" || CMapName == "H" || CMapName == "V" || CMapName == "UniJIS-UCS2-H" || CMapName == "UniJIS-UCS2-V" || CMapName == "UniJIS-UCS2-HW-H" || CMapName == "UniJIS-UCS2-HW-V" || CMapName == "UniJIS-UTF16-H" || CMapName == "UniJIS-UTF16-V" || CMapName == "KSC-EUC-H" || CMapName == "KSC-EUC-V" || CMapName == "KSCms-UHC-H" || CMapName == "KSCms-UHC-V" || CMapName == "KSCms-UHC-HW-H" || CMapName == "KSCms-UHC-HW-V" || CMapName == "KSCpc-EUC-H" || CMapName == "UniKS-UCS2-H" || CMapName == "UniKS-UCS2-V" || CMapName == "UniKS-UTF16-H" || CMapName == "UniKS-UTF16-V"`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 9.7.5.2, Table 116
 
@@ -1028,7 +1028,7 @@ The font program is not embedded
 * Object type: `PDFont`
 * Test condition: `Subtype == "Type3" || Subtype == "Type0" || renderingMode == 3 || fontFile_size == 1`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 9.9
 
@@ -1045,7 +1045,7 @@ Not all glyphs referenced for rendering are present in the embedded font program
 * Object type: `Glyph`
 * Test condition: `renderingMode == 3 || isGlyphPresent == null || isGlyphPresent == true`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.10.5-1
 
@@ -1060,7 +1060,7 @@ Glyph width information in the embedded font program is not consistent with the 
 * Object type: `Glyph`
 * Test condition: `renderingMode == 3 || isWidthConsistent == null || isWidthConsistent == true`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.10.6-1
 
@@ -1075,7 +1075,7 @@ The embedded font program for a non-symbolic TrueType font does not contain cont
 * Object type: `TrueTypeFontProgram`
 * Test condition: `isSymbolic == true || cmap31Present == true || cmap10Present == true`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.10.6-2
 
@@ -1090,7 +1090,7 @@ A non-symbolic TrueType font has encoding different from MacRomanEncoding or Win
 * Object type: `PDTrueTypeFont`
 * Test condition: `isSymbolic == true || (Encoding == "MacRomanEncoding" || Encoding == "WinAnsiEncoding") || (containsDifferences == true && differencesAreUnicodeCompliant == true)`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.10.6-3
 
@@ -1105,7 +1105,7 @@ A symbolic TrueType font specifies an Encoding entry in its dictionary
 * Object type: `PDTrueTypeFont`
 * Test condition: `isSymbolic == false || Encoding == null`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.10.6-4
 
@@ -1120,7 +1120,7 @@ The embedded font program for a symbolic TrueType font does not contain Microsof
 * Object type: `TrueTypeFontProgram`
 * Test condition: `isSymbolic == false || cmap30Present == true || cmap10Present == true`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.10.7-1
 
@@ -1135,7 +1135,7 @@ The glyph has an invalid Unicode value
 * Object type: `Glyph`
 * Test condition: `toUnicode == null || (toUnicode.indexOf("\u0000") == -1 && toUnicode.indexOf("\uFFFE") == -1 && toUnicode.indexOf("\uFEFF")  == -1)`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.10.8-1
 
@@ -1150,7 +1150,7 @@ The ActualText entry contains any PUA values.
 * Object type: `CosActualText`
 * Test condition: `containsPUA == false`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.2.10.9-1
 
@@ -1165,7 +1165,7 @@ The document contains a reference to the .notdef glyph.
 * Object type: `Glyph`
 * Test condition: `name != ".notdef"`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.3.1-1
 
@@ -1181,6 +1181,7 @@ Unknown or not permitted annotation type.
   * Object type: `PDAnnot`
   * Test condition: `Subtype == "Text" || Subtype == "Link" || Subtype == "FreeText" || Subtype == "Line" || Subtype == "Square" || Subtype == "Circle" || Subtype == "Polygon" || Subtype == "PolyLine" || Subtype == "Highlight" || Subtype == "Underline" ||	Subtype == "Squiggly" || Subtype == "StrikeOut" || Subtype == "Stamp" || Subtype == "Caret" || Subtype == "Ink" || Subtype == "Popup" || Subtype == "Widget" || Subtype == "PrinterMark" || Subtype == "TrapNet" || Subtype == "Watermark" || Subtype == "Redact" || Subtype == "Projection"`
   * Specification: ISO 19005-4:2020
+  * Levels: 4
   * Additional references:
     * ISO 32000-2:2020, 12.5.6.1, Table 171
 
@@ -1188,7 +1189,7 @@ Unknown or not permitted annotation type.
   * Object type: `PDAnnot`
   * Test condition: `Subtype == "Text" || Subtype == "Link" || Subtype == "FreeText" || Subtype == "Line" || Subtype == "Square" || Subtype == "Circle" || Subtype == "Polygon" || Subtype == "PolyLine" || Subtype == "Highlight" || Subtype == "Underline" ||	Subtype == "Squiggly" || Subtype == "StrikeOut" || Subtype == "Stamp" || Subtype == "Caret" || Subtype == "Ink" || Subtype == "Popup" || Subtype == "Widget" || Subtype == "PrinterMark" || Subtype == "TrapNet" || Subtype == "Watermark" || Subtype == "Redact" || Subtype == "3D" || Subtype == "Projection" || Subtype == "RichMedia"`
   * Specification: ISO 19005-4:2020
-  * Levels: E
+  * Levels: 4E
   * Additional references:
     * ISO 32000-2:2020, 12.5.6.1, Table 171
 
@@ -1196,7 +1197,7 @@ Unknown or not permitted annotation type.
   * Object type: `PDAnnot`
   * Test condition: `Subtype == "Text" || Subtype == "Link" || Subtype == "FreeText" || Subtype == "Line" || Subtype == "Square" || Subtype == "Circle" || Subtype == "Polygon" || Subtype == "PolyLine" || Subtype == "Highlight" || Subtype == "Underline" ||	Subtype == "Squiggly" || Subtype == "StrikeOut" || Subtype == "Stamp" || Subtype == "Caret" || Subtype == "Ink" || Subtype == "Popup" || Subtype == "FileAttachment" || Subtype == "Widget" || Subtype == "PrinterMark" || Subtype == "TrapNet" || Subtype == "Watermark" || Subtype == "Redact" || Subtype == "Projection"`
   * Specification: ISO 19005-4:2020
-  * Levels: F
+  * Levels: 4F
   * Additional references:
     * ISO 32000-2:2020, 12.5.6.1, Table 171
 
@@ -1213,7 +1214,7 @@ A dictionary of a non-Popup annotation does not contain F key
 * Object type: `PDAnnot`
 * Test condition: `Subtype == "Popup" || F != null`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.3.2-2
 
@@ -1228,7 +1229,7 @@ One of the annotation flags Hidden, Invisible, ToggleNoView, or NoView is set to
 * Object type: `PDAnnot`
 * Test condition: `F == null || ((F & 1) == 0 && (F & 2) == 0 && (F & 4) == 4 && (F & 32) == 0 && (F & 256) == 0)`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.3.3-1
 
@@ -1243,7 +1244,7 @@ An annotation does not contain an appearance dictionary
 * Object type: `PDAnnot`
 * Test condition: `(width == 0 && height == 0) || Subtype == "Popup" || Subtype == "Link" || Subtype == "Projection" || AP != null`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 12.5.2, Table 166
 
@@ -1260,7 +1261,7 @@ Annotation's appearance dictionary contains entries other than N or the N entry 
 * Object type: `PDAnnot`
 * Test condition: `AP == null || ( AP == "N" && ( ((Subtype != "Widget" || FT != "Btn") && N_type == "Stream") || (Subtype == "Widget" && FT == "Btn" && N_type == "Dict"  && appearance_size > 0) ) )`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.4.1-1
 
@@ -1275,7 +1276,7 @@ A Widget annotation contains A entry
 * Object type: `PDWidgetAnnot`
 * Test condition: `containsA == false`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.4.1-2
 
@@ -1290,7 +1291,7 @@ The interactive form dictionary contains the NeedAppearances flag with value tru
 * Object type: `PDAcroForm`
 * Test condition: `NeedAppearances == null || NeedAppearances == false`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.4.2-1
 
@@ -1305,7 +1306,7 @@ The interactive form dictionary contains the XFA key
 * Object type: `PDAcroForm`
 * Test condition: `containsXFA == false`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.4.2-2
 
@@ -1320,7 +1321,7 @@ A document's Catalog contains NeedsRendering flag set to true
 * Object type: `CosDocument`
 * Test condition: `NeedsRendering == false`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.6.1-1
 
@@ -1336,6 +1337,7 @@ Unknown or not permitted action type
   * Object type: `PDAnnot`
   * Test condition: `S == "GoTo" || S == "GoToR" || S == "GoToE" || S == "Thread" || S == "URI" || S == "Named" || S == "SubmitForm" || S == "JavaScript" || S == "RichMediaExecute" || S == "GoToDp"`
   * Specification: ISO 19005-4:2020
+  * Levels: 4
   * Additional references:
      * ISO 32000-2:2010, 12.6.4.1, Table 201
 
@@ -1343,7 +1345,7 @@ Unknown or not permitted action type
   * Object type: `PDAnnot`
   * Test condition: `S == "GoTo" || S == "GoToR" || S == "GoToE" || S == "Thread" || S == "URI" || S == "Named" || S == "SubmitForm" || S == "SetOCGState" || S == "GoTo3DView" || S == "JavaScript" || S == "RichMediaExecute" || S == "GoToDp"`
   * Specification: ISO 19005-4:2020
-  * Levels: E
+  * Levels: 4E
   * Additional references:
     * ISO 32000-2:2010, 12.6.4.1, Table 201
 
@@ -1360,7 +1362,7 @@ Unknown or not permitted named action
 * Object type: `PDNamedAction`
 * Test condition: `N == "NextPage" || N == "PrevPage" || N == "FirstPage" || N == "LastPage"`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 12.6.4.12, Table 215
 
@@ -1377,7 +1379,7 @@ A document catalog dictionary include an AA entry and its value (which is an add
 * Object type: `PDAdditionalActions`
 * Test condition: `containsOtherActions == false`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.7.2.1-1
 
@@ -1392,7 +1394,7 @@ The document catalog dictionary doesn't contain metadata key.
 * Object type: `PDDocument`
 * Test condition: `metadata_size == 1`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 14.3.2
 
@@ -1409,7 +1411,7 @@ The XMP Package contains bytes attribute.
 * Object type: `XMPPackage`
 * Test condition: `bytes == null`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.7.2.1-3
 
@@ -1424,7 +1426,7 @@ The XMP Package contains encoding attribute.
 * Object type: `XMPPackage`
 * Test condition: `encoding == null`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.7.2.1-4
 
@@ -1439,7 +1441,7 @@ A metadata stream is serialized icorrectly and can not be parsed.
 * Object type: `XMPPackage`
 * Test condition: `isSerializationValid`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 16684-1:2019
 
@@ -1456,7 +1458,7 @@ The XMP package uses an encoding different from UTF-8.
 * Object type: `XMPPackage`
 * Test condition: `actualEncoding == "UTF-8"`
 * Specifications: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * XMP Specification September 2005, 5 - Embedding XMP Metadata in Application Files - PDF
 
@@ -1473,7 +1475,7 @@ The document metadata stream doesn't contains PDF/A Identification Schema.
 * Object type: `MainXMPPackage`
 * Test condition: `Identification_size == 1`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.7.3-2
 
@@ -1488,7 +1490,7 @@ The "part" property of the PDF/A Identification Schema is does not match the PDF
 * Object type: `PDFAIdentification`
 * Test condition: `part == 4`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.7.3-3
 
@@ -1508,12 +1510,14 @@ A PDF/A-4f conforming file does not specify the value of pdfaid:conformance as F
   * Object type: `PDFAIdentification`
   * Test condition: `conformance == null`
   * Specification: ISO 19005-4:2020
+  * Levels: 4E
+  
 
 * PDF/A-4e validation:
   * Object type: `PDFAIdentification`
   * Test condition: `conformance == "E"`
   * Specification: ISO 19005-4:2020
-  * Levels: E
+  * Levels: 4E
   * Additional references:
     * ISO 19005-4:2020, Annex B
 
@@ -1521,7 +1525,7 @@ A PDF/A-4f conforming file does not specify the value of pdfaid:conformance as F
   * Object type: `PDFAIdentification`
   * Test condition: `conformance == "F"`
   * Specification: ISO 19005-4:2020
-  * Levels: F
+  * Levels: 4F
   * Additional references:
     * ISO 19005-4:2020, Annex A
 
@@ -1538,7 +1542,7 @@ A property of the PDF/A Identification Schema has an invalid namespace prefix
 * Object type: `PDFAIdentification`
 * Test condition: `partPrefix == "pdfaid" && revPrefix == "pdfaid"`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.7.3-5
 
@@ -1553,7 +1557,7 @@ The value of pdfaid:rev not the four digit year.
 * Object type: `PDFAIdentification`
 * Test condition: `/^\d{4}$/.test(rev)`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.9-1
 
@@ -1568,7 +1572,7 @@ The MIME type information (Subtype entry) of an embedded file is missing or inva
 * Object type: `EmbeddedFile`
 * Test condition: `Subtype != null && /^[-\w+\.]+\/[-\w+\.]+$/.test(Subtype)`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 14.13.2
 
@@ -1585,7 +1589,7 @@ The file specification dictionary for an embedded file does not contain either F
 * Object type: `CosFileSpecification`
 * Test condition: `containsEF == false || (F != null && UF != null)`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.9-3
 
@@ -1600,6 +1604,7 @@ An embedded file does not comply to either ISO 19005-1, ISO 19005-2 or ISO 19005
 * Object type: `EmbeddedFile`
 * Test condition: `isValidPDFA124 == true`
 * Specification: ISO 19005-4:2020
+* Levels: 4
 
 ## Rule 6.9-4
 
@@ -1614,7 +1619,7 @@ The file specification dictionary for an embedded file does not contain the AFRe
 * Object type: `CosFileSpecification`
 * Test condition: `containsEF == false || AFRelationship != null`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 * Additional references:
   * ISO 32000-2:2020, 7.11.3
 
@@ -1631,7 +1636,7 @@ A PDF/A-4f conforming file does not contain an EmbeddedFiles key in the name dic
 * Object type: `CosDocument`
 * Test condition: `containsEmbeddedFiles == true`
 * Specification: ISO 19005-4:2020
-* Levels: F
+* Levels: 4F
 * Additional references:
   * ISO 19005-4:2020, Annex A
 
@@ -1648,7 +1653,7 @@ Missing or empty Name entry of the optional content configuration dictionary
 * Object type: `PDOCConfig`
 * Test condition: `Name != null && Name.length() > 0`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.10-2
 
@@ -1663,7 +1668,7 @@ Optional content configuration dictionary has duplicated name
 * Object type: `PDOCConfig`
 * Test condition: `hasDuplicateName == false`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.10-3
 
@@ -1678,7 +1683,7 @@ Not all optional content groups are present in the Order entry of the optional c
 * Object type: `PDOCConfig`
 * Test condition: `doesOrderContainAllOCGs == true`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.11-1
 
@@ -1693,7 +1698,7 @@ The document's name dictionary contains the AlternatePresentations entry
 * Object type: `PDDocument`
 * Test condition: `containsAlternatePresentations == false`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.11-2
 
@@ -1708,7 +1713,7 @@ A Page dictionary contains the PresSteps entry
 * Object type: `PDPage`
 * Test condition: `containsPresSteps == false`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
 
 ## Rule 6.12-1
 
@@ -1723,4 +1728,4 @@ The document catalog contains the Requirements key
 * Object type: `CosDocument`
 * Test condition: `Requirements == null`
 * Specification: ISO 19005-4:2020
-* Levels: E, F
+* Levels: 4, 4E, 4F
