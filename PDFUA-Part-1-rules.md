@@ -169,7 +169,7 @@ Metadata stream does not contain dc:title
 
 ### Error details
 
-DisplayDocTitle key of the ViewerPreferences dictionary is not present in the document catalog or is set to true
+DisplayDocTitle key of the ViewerPreferences dictionary is not present in the document catalog or is set to false
 
 * Object type: `CosDocument`
 * Test condition: `DisplayDocTitle == true`
@@ -886,7 +886,7 @@ Dynamic XFA forms is present
 
 ### Error details
 
-The file is encrypted but does not contain a P entry in its encryption dictionary or the file is encrypted and does contain a P entry but the 10th bit position of the P entry is false 
+The file is encrypted but does not contain a P entry in its encryption dictionary or the file is encrypted and does contain a P entry, but the 10th bit position of the P entry is false 
 
 * Object type: `PDEncryption`
 * Test condition: `P != null && (P & 512) == 512`
@@ -1070,6 +1070,10 @@ A PrinterMark annotation is included in logical structure
 
 The document contains a reference XObject (Ref key in the form XObject dictionary)
 
+Reference XObjects enable one PDF document to import content from another. The document in which the reference occurs is called the containing document; the one whose content is being imported is the target document. The target document may reside in a file external to the containing document or may be included within it as an embedded file stream.
+
+As this makes the initial PDF document dependent on the presence of external resources, this mechanism is not permitted in PDF/UA-compliant documents.
+
 * Object type: `PDXForm`
 * Test condition: `containsRef == false`
 * Specification: ISO 14289-1:2014
@@ -1094,11 +1098,17 @@ Form XObject contains MCIDs and is referenced more than once
 
 ### Requirement
 
->*For any given composite (Type 0) font within a conforming file, the CIDSystemInfo entry in its CIDFont dictionary and its Encoding dictionary shall have the following relationship: - If the Encoding key in the Type 0 font dictionary is Identity-H or Identity-V, any values of Registry, Ordering, and Supplement may be used in the CIDSystemInfo entry of the CIDFont. - Otherwise, the corresponding Registry and Ordering strings in both CIDSystemInfo dictionaries shall be identical, and the value of the Supplement key in the CIDSystemInfo dictionary of the CIDFont shall be greater than or equal to the Supplement key in the CIDSystemInfo dictionary of the CMap.*
+>*For any given composite (Type 0) font within a conforming file, the CIDSystemInfo entry in its CIDFont dictionary and its Encoding dictionary shall have the following relationship:*
+>- *If the Encoding key in the Type 0 font dictionary is Identity-H or Identity-V, any values of Registry, Ordering, and Supplement may be used in the CIDSystemInfo entry of the CIDFont.*
+>- *Otherwise, the corresponding Registry and Ordering strings in both CIDSystemInfo dictionaries shall be identical, and the value of the Supplement key in the CIDSystemInfo dictionary of the CIDFont shall be greater than or equal to the Supplement key in the CIDSystemInfo dictionary of the CMap.*
 
 ### Error details
 
-CiDSystemInfo entries the CIDFont and CMap dictionaries of a Type 0 font are not compatible
+CIDSystemInfo entries the CIDFont and CMap dictionaries of a Type 0 font are not compatible
+
+CIDFont and CMap dictionaries contain a CIDSystemInfo entry specifying the character collection assumed by the CIDFont or by each CIDFont associated with the CMap -- that is, the interpretation of the CID numbers used by the CIDFont. A character collection is uniquely identified by the Registry, Ordering, and Supplement entries in the CIDSystemInfo dictionary. Character collections whose Registry and Ordering values are the same are compatible.
+
+PDF/UA-1 standard requires that the Registry and Ordering strings of the CIDSystemInfo dictionaries for that font shall be identical and the value of the Supplement key in the CIDSystemInfo dictionary of the CIDFont shall be greater than or equal to the Supplement key in the CIDSystemInfo dictionary of the CMap, unless the value of the CMap dictionary UserCMap key is "Identity-H" or "Identity-V".
 
 * Object type: `PDType0Font`
 * Test condition: `cmapName == "Identity-H" || cmapName == "Identity-V" || (areRegistryOrderingCompatible == true && isSupplementCompatible == true)`
@@ -1113,6 +1123,10 @@ CiDSystemInfo entries the CIDFont and CMap dictionaries of a Type 0 font are not
 ### Error details
 
 A Type 2 CIDFont dictionary has missing or invalid CIDToGIDMap entry
+
+For Type 2, the CIDFont program is actually a TrueType font program, which has no native notion of CIDs. In a TrueType font program, glyph descriptions are identified by glyph index values. Glyph indices are internal to the font and are not defined consistently from one font to another. Instead, a TrueType font program contains a "cmap" table that provides mappings directly from character codes to glyph indices for one or more predefined encodings.
+
+If the TrueType font program is embedded, the Type 2 CIDFont dictionary must contain a CIDToGIDMap entry that maps CIDs to the glyph indices for the appropriate glyph descriptions in that font program.
 
 * Object type: `PDCIDFont`
 * Test condition: `Subtype != "CIDFontType2" || CIDToGIDMap != null || fontFile_size == 0`
@@ -1146,6 +1160,10 @@ A non-standard CMap is not embedded
 
 WMode entry in the embedded CMap and in the CMap dictionary are not identical
 
+A CMap also specifies the writing mode (horizontal or vertical) for any CIDFont with which the CMap is combined. This determines which metrics are to be used when glyphs are painted from that font.
+
+In case of embedded CMap file, the writing mode is specified in two different places: in the PDF dictionary associated with the embedded CMap, and inside the embedded CMap file itself. To avoid any ambiguities, PDF/A standard requires that values of these two writing modes coincide.
+
 * Object type: `CMapFile`
 * Test condition: `WMode == dictWMode`
 * Specification: ISO 14289-1:2014
@@ -1176,6 +1194,8 @@ A CMap references another non-standard CMap
 
 The font program is not embedded
 
+Text rendering mode 3 specifies that glyphs are not stroked, filled or used as a clipping boundary. A font referenced for use solely in this mode is therefore not rendered and is thus exempt from the embedding requirement.
+
 * Object type: `PDFont`
 * Test condition: `Subtype == "Type3" || Subtype == "Type0" || renderingMode == 3 || fontFile_size == 1`
 * Specification: ISO 14289-1:2014
@@ -1186,15 +1206,29 @@ The font program is not embedded
 
 ### Requirement
 
->*Embedded fonts shall define all glyphs referenced for rendering within the conforming file. A font referenced for use solely in rendering mode 3 is therefore not rendered and is thus exempt from the embedding requirement.*
+>*Embedded fonts shall define all glyphs referenced for rendering within the conforming file. A font referenced for use solely in rendering mode 3 is therefore not rendered and is thus exempt from the embedding requirement. In all cases for TrueType fonts that are to be rendered, character codes shall be able to be mapped to glyphs according to ISO 32000-1:2008, 9.6.6.4 without the use of a non-standard mapping chosen by the conforming processor.*
 
 ### Error details
 
 Not all glyphs referenced for rendering are present in the embedded font program
 
+All conforming PDF/UA readers shall use the embedded fonts, rather than other locally resident, substituted or simulated fonts, for rendering.
+
+The fonts used exclusively with text rendering mode 3 (invisible) are exempt from this requirement. OCR solutions often use such invisible fonts on top of the original scanned image to enable selection and copying of recognized text.
+
+There is no exemption from the requirements of this rule for the 14 standard Type 1 fonts. The PostScript names of 14 Type 1 fonts, known as the standard fonts, are as follows:
+<pre>
+Times−Roman      Helvetica             Courier             Symbol
+Times−Bold       Helvetica−Bold        Courier−Bold        ZapfDingbats
+Times−Italic     Helvetica−Oblique     Courier−Oblique
+Times−BoldItalic Helvetica−BoldOblique Courier−BoldOblique
+</pre>
+
 * Object type: `Glyph`
 * Test condition: `renderingMode == 3 || isGlyphPresent == null || isGlyphPresent == true`
 * Specification: ISO 14289-1:2014
+* Additional references:
+  * ISO32000-1:2008, 9.6.6.4
 
 ## Rule 7.21.4.2-1
 
@@ -1233,6 +1267,8 @@ A CID Font subset does not define CIDSet entry in its Descriptor dictionary
 ### Error details
 
 Glyph width information in the embedded font program is not consistent with the Widths entry of the font dictionary
+
+This requirement is necessary to ensure predictable font rendering, regardless of whether a given reader uses the metrics in the Widths entry or those in the font program.
 
 * Object type: `Glyph`
 * Test condition: `renderingMode == 3 || isWidthConsistent == null || isWidthConsistent == true`
@@ -1275,6 +1311,8 @@ A non-symbolic TrueType font has encoding different from MacRomanEncoding or Win
 ### Error details
 
 A symbolic TrueType font specifies an Encoding entry in its dictionary
+
+A Font is called symbolic if it contains characters outside the Adobe standard Latin character set. It is marked by special flag in its font descriptor dictionary.
 
 * Object type: `PDTrueTypeFont`
 * Test condition: `isSymbolic == false || Encoding == null`
@@ -1319,6 +1357,14 @@ The glyph can not be mapped to Unicode
 ### Error details
 
 The glyph has an invalid Unicode value
+
+The font dictionary of all fonts, regardless of their rendering mode usage, shall include a ToUnicode entry whose value is a CMap stream object that maps character codes for at least all referenced glyphs to Unicode values, as described in ISO 32000-1:2008, 9.10.3, unless the font meets at least one of the following four conditions:
+- fonts that use the predefined encodings MacRomanEncoding, MacExpertEncoding or WinAnsiEncoding;
+- Type 1 and Type 3 fonts where the glyph names of the glyphs referenced are all contained in the Adobe Glyph List or the set of named characters in the Symbol font, as defined in ISO 32000-1:2008, Annex D;
+- Type 0 fonts whose descendant CIDFont uses the Adobe-GB1, Adobe-CNS1, Adobe-Japan1 or Adobe-Korea1 character collections.
+- Non-symbolic TrueType fonts.
+
+This requirement ensures that the values in the ToUnicode CMap will be useful values and not simply placeholders.
 
 * Object type: `Glyph`
 * Test condition: `toUnicode == null || (toUnicode.indexOf("\u0000") == -1 && toUnicode.indexOf("\uFFFE") == -1 && toUnicode.indexOf("\uFEFF")  == -1)`

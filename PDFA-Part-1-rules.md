@@ -45,8 +45,7 @@ Missing ID keyword in the document trailer.
 
 Processing systems and documents may contain references to PDF files. Simply storing a file name, however, even in a platform-independent format, does not guarantee that the file can be found. Even if the file still exists and its name has not been changed, different server software applications may identify it in different ways. For example, servers running on DOS platforms must convert all file names to 8 characters and a 3-character extension; different servers may use different strategies for converting longer file names to this format.
 
-External file references can be made more reliable by including a file identifier in the file itself and using it in addition to the normal platform-based file designation. File identifiers are defined by the optional ID entry in a PDF file’s trailer dictionary. The value of this entry is an array of two strings. The first string is a permanent identifier based on the contents of the file at the time it was originally created, and does not change when the file is incrementally updated. The second string is a changing identifier based on the file's contents at the time it was
-last updated. When a file is first written, both identifiers are set to the same value. If both identifiers match when a file reference is resolved, it is very likely that the correct file has been found; if only the first identifier matches, then a different version of the correct file has been found.
+External file references can be made more reliable by including a file identifier in the file itself and using it in addition to the normal platform-based file designation. File identifiers are defined by the optional ID entry in a PDF file’s trailer dictionary. The value of this entry is an array of two strings. The first string is a permanent identifier based on the contents of the file at the time it was originally created, and does not change when the file is incrementally updated. The second string is a changing identifier based on the file's contents at the time it was last updated. When a file is first written, both identifiers are set to the same value. If both identifiers match when a file reference is resolved, it is very likely that the correct file has been found; if only the first identifier matches, then a different version of the correct file has been found.
 
 * Object type: `CosDocument`
 * Test condition: `(isLinearized == true && firstPageID != null) || ((isLinearized != true) && lastID != null)`
@@ -98,7 +97,7 @@ The trailer of a PDF file enables an application reading the file to quickly fin
 
 ### Error details
 
-The Linearized PDF contains both the ID keyword in the last trailer and in the the first page trailer, and these IDs do not match.
+The Linearized PDF contains both the ID keyword in the last trailer and in the first page trailer, and these IDs do not match.
 
 A linearized PDF file is one that has been organized in a special way to enable efficient incremental access in a network environment. The file is valid PDF in all respects, and is compatible with all existing viewers and other PDF applications. Enhanced viewer applications can recognize that a PDF file has been linearized and can take advantage of that organization (as well as added "hint" information) to enhance viewing performance.
 
@@ -124,7 +123,7 @@ Spacings of a subsection header in the cross reference table do not conform to R
 
 The cross-reference table contains information that permits random access to indirect objects within the file, so that the entire file need not be read to locate any particular object. The table contains a one-line entry for each indirect object, specifying the location of that object within the body of the file.
 
-The cross-reference table is the only part of a PDF file with a fixed format; this permits entries in the table to be accessed randomly. Any variations in this format, including unnecessary SPACE charaters may result in incorrect parsing of the cross-reference table and, thus, errors in reading the PDF document. 
+The cross-reference table is the only part of a PDF file with a fixed format; this permits entries in the table to be accessed randomly. Any variations in this format, including unnecessary SPACE characters may result in incorrect parsing of the cross-reference table and, thus, errors in reading the PDF document. 
 
 * Object type: `CosXRef`
 * Test condition: `subsectionHeaderSpaceSeparated == true`
@@ -160,8 +159,7 @@ As mentioned in Rule 6.1.4-1, any variations in cross reference table format may
 
 A hexadecimal string contains odd number of non-white-space characters.
 
-Strings in PDF documents may be written as a literal byte sequence or as a hexadecimal string; the latter is useful for including arbitrary binary data in a PDF file. A hexadecimal string is written as a sequence of
-hexadecimal digits (0–9 and either A–F or a–f) enclosed within angle brackets (< and >):
+Strings in PDF documents may be written as a literal byte sequence or as a hexadecimal string; the latter is useful for including arbitrary binary data in a PDF file. A hexadecimal string is written as a sequence of hexadecimal digits (0–9 and either A–F or a–f) enclosed within angle brackets (< and >):
 
 `<4E6F762073686D6F7A206B6120706F702E>`
 
@@ -169,7 +167,7 @@ Each pair of hexadecimal digits defines one byte of the string. White-space char
 
 ### PDF Validation Technical Working Group notes
 
-White-space characters are defined as NULL (00h), TAB (09h), LINE FEED (0Ah), FORM FEED (0Ch), CARRIGE RETURN (0Dh), SPACE (20h). They may appear within hexadecimal strings for formatting purposes:
+White-space characters are defined as NULL (00h), TAB (09h), LINE FEED (0Ah), FORM FEED (0Ch), CARRIAGE RETURN (0Dh), SPACE (20h). They may appear within hexadecimal strings for formatting purposes:
 
 `<4E6F 7620 7368 6D6F` 
 ` 7A20 6B61 2070 6F70>`
@@ -312,9 +310,7 @@ Inline images are defined directly within the content stream in which it will be
 
 A file specification dictionary contains the EF key. 
 
-This key is used to encapsulate files containing arbitrary content within a PDF file. The explicit prohibition
-of EF key has the implicit effect of disallowing embedded files that can create external dependencies and complicate
-preservation efforts.
+This key is used to encapsulate files containing arbitrary content within a PDF file. The explicit prohibition of EF key has the implicit effect of disallowing embedded files that can create external dependencies and complicate preservation efforts.
 
 * Object type: `CosFileSpecification`
 * Test condition: `containsEF == false`
@@ -567,9 +563,9 @@ It is generally accepted in practice that PDF/A-1 documents may use any ICC colo
 
 File's OutputIntents array contains several output intent dictionaries with non-matching destination output profiles.
 
-A PDF document may conform to several PDF standarda at the same time, such as PDF/X, PDF/E or PDF/UA. Each of these standards relies on the presense of the OutputIntent color profile and has to identify such profile via a standard-specific subtype entry (S key in the OutputIntent dictionary). For example, the value of this key is "GTS_PDFA1" for the PDF/A standards, and is "GTS_PDFX" for PDF/X standards. 
+A PDF document may conform to several PDF standard at the same time, such as PDF/X, PDF/E or PDF/UA. Each of these standards relies on the presence of the OutputIntent color profile and has to identify such profile via a standard-specific subtype entry (S key in the OutputIntent dictionary). For example, the value of this key is "GTS_PDFA1" for the PDF/A standards, and is "GTS_PDFX" for PDF/X standards. 
 
-The requirement for all output intent dictionaries to share the same output ICC profile mimimizes risks that a wrong ICC output profile is used for rendering the PDF document.
+The requirement for all output intent dictionaries to share the same output ICC profile minimizes risks that a wrong ICC output profile is used for rendering the PDF document.
 
 * Object type: `OutputIntents`
 * Test condition: `sameOutputProfileIndirect == true`
@@ -586,7 +582,7 @@ The requirement for all output intent dictionaries to share the same output ICC 
 
 The embedded ICC profile is either invalid or does not satisfy PDF 1.4 requirements. 
 
-ICC profiles can be used in PDF documents to identify the source color spaces. Similar to the requirements for the ICC output profile (see Rule 6.2.2-1), the embedded ICC input profile shall satisfy a number of additional requements of PDF 1.4 Specification. These requirements cover the device calss of the ICC profile, its connection color space and the version of the ICC standard the input profile is based on.
+ICC profiles can be used in PDF documents to identify the source color spaces. Similar to the requirements for the ICC output profile (see Rule 6.2.2-1), the embedded ICC input profile shall satisfy a number of additional requirements of PDF 1.4 Specification. These requirements cover the device class of the ICC profile, its connection color space and the version of the ICC standard the input profile is based on.
 
 * Object type: `ICCInputProfile`
 * Test condition: `(deviceClass == "prtr" || deviceClass == "mntr" || deviceClass == "scnr" || deviceClass == "spac") && 
@@ -608,13 +604,9 @@ ICC profiles can be used in PDF documents to identify the source color spaces. S
 
 DeviceRGB colour space is used without RGB-based output intent ICC profile.
 
-A conforming PDF/A document may use either DeviceRGB or DeviceCMYK colour spaces, but shall not use both. In an uncalibrated 
-colour space is used in a file then that file shall contain an PDF/A-1 OutputIntent specifying the output ICC profile with
-matching colour space.
+A conforming PDF/A document may use either DeviceRGB or DeviceCMYK colour spaces, but shall not use both. In an uncalibrated colour space is used in a file then that file shall contain an PDF/A-1 OutputIntent specifying the output ICC profile with matching colour space.
 
-When rendering colours specified in a device-dependent colour space a conforming reader shall use file's PDF/A-1 OutputIntent
-dictionary as the source colour space. This guarantees unambiguous and device-independent representation of all colours used
-in the conforming PDF/A document.
+When rendering colours specified in a device-dependent colour space a conforming reader shall use file's PDF/A-1 OutputIntent dictionary as the source colour space. This guarantees unambiguous and device-independent representation of all colours used in the conforming PDF/A document.
 
 * Object type: `PDDeviceRGB`
 * Test condition: `gOutputCS != null && gOutputCS == "RGB "`
@@ -631,13 +623,9 @@ in the conforming PDF/A document.
 
 DeviceCMYK colour space is used without RGB-based output intent ICC profile.
 
-A conforming PDF/A document may use either DeviceRGB or DeviceCMYK colour spaces, but shall not use both. In an uncalibrated 
-colour space is used in a file then that file shall contain an PDF/A-1 OutputIntent specifying the output ICC profile with
-matching colour space.
+A conforming PDF/A document may use either DeviceRGB or DeviceCMYK colour spaces, but shall not use both. In an uncalibrated colour space is used in a file then that file shall contain an PDF/A-1 OutputIntent specifying the output ICC profile with matching colour space.
 
-When rendering colours specified in a device-dependent colour space a conforming reader shall use file's PDF/A-1 OutputIntent
-dictionary as the source colour space. This guarantees unambiguous and device-independent representation of all colours used
-in the conforming PDF/A document.
+When rendering colours specified in a device-dependent colour space a conforming reader shall use file's PDF/A-1 OutputIntent dictionary as the source colour space. This guarantees unambiguous and device-independent representation of all colours used in the conforming PDF/A document.
 
 * Object type: `PDDeviceCMYK`
 * Test condition: `gOutputCS != null && gOutputCS == "CMYK"`
@@ -690,11 +678,9 @@ black = 1.0 – gray
 
 The N entry in the ICC profile dictionary is missing or does not match the number of components in the embedded ICC profile.
 
-PDF 1.4 References requires that the number of color components in the color space described by the ICC profile data 
-must match the number of components actually in the ICC profile. As of PDF 1.4, N must be 1, 3, or 4.
+PDF 1.4 References requires that the number of color components in the color space described by the ICC profile data must match the number of components actually in the ICC profile. As of PDF 1.4, N must be 1, 3, or 4.
 
-A conforming reader shall render ICCBased colour spaces as specified by the ICC specification, and shall not
-use the Alternate colour space specified in an ICC profile stream dictionary.
+A conforming reader shall render ICCBased colour spaces as specified by the ICC specification, and shall not use the Alternate colour space specified in an ICC profile stream dictionary.
 
 * Object type: `ICCProfile`
 * Test condition: `N != null && ((N == 1 && colorSpace == "GRAY") || (N == 3 && (colorSpace == "RGB " || colorSpace == "Lab ")) || (N == 4 && colorSpace == "CMYK"))`
@@ -733,9 +719,7 @@ Alternate images provide a straightforward and backward-compatible way to includ
 
 OPI key is present in an XObject dictionary.
 
-The Open Prepress Interface (OPI) is a mechanism, originally developed by Aldus Corporation, for creating
-low-resolution placeholders, or proxies, for such high-resolution images. The proxy typically consists of a downsampled version of the full-resolution image, to be used for screen display and proofing. Before the document is printed,
-it passes through a filter known as an OPI server, which replaces the proxies with the original full-resolution images.
+The Open Prepress Interface (OPI) is a mechanism, originally developed by Aldus Corporation, for creating low-resolution placeholders, or proxies, for such high-resolution images. The proxy typically consists of a downsampled version of the full-resolution image, to be used for screen display and proofing. Before the document is printed, it passes through a filter known as an OPI server, which replaces the proxies with the original full-resolution images.
 Similar to Rule 6.2.4-1, this mechanism is prohibited in PDF/A-compliant documents, as it introduces risks of unpredictable PDF rendering.
 
 * Object type: `PDXObject`
@@ -756,8 +740,7 @@ Similar to Rule 6.2.4-1, this mechanism is prohibited in PDF/A-compliant documen
 
 The value of the Interpolate key in the Image dictionary is true.
 
-When the resolution of a source image is significantly lower than that of the output device, each source sample covers many device pixels. This can cause images to appear "jaggy" or "blocky." These visual artifacts can be reduced by applying
-an image interpolation algorithm during rendering. Instead of painting all pixels covered by a source sample with the same color, image interpolation attempts to produce a smooth transition between adjacent sample values. 
+When the resolution of a source image is significantly lower than that of the output device, each source sample covers many device pixels. This can cause images to appear "jaggy" or "blocky." These visual artifacts can be reduced by applying an image interpolation algorithm during rendering. Instead of painting all pixels covered by a source sample with the same color, image interpolation attempts to produce a smooth transition between adjacent sample values. 
 
 However, the interpolation algorithm is implementation-dependent and is not specified by PDF. Image interpolation may not always be performed for some classes of images or on some output devices. Therefore, this mechanism is not permitted in PDF/A-compliant documents.
 
@@ -799,7 +782,7 @@ The document contains a reference XObject (Ref key in the form XObject dictionar
 
 Reference XObjects enable one PDF document to import content from another. The document in which the reference occurs is called the containing document; the one whose content is being imported is the target document. The target document may reside in a file external to the containing document or may be included within it as an embedded file stream. 
 
-As this makes the inital PDF document depentent on the presence of external resources, this mechanism is not permitted in PDF/A-compliant documents.
+As this makes the initial PDF document dependent on the presence of external resources, this mechanism is not permitted in PDF/A-compliant documents.
 
 * Object type: `PDXForm`
 * Test condition: `containsRef == false`
@@ -818,8 +801,7 @@ As this makes the inital PDF document depentent on the presence of external reso
 
 The document contains a PostScript XObject.
 
-PostScript XObjects contain arbitrary executable PostScript code streams that have the potential to interfere
-with reliable and predictable rendering. See Rule 6.2.5-1 for more detail.
+PostScript XObjects contain arbitrary executable PostScript code streams that have the potential to interfere with reliable and predictable rendering. See Rule 6.2.5-1 for more detail.
 
 * Object type: `PDXObject`
 * Test condition: `Subtype != "PS"`
@@ -839,9 +821,7 @@ with reliable and predictable rendering. See Rule 6.2.5-1 for more detail.
 
 An ExtGState dictionary contains the TR key.
 
-In PDF, a transfer function adjusts the values of color components to compensate for nonlinear response in an output device and in the human eye. Each component of a device color space (for example, the red component of the
-DeviceRGB space) is intended to represent the perceived lightness or intensity of that color component in proportion to the component’s numeric value. Many devices do not actually behave this way, however; the purpose of a transfer function
-is to compensate for the device's actual behavior. 
+In PDF, a transfer function adjusts the values of color components to compensate for nonlinear response in an output device and in the human eye. Each component of a device color space (for example, the red component of the DeviceRGB space) is intended to represent the perceived lightness or intensity of that color component in proportion to the component’s numeric value. Many devices do not actually behave this way, however; the purpose of a transfer function is to compensate for the device's actual behavior. 
 
 As this may lead in significantly different visual appearance of PDF documents on different devices, the use of transfer functions is not permitted by PDF/A.
 
@@ -862,7 +842,7 @@ As this may lead in significantly different visual appearance of PDF documents o
 
 An ExtGState dictionary contains the TR2 key with a value other than Default.
 
-The TR2 key has the same meaning as TR key (see Rule 6.2.8-1) except that the value may also be the name or name Default, denoting the transfer function used by deafult by the output device. And this is the only case, permitted in PDF/A-compliant documents.
+The TR2 key has the same meaning as TR key (see Rule 6.2.8-1) except that the value may also be the name or name Default, denoting the transfer function used by default by the output device. And this is the only case, permitted in PDF/A-compliant documents.
 
 * Object type: `PDExtGState`
 * Test condition: `TR2 == null || TR2 == "Default"`
@@ -881,10 +861,9 @@ The TR2 key has the same meaning as TR key (see Rule 6.2.8-1) except that the va
 
 A rendering intent with non-standard value is used.
 
-Although CIE-based color specifications are theoretically device-independent, they are subject to practical limitations in the color reproduction capabilities of the output device. Such limitations may sometimes require compromises to be
-made among various properties of a color specification when rendering colors for a given device. Specifying a rendering intent allows a PDF file to set priorities regarding which of these properties to preserve and which to sacrifice.
+Although CIE-based color specifications are theoretically device-independent, they are subject to practical limitations in the color reproduction capabilities of the output device. Such limitations may sometimes require compromises to be made among various properties of a color specification when rendering colors for a given device. Specifying a rendering intent allows a PDF file to set priorities regarding which of these properties to preserve and which to sacrifice.
 
-PDF 1.4 defines four standard rendering intents, which can be specificed directly in the page content stream via the "ri" operator or attached to any image as an extra property. These standard intents have been deliberately chosen to correspond closely to those defined by the International Color Consortium (ICC), an industry organization that has developed standards for device-independent color. 
+PDF 1.4 defines four standard rendering intents, which can be specified directly in the page content stream via the "ri" operator or attached to any image as an extra property. These standard intents have been deliberately chosen to correspond closely to those defined by the International Color Consortium (ICC), an industry organization that has developed standards for device-independent color. 
 
 However, that the exact set of rendering intents supported may vary from one output device to another; a particular device may not support all possible intents, or may support additional ones beyond those listed in the table. To guarantee the predictability of PDF rendering results, non-standard rendering intents are not permitted in PDF/A-compliant documents.
 
@@ -905,14 +884,11 @@ However, that the exact set of rendering intents supported may vary from one out
 
 A content stream contains an operator not defined in PDF Reference.
 
-Ordinarily, when a viewer application encounters an operator in a content stream that it does not recognize, an error will occur. A pair of compatibility operators, BX and EX, modify this behavior. These operators must occur in pairs and may be
-nested. They bracket a compatibility section, a portion of a content stream within which unrecognized operators are to be ignored without error. This mechanism enables a PDF document to use operators defined in newer versions of PDF without
-sacrificing compatibility with older viewers.
+Ordinarily, when a viewer application encounters an operator in a content stream that it does not recognize, an error will occur. A pair of compatibility operators, BX and EX, modify this behavior. These operators must occur in pairs and may be nested. They bracket a compatibility section, a portion of a content stream within which unrecognized operators are to be ignored without error. This mechanism enables a PDF document to use operators defined in newer versions of PDF without sacrificing compatibility with older viewers.
 
 However, as the use of undefined operators may still result in error for some PDF processors, their use is not permitted in PDF/A-compliant documents, even if they are bracketed by BX/EX compatibility operators.
 
-In earlier versions of the PDF format a PostScript operator "PS" was defined. As this operator is not defined in
-PDF Reference its use is implicitly prohibited by PDF/A-1 specification.
+In earlier versions of the PDF format a PostScript operator "PS" was defined. As this operator is not defined in PDF Reference its use is implicitly prohibited by PDF/A-1 specification.
 
 * Object type: `Op_Undefined`
 * Test condition: `false`
@@ -1119,8 +1095,7 @@ PDF/A-1 standard requires that the Registry and Ordering strings of the CIDSyste
 
 A Type 2 CIDFont dictionary has missing or invalid CIDToGIDMap entry.
 
-For Type 2, the CIDFont program is actually a TrueType font program, which has no native notion of CIDs. In a TrueType font program, glyph descriptions are identified by glyph index values. Glyph indices are internal to the font and are not
-defined consistently from one font to another. Instead, a TrueType font program contains a "cmap" table that provides mappings directly from character codes to glyph indices for one or more predefined encodings.
+For Type 2, the CIDFont program is actually a TrueType font program, which has no native notion of CIDs. In a TrueType font program, glyph descriptions are identified by glyph index values. Glyph indices are internal to the font and are not defined consistently from one font to another. Instead, a TrueType font program contains a "cmap" table that provides mappings directly from character codes to glyph indices for one or more predefined encodings.
 
 If the TrueType font program is embedded, the Type 2 CIDFont dictionary must contain a CIDToGIDMap entry that maps CIDs to the glyph indices for the appropriate glyph descriptions in that font program.
 
@@ -1144,8 +1119,7 @@ A CMap is different from "Identity-H" or "Identity-V" and is not embedded.
 
 A CMap specifies the mapping from character codes to character selectors (CIDs, or character codes) in the associated CIDFont. It serves a function analogous to the Encoding dictionary for a simple font. 
 
-A CMap may be specified in two ways: as a name object identifying a predefined CMap, whose definition is known to
-the viewer application, or as a stream object whose contents are an embedded CMap file. 
+A CMap may be specified in two ways: as a name object identifying a predefined CMap, whose definition is known to the viewer application, or as a stream object whose contents are an embedded CMap file. 
 
 The "Identity−H" and "Identity−V" CMaps are two predefined CMap names that can be used to refer to characters directly by their CIDs when showing a text string.
 
@@ -1160,7 +1134,8 @@ The "Identity−H" and "Identity−V" CMaps are two predefined CMap names that c
 
 ### Requirement
 
->*For those CMaps that are embedded, the integer value of the WMode entry in the CMap dictionary shall be identical to the WMode value in the embedded CMap stream.*
+>*For those CMaps that are embedded, the integer value of the WMode entry in the CMap dictionary shall be identical to 
+the WMode value in the embedded CMap stream.*
 
 ### Error details
 
@@ -1206,7 +1181,7 @@ Not all glyphs referenced for rendering are present in the embedded font program
 
 All conforming PDF/A readers shall use the embedded fonts, rather than other locally resident, substituted or simulated fonts, for rendering.
 
-The fonts used exclusively with text rendering mode 3 (invisible) are excempt from this requirement. OCR solutions often use such invisible fonts on top of the original scanned image to enable selection and copying of recognized text.
+The fonts used exclusively with text rendering mode 3 (invisible) are exempt from this requirement. OCR solutions often use such invisible fonts on top of the original scanned image to enable selection and copying of recognized text.
 
 There is no exemption from the requirements of this rule for the 14 standard Type 1 fonts. See Rule 6.3.2-4 for the list of all standard fonts.
 
@@ -1289,8 +1264,7 @@ Because some aspects of TrueType glyph selection are dependent on the viewer imp
 
 This requirement makes normative the suggested guidelines described in PDF 1.4 Reference 5.5.5. 
 
-A Font is called non-symbolc, if its character set is the Adobe standard Latin character set (or a subset of it) and 
-it uses the standard names for those characters. The characters in this character set are given in PDF 1.4 Reference, Section D.1, "Latin Character Set and Encodings."
+A Font is called non-symbolic, if its character set is the Adobe standard Latin character set (or a subset of it) and it uses the standard names for those characters. The characters in this character set are given in PDF 1.4 Reference, Section D.1, "Latin Character Set and Encodings."
 
 * Object type: `PDTrueTypeFont`
 * Test condition: `isSymbolic == true || (Encoding == "MacRomanEncoding" || Encoding == "WinAnsiEncoding")`
@@ -1333,8 +1307,7 @@ A Font is called symbolic if it contains characters outside the Adobe standard L
 
 The embedded font program for a symbolic TrueType font contains more than one cmap subtable.
 
-A TrueType font program's built-in encoding maps directly from character codes to glyph descriptions, using an internal data structure called a "cmap" (not to be confused with the CMap from Rules 6.3.3-3 and 6.3.3-4). A TrueType font
-program can contain multiple encodings that are intended for use on different platforms (such as Mac OS and Windows).
+A TrueType font program's built-in encoding maps directly from character codes to glyph descriptions, using an internal data structure called a "cmap" (not to be confused with the CMap from Rules 6.3.3-3 and 6.3.3-4). A TrueType font program can contain multiple encodings that are intended for use on different platforms (such as Mac OS and Windows).
 
 A Font is called symbolic if it contains characters outside the Adobe standard Latin character set. It is marked by special flag in its font descriptor dictionary. Such fonts may use implementation-specific glyph names and are required by PDF/A-1 standard to have to Encoding entry in its font dictionary (see Rule 6.3.7-2). In addition to this, the corresponding embedded TrueType program shall have only one cmap subtable to avoid ambiguities in the mapping from character codes to glyph indices in the embedded font.
 
@@ -1425,8 +1398,7 @@ A transparency group is present in a form XObject or page dictionary.
 
 A group XObject is a special type of form XObject that can be used to group graphical elements together as a unit for various purposes. It is distinguished by the presence of the optional Group entry in the form dictionary. The value of this entry is a subsidiary group attributes dictionary describing the properties of the group.
 
-A transparency group XObject is defined as a group whose S (subtype) key has value Transparency. It represents a
-transparency group for use in the PDF transparent imaging model.
+A transparency group XObject is defined as a group whose S (subtype) key has value Transparency. It represents a transparency group for use in the PDF transparent imaging model.
 
 This provision, along with Rules 6.4-1, 6.4-2, and 6.4-4 to 6.4-6, prohibits the use of transparency within a conforming PDF/A-1 document.
 
@@ -1583,8 +1555,7 @@ The restrictions on annotation flags prevent the use of annotations that are hid
 
 Annotation's color or interior color is used without specifying RGB-based destination output profile.
 
-These provisions ensure that the device colour spaces used in annotations by mechanisms other than an
-appearance stream are indirectly defined by means of the PDF/A-1 OutputIntent. See also Rule 6.2.3-2.
+These provisions ensure that the device colour spaces used in annotations by mechanisms other than an appearance stream are indirectly defined by means of the PDF/A-1 OutputIntent. See also Rule 6.2.3-2.
 
 * Object type: `PDAnnot`
 * Test condition: `(C_size == 0 && IC_size == 0) || gOutputCS == "RGB "`
@@ -1648,8 +1619,7 @@ Support for multimedia content is outside the scope of PDF/A-1. The ResetForm ac
 
 Unknown named action.
 
-In response to each of the four allowed named actions, conforming interactive readers shall perform the appropriate action described in PDF 1.4 Reference Table 8.45. Viewer applications may support additional, nonstandard named actions, but
-any document using them will not be portable.
+In response to each of the four allowed named actions, conforming interactive readers shall perform the appropriate action described in PDF 1.4 Reference Table 8.45. Viewer applications may support additional, nonstandard named actions, but any document using them will not be portable.
 
 * Object type: `PDNamedAction`
 * Test condition: `N == "NextPage" || N == "PrevPage" || N == "FirstPage" || N == "LastPage"`
@@ -1700,9 +1670,7 @@ A Widget annotation contains an additional-actions dictionary (AA entry).
 
 A Field dictionary contains an additional-actions dictionary (AA entry).
 
-These additional-actions dictionaries define arbitrary JavaScript actions. The explicit prohibition of the AA
-entry has the implicit effect of disallowing JavaScript actions that can create external dependencies and complicate
-preservation efforts.
+These additional-actions dictionaries define arbitrary JavaScript actions. The explicit prohibition of the AA entry has the implicit effect of disallowing JavaScript actions that can create external dependencies and complicate preservation efforts.
 
 * Object type: `PDFormField`
 * Test condition: `containsAA == false`
@@ -1719,9 +1687,7 @@ preservation efforts.
 
 The document catalog dictionary contains an additional-actions dictionary (AA entry).
 
-These additional-actions dictionaries define arbitrary JavaScript actions. The explicit prohibition of the AA
-entry has the implicit effect of disallowing JavaScript actions that can create external dependencies and complicate
-preservation efforts.
+These additional-actions dictionaries define arbitrary JavaScript actions. The explicit prohibition of the AA entry has the implicit effect of disallowing JavaScript actions that can create external dependencies and complicate preservation efforts.
 
 * Object type: `PDDocument`
 * Test condition: `containsAA == false`
@@ -1759,8 +1725,7 @@ A metadata stream can be attached to a document through the Metadata entry in th
 
 The metadata object stream dictionary contains the Filter key.
 
-The explicit prohibition of the Filter key has the implicit effect of preserving the contents of XMP metadata
-streams as plain text that is visible to non-PDF aware tools.
+The explicit prohibition of the Filter key has the implicit effect of preserving the contents of XMP metadata streams as plain text that is visible to non-PDF aware tools.
 
 ### PDF Validation Technical Working Group notes
 
@@ -1783,8 +1748,7 @@ However, all other non-document Metadata streams may not conform to XMP or even 
 
 Some of the document information dictionary entries that have analogous properties in predefined XMP schemas are not embedded, or do not have equivalent values, in XMP form.
 
-The explicit requirement for equivalence between the values of document information dictionary entries and
-their analogous XMP properties has the implicit effect of providing unambiguous interpretation of that property's value.
+The explicit requirement for equivalence between the values of document information dictionary entries and their analogous XMP properties has the implicit effect of providing unambiguous interpretation of that property's value.
 
 * Object type: `CosDocument`
 * Test condition: `doesInfoMatchXMP`
@@ -1930,9 +1894,7 @@ Invalid ValueType type definition in an extension schema.
 Invalid Field type definition in an extension schema.
 
 * Object type: `ExtensionSchemaField`
-* Test condition: `(isNameValidText == true && namePrefix == "pdfaField" ) && 
-			(isValueTypeValidText == true && isValueTypeDefined == true && valueTypePrefix == "pdfaField" ) &&
-			(isDescriptionValidText == true && descriptionPrefix == "pdfaField" )`
+* Test condition: `(isNameValidText == true && namePrefix == "pdfaField" ) && (isValueTypeValidText == true && isValueTypeDefined == true && valueTypePrefix == "pdfaField" ) && (isDescriptionValidText == true && descriptionPrefix == "pdfaField" )`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
@@ -2145,8 +2107,7 @@ Every form field shall have an appearance dictionary associated with the field's
 
 A form field does not have an appearance dictionary associated with the field's data.
 
-A conforming reader shall render the field according to the appearance dictionary without regard to the form data. Requiring an appearance dictionary 
-ensures the reliable rendering of the form.
+A conforming reader shall render the field according to the appearance dictionary without regard to the form data. Requiring an appearance dictionary ensures the reliable rendering of the form.
 
 Interactive forms use widget annotations to represent the appearance of fields and to manage user interactions.
 
