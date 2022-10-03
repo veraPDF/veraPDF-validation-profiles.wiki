@@ -93,10 +93,10 @@ Suspects entry has a value of true
 
 ### Error details
 
-Non-standard structure type is not mapped to a standard type or a circular mapping exists
+Non-standard structure type is not mapped to a standard type, or a circular mapping for this structure type is detected
 
-* Object type: `PDStructElem`
-* Test condition: `standardType != null`
+* Object type: `SENonStandard`
+* Test condition: `false`
 * Specification: ISO 14289-1:2014
 * Additional references:
   * ISO 32000-1:2008, 14.8.4
@@ -169,7 +169,7 @@ Metadata stream does not contain dc:title
 
 ### Error details
 
-DisplayDocTitle key of the ViewerPreferences dictionary is not present in the document catalog or is set to false
+ViewerPreferences dictionary is not present in the document Catalog, or DisplayDocTitle key is set to false or is not present in the ViewerPreferences dictionary.
 
 * Object type: `CosDocument`
 * Test condition: `DisplayDocTitle == true`
@@ -677,7 +677,7 @@ THead element contains not a TR elements
 TBody element contains not a TR elements
 
 * Object type: `SETBody`
-* Test condition: `kidsStandardTypes.split('&').filter(elem => elem != 'TR').length == 0`
+* Test condition: `kidsStandardTypes.split('&').filter(elem => elem != 'TR').length == 0 || kidsStandardTypes == ''`
 * Specification: ISO 14289-1:2014
 * Additional references:
   * ISO 32000-1, 14.8.4.3.4
@@ -706,7 +706,7 @@ TFoot element contains not a TR elements
 
 ### Error details
 
-Figure tag alternative or replacement text missing
+Figure structure element neither has an alternate description nor a replacement text
 
 * Object type: `SEFigure`
 * Test condition: `(Alt != null && Alt != '') || ActualText != null`
@@ -793,6 +793,22 @@ In a table not organized with Headers attributes and IDs, a TH cell does not con
 * Object type: `SETable`
 * Test condition: `useHeadersAndIdOrScope == true`
 * Specification: ISO 14289-1:2014
+
+## Rule 7.7-1
+
+### Requirement
+
+>*All mathematical expressions shall be enclosed within a Formula tag as detailed in ISO 32000-1:2008, 14.8.4.5 and shall have Alt or ActualText attributes*
+
+### Error details
+
+Formula structure element neither has an alternate description nor a replacement text
+
+* Object type: `SEFormula`
+* Test condition: `(Alt != null && Alt != '') || ActualText != null`
+* Specification: ISO 14289-1:2014
+* Additional references:
+  * ISO 32000-1, 14.8.4.5
 
 ## Rule 7.9-1
 
@@ -916,10 +932,10 @@ An annotation, excluding annotations of subtype Widget, Popup or Link, is not ne
 
 ### Error details
 
-An annotation (except annotations of type Link, Widget or Popup, or hidden annotations, or those having rectangle outside the crop-box) has neither Contents key nor an Alt entry in the enclosing structure element
+An annotation whose hidden flag is not set and whose rectangle is not outside the crop-box has neither Contents key nor an Alt entry in the enclosing structure element
 
 * Object type: `PDAnnot`
-* Test condition: `structParentType != 'Annot' || Subtype == 'Widget' || Subtype == 'Popup' || Subtype == 'Link' || isOutsideCropBox == true || (F & 2) == 2 || (Contents != null && Contents != '') || (Alt != null && Alt != '')`
+* Test condition: `Subtype == 'Widget' || Subtype == 'Popup' || Subtype == 'Link' || isOutsideCropBox == true || (F & 2) == 2 || (Contents != null && Contents != '') || (Alt != null && Alt != '')`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.18.1-3
@@ -930,7 +946,7 @@ An annotation (except annotations of type Link, Widget or Popup, or hidden annot
 
 ### Error details
 
-A form field whose hidden flag is not set and whose rectangle is not outside the crop-box and does not have a TU key and its Widget annotations do not have alternative descriptions (in the form of an Alt entry in the enclosing structure element)
+A form field whose hidden flag is not set and whose rectangle is not outside the crop-box neither has TU key nor its Widget annotations have alternative descriptions (in the form of an Alt entry in the enclosing structure element)
 
 * Object type: `PDWidgetAnnot`
 * Test condition: `isOutsideCropBox == true || (F & 2) == 2 || (TU != null && TU != '') || (Alt != null && Alt != '')`
@@ -976,6 +992,22 @@ A widget annotation is not nested within a Form tag
 
 * Object type: `PDWidgetAnnot`
 * Test condition: `structParentType == 'Form' || isOutsideCropBox == true || (F & 2) == 2`
+* Specification: ISO 14289-1:2014
+* Additional references:
+  * ISO 32000-1, 14.8.4.5
+
+## Rule 7.18.4-2
+
+### Requirement
+
+>*If the Form element omits a Role attribute (Table 348), it shall have only one child: an object reference (14.7.4.3) identifying the widget annotation per ISO 32000-1:2008, 14.8.4.5, Table 340.*
+
+### Error details
+
+The Form element omits a Role attribute and doesn't have only one child identifying the widget annotation
+
+* Object type: `SEForm`
+* Test condition: `roleAttribute != null || hasOneInteractiveChild == true`
 * Specification: ISO 14289-1:2014
 * Additional references:
   * ISO 32000-1, 14.8.4.5
@@ -1100,18 +1132,18 @@ Form XObject contains MCIDs and is referenced more than once
 
 >*For any given composite (Type 0) font within a conforming file, the CIDSystemInfo entry in its CIDFont dictionary and its Encoding dictionary shall have the following relationship:*
 >- *If the Encoding key in the Type 0 font dictionary is Identity-H or Identity-V, any values of Registry, Ordering, and Supplement may be used in the CIDSystemInfo entry of the CIDFont.*
->- *Otherwise, the corresponding Registry and Ordering strings in both CIDSystemInfo dictionaries shall be identical, and the value of the Supplement key in the CIDSystemInfo dictionary of the CIDFont shall be greater than or equal to the Supplement key in the CIDSystemInfo dictionary of the CMap.*
+>- *Otherwise, the corresponding Registry and Ordering strings in both CIDSystemInfo dictionaries shall be identical, and the value of the Supplement key in the CIDSystemInfo dictionary of the CIDFont shall be less than or equal to the Supplement key in the CIDSystemInfo dictionary of the CMap.*
 
 ### Error details
 
 CIDSystemInfo entries the CIDFont and CMap dictionaries of a Type 0 font are not compatible
 
-CIDFont and CMap dictionaries contain a CIDSystemInfo entry specifying the character collection assumed by the CIDFont or by each CIDFont associated with the CMap -- that is, the interpretation of the CID numbers used by the CIDFont. A character collection is uniquely identified by the Registry, Ordering, and Supplement entries in the CIDSystemInfo dictionary. Character collections whose Registry and Ordering values are the same are compatible.
+CIDFont and CMap dictionaries contain a CIDSystemInfo entry specifying the character collection assumed by the CIDFont or by each CIDFont associated with the CMap - that is, the interpretation of the CID numbers used by the CIDFont. A character collection is uniquely identified by the Registry, Ordering, and Supplement entries in the CIDSystemInfo dictionary. Character collections whose Registry and Ordering values are the same are compatible.
 
-PDF/UA-1 standard requires that the Registry and Ordering strings of the CIDSystemInfo dictionaries for that font shall be identical and the value of the Supplement key in the CIDSystemInfo dictionary of the CIDFont shall be greater than or equal to the Supplement key in the CIDSystemInfo dictionary of the CMap, unless the value of the CMap dictionary UserCMap key is "Identity-H" or "Identity-V".
+PDF/UA-1 standard requires that the Registry and Ordering strings of the CIDSystemInfo dictionaries for that font shall be identical and the value of the Supplement key in the CIDSystemInfo dictionary of the CIDFont shall be less than or equal to the Supplement key in the CIDSystemInfo dictionary of the CMap, unless the value of the CMap dictionary UserCMap key is "Identity-H" or "Identity-V".
 
 * Object type: `PDType0Font`
-* Test condition: `cmapName == "Identity-H" || cmapName == "Identity-V" || (areRegistryOrderingCompatible == true && isSupplementCompatible == true)`
+* Test condition: `cmapName == "Identity-H" || cmapName == "Identity-V" || (CIDFontOrdering != null && CIDFontOrdering == CMapOrdering && CIDFontRegistry != null && CIDFontRegistry == CMapRegistry && CIDFontSupplement != null && CMapSupplement != null && CIDFontSupplement <= CMapSupplement)`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.21.3.2-1
@@ -1252,7 +1284,7 @@ A CharSet entry in the Descriptor dictionary of a Type1 font incorrectly lists g
 
 ### Error details
 
-A CID Font subset does not define CIDSet entry in its Descriptor dictionary
+A CIDSet entry in the Font descriptor does not correctly identify all glyphs present in the embedded font subset
 
 * Object type: `PDCIDFont`
 * Test condition: `fontFile_size == 0 || fontName.search(/[A-Z]{6}\+/) != 0 || CIDSet_size == 0 || cidSetListsAllGlyphs == true`
@@ -1271,7 +1303,7 @@ Glyph width information in the embedded font program is not consistent with the 
 This requirement is necessary to ensure predictable font rendering, regardless of whether a given reader uses the metrics in the Widths entry or those in the font program.
 
 * Object type: `Glyph`
-* Test condition: `renderingMode == 3 || isWidthConsistent == null || isWidthConsistent == true`
+* Test condition: `renderingMode == 3 || widthFromFontProgram == null || widthFromDictionary == null || Math.abs(widthFromFontProgram - widthFromDictionary) <= 1`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.21.6-1
@@ -1282,10 +1314,10 @@ This requirement is necessary to ensure predictable font rendering, regardless o
 
 ### Error details
 
-The embedded font program for a non-symbolic TrueType font does not contain any cmap subtables
+The embedded font program for a non-symbolic TrueType font does not contain non-symbolic cmap entries
 
 * Object type: `TrueTypeFontProgram`
-* Test condition: `isSymbolic == true || nrCmaps > 1 || (nrCmaps > 0 && cmap30Present == false)`
+* Test condition: `isSymbolic == true || (cmap30Present == true ? nrCmaps > 1 : nrCmaps > 0)`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.21.6-2
@@ -1296,10 +1328,10 @@ The embedded font program for a non-symbolic TrueType font does not contain any 
 
 ### Error details
 
-A non-symbolic TrueType font has encoding different from MacRomanEncoding or WinAnsiEncoding, or the glyphs in the Differences array can not be mapped to the embedded font glyphs via the Adobe Glyph List
+A non-symbolic TrueType font encoding does not define a correct mapping to the Adobe Glyph List
 
 * Object type: `PDTrueTypeFont`
-* Test condition: `isSymbolic == true || (Encoding == "MacRomanEncoding" || Encoding == "WinAnsiEncoding") || (containsDifferences == true && differencesAreUnicodeCompliant == true)`
+* Test condition: `isSymbolic == true || ((Encoding == "MacRomanEncoding" || Encoding == "WinAnsiEncoding") && (containsDifferences == false || differencesAreUnicodeCompliant == true))`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.21.6-3
@@ -1322,7 +1354,7 @@ A Font is called symbolic if it contains characters outside the Adobe standard L
 
 ### Requirement
 
->*Symbolic TrueType fonts shall not contain an Encoding entry in the font dictionary, and the 'cmap' table in the embedded font program shall either contain exactly one encoding or it shall contain, at least, the Microsoft Symbol (3,0 - Platform ID=3, Encoding ID=0) encoding.*
+>*The 'cmap' table in the embedded font program for a symbolic TrueType font shall contain either exactly one encoding or it shall contain, at least, the Microsoft Symbol (3,0 - Platform ID=3, Encoding ID=0) encoding.*
 
 ### Error details
 
@@ -1356,7 +1388,7 @@ The glyph can not be mapped to Unicode
 
 ### Error details
 
-The glyph has an invalid Unicode value
+The glyph has an invalid Unicode value, which is either 0, or is equal to U+FEFF or U+FFFE
 
 The font dictionary of all fonts, regardless of their rendering mode usage, shall include a ToUnicode entry whose value is a CMap stream object that maps character codes for at least all referenced glyphs to Unicode values, as described in ISO 32000-1:2008, 9.10.3, unless the font meets at least one of the following four conditions:
 - fonts that use the predefined encodings MacRomanEncoding, MacExpertEncoding or WinAnsiEncoding;

@@ -7,7 +7,7 @@
 
 ### Error details
 
-File header does not start at byte offset 0 or does not comply with the requirements of PDF/A-4 specification
+File header starts at non-zero offset or does not match the pattern %PDF-2.n, where 'n' is a single digit number between 0 and 9
 
 * Object type: `CosDocument`
 * Test condition: `headerOffset == 0 && /^%PDF-2\.[0-9]$/.test(header)`
@@ -22,7 +22,7 @@ File header does not start at byte offset 0 or does not comply with the requirem
 
 ### Error details
 
-Binary comment in the file header is missing or does not comply PDF/A requirements.
+Binary comment in the file header is missing or does not start with 4 bytes with byte values above 127.
 
 The presence of encoded character byte values greater than decimal 127 near the beginning of a file is used by various software tools and protocols to classify the file as containing 8-bit binary data that should be preserved during processing.
 
@@ -39,7 +39,7 @@ The presence of encoded character byte values greater than decimal 127 near the 
 
 ### Error details
 
-Missing ID in the document trailer
+Missing or empty ID in the document trailer
 
 Processing systems and documents may contain references to PDF files. Simply storing a file name, however, even in a platform-independent format, does not guarantee that the file can be found. Even if the file still exists and its name has not been changed, different server software applications may identify it in different ways. For example, servers running on DOS platforms must convert all file names to 8 characters and a 3-character extension; different servers may use different strategies for converting longer file names to this format.
 
@@ -126,7 +126,7 @@ Document information dictionary is present and does not contain only a ModDate e
 
 ### Error details
 
-Spacings after the 'xref' keyword in the cross reference table do not comply PDF/A specification
+Extra spacings or missing EOL characters after the 'xref' keyword in the cross reference table.
 
 The cross-reference table contains information that permits random access to indirect objects within the file, so that the entire file need not be read to locate any particular object. The table contains a one-line entry for each indirect object, specifying the location of that object within the body of the file.
 
@@ -193,7 +193,7 @@ Actual length of the stream does not match the value of the Length key in the St
 Every stream dictionary has a Length entry that indicates how many bytes of the PDF file are used for the stream's data. (If the stream has a filter, Length is the number of bytes of encoded data.) In addition, most filters are defined so that the data is self-limiting; that is, they use an encoding scheme in which an explicit end-of-data (EOD) marker delimits the extent of the data. Finally, streams are used to represent many objects from whose attributes a length can be inferred. All of these constraints must be consistent.
 
 * Object type: `CosStream`
-* Test condition: `isLengthCorrect`
+* Test condition: `Length == realLength`
 * Specification: ISO 19005-4:2020
 * Levels: 4, 4E, 4F
 
@@ -279,7 +279,7 @@ In such situations, the sequence of bytes (after expansion of NUMBER SIGN sequen
 
 ### Error details
 
-Spacings of object number and generation number or keywords 'obj' and 'endobj' do not comply PDF/A specification
+Extra spacings or missing EOL characters around indirect object/generation number or keywords 'obj' and 'endobj'.
 
 The definition of an indirect object in a PDF file consists of its object number and generation number, followed by the value of the object itself bracketed between the keywords "obj" and "endobj". The requirements of this rule guarantee that the definition of an indirect object can be parsed unambiguously.
 
@@ -318,7 +318,7 @@ Inline images are defined directly within the content stream in which it will be
 The document permissions dictionary contains keys other than UR3 and DocMDP
 
 * Object type: `PDPerms`
-* Test condition: `containsOtherEntries == false`
+* Test condition: `entries.split('&').filter(elem => elem != 'UR3' && elem != 'DocMDP').length == 0 || entries == ''`
 * Specification: ISO 19005-4:2020
 * Levels: 4, 4E, 4F
 * Additional references:
@@ -332,7 +332,7 @@ The document permissions dictionary contains keys other than UR3 and DocMDP
 
 ### Error details
 
-The Version key is present and does not comply with the requirements of PDF/A-4 specification.
+The Version key with value does not match the pattern 2.n, where 'n' is a single digit number between 0 and 9.
 
 * Object type: `PDDocument`
 * Test condition: `Version == null || /^2\.[0-9]$/.test(Version)`
@@ -370,8 +370,8 @@ In earlier versions of the PDF format a PostScript operator "PS" was defined. As
 
 A content stream refers to resources not defined in an explicitly associated Resources dictionary
 
-* Object type: `PDResource`
-* Test condition: `isInherited == false`
+* Object type: `PDContentStream`
+* Test condition: `inheritedResourceNames == ''`
 * Specification: ISO 19005-4:2020
 * Levels: 4, 4E, 4F
 * Additional references:
@@ -388,7 +388,7 @@ A content stream refers to resources not defined in an explicitly associated Res
 A content stream's named resources not define by a resource dictionary, which shall enumerate the named resources needed by the operators in the content stream and the names by which they can be referred to.
 
 * Object type: `PDContentStream`
-* Test condition: `containsUndefinedResource == false`
+* Test condition: `undefinedResourceNames == ''`
 * Specification: ISO 19005-4:2020
 * Levels: 4, 4E, 4F
 * Additional references:
@@ -421,7 +421,7 @@ The embedded PDF/A Output Intent colour profile has invalid header
 
 OutputIntents array contains output intent dictionaries with non-matching destination output profiles
 
-A PDF document may conform to several PDF standard at the same time, such as PDF/X, PDF/E or PDF/UA. Each of these standards relies on the presence of the OutputIntent color profile and has to identify such profile via a standard-specific subtype entry (S key in the OutputIntent dictionary). For example, the value of this key is "GTS_PDFA1" for the PDF/A standards, and is "GTS_PDFX" for PDF/X standards.
+A PDF document may conform to several PDF standards at the same time, such as PDF/X, PDF/E or PDF/UA. Each of these standards relies on the presence of the OutputIntent color profile and has to identify such profile via a standard-specific subtype entry (S key in the OutputIntent dictionary). For example, the value of this key is "GTS_PDFA1" for the PDF/A standards, and is "GTS_PDFX" for PDF/X standards.
 
 The requirement for all output intent dictionaries to share the same output ICC profile minimizes risks that a wrong ICC output profile is used for rendering the PDF document.
 
@@ -493,7 +493,7 @@ This prohibition avoids unpredictable overprinting behaviour when overprint mode
 
 ### Error details
 
-An ICCBased colour space shall not be used where the profile is a CMYK destination profile and is identical to that in the current PDF/A OutputIntent or the current transparency blending colorspace.
+An ICCBased CMYK color space is identical to the current PDF/A OutputIntent color profile or the current transparency blending color space.
 
 * Object type: `PDICCBasedCMYK`
 * Test condition: `(ICCProfileIndirect == null || (ICCProfileIndirect != gOutputProfileIndirect && ICCProfileIndirect != currentTransparencyProfileIndirect)) && (ICCProfileMD5 == null || (ICCProfileMD5 != gOutputICCProfileMD5 && ICCProfileMD5 != currentTransparencyICCProfileMD5))`
@@ -508,7 +508,7 @@ An ICCBased colour space shall not be used where the profile is a CMYK destinati
 
 ### Error details
 
-DeviceRGB colour space is used without RGB output intent profile and without current transparency RGB blending space
+DeviceRGB colour space is used without RGB output intent profile and without current transparency blending space being Device-independent RGB.
 
 * Object type: `PDDeviceRGB`
 * Test condition: `(gPageOutputCS == null ? gDocumentOutputCS == 'RGB ' : gPageOutputCS == 'RGB ') || gTransparencyCS == 'RGB ' || gTransparencyCS == 'CalRGB'`
@@ -523,7 +523,7 @@ DeviceRGB colour space is used without RGB output intent profile and without cur
 
 ### Error details
 
-DeviceCMYK colour space is used without CMYK output intent profile and without current transparency CMYK blending space
+DeviceCMYK colour space is used without CMYK output intent profile and without current transparency blending space being Device-independent CMYK.
 
 * Object type: `PDDeviceCMYK`
 * Test condition: `(gPageOutputCS == null ? gDocumentOutputCS == 'CMYK' : gPageOutputCS == 'CMYK') || gTransparencyCS == 'CMYK'`
@@ -553,7 +553,7 @@ DeviceGray colour space is used without output intent profile
 
 ### Error details
 
-A colorant of the DeviceN color space is not defined in the Colorants dictionary
+A colorant of the DeviceN or NChannel color space is not defined in the Colorants dictionary
 
 * Object type: `PDDeviceN`
 * Test condition: `areColorantsPresent == true`
@@ -668,7 +668,7 @@ A Halftone dictionary contains the HalftoneName key
 
 ### Error details
 
-Invalid use of TransferFunction key in the Halftone dictionary
+Custom TransferFunction in a Halftone dictionary is not permitted for primary (CMYK) colorants
 
 * Object type: `PDHalftone`
 * Test condition: `colorantName == 'Default' || ((colorantName == null || colorantName == 'Cyan' || colorantName == 'Magenta' || colorantName == 'Yellow' || colorantName == 'Black') ? TransferFunction == null : TransferFunction != null)`
@@ -769,7 +769,7 @@ The JPEG2000 image contains more than one colour specification with the best col
 
 ### Error details
 
-Colour specification of the JPEG2000 image has specification method.
+Invalid JPEG2000 image: the value of the METH entry in its 'colr' box is different from 0x01, 0x02 or 0x03.
 
 * Object type: `JPEG2000`
 * Test condition: `hasColorSpace == true || colrMethod == 1 || colrMethod == 2 || colrMethod == 3`
@@ -799,7 +799,7 @@ JPEG2000 image uses enumerated colour space 19 (CIEJab), which is not allowed in
 
 ### Error details
 
-JPEG2000 image has invalid bit-depth parameters
+JPEG2000 image has different bit-depth parameters in 'bpcc' box, or bit depth is out of range
 
 * Object type: `JPEG2000`
 * Test condition: `bpccBoxPresent == false && (bitDepth >= 1 && bitDepth <= 38) `
@@ -1039,20 +1039,18 @@ Unsupported font file format of the embedded font
 
 ### Requirement
 
->*For any given composite (Type 0) font within a conforming file, the CIDSystemInfo entry in its CIDFont dictionary and its Encoding dictionary shall have the following relationship:*
->- *If the Encoding key in the Type 0 font dictionary has a value of Identity-H or Identity-V, then any values for the Registry, Ordering, and Supplement keys may be used in the CIDSystemInfo dictionary of the CIDFont.*
->- *Otherwise the corresponding values of the Registry and Ordering keys in both CIDSystemInfo dictionaries shall be identical, and the value of the Supplement key in the CIDSystemInfo dictionary of the CIDFont shall be greater than or equal to the value of the Supplement key in the CIDSystemInfo dictionary of the CMap.*
+>*For any given composite (Type 0) font within a conforming file, the CIDSystemInfo entry in its CIDFont dictionary and its Encoding dictionary shall have the following relationship: - If the Encoding key in the Type 0 font dictionary has a value of Identity-H or Identity-V, then any values for the Registry, Ordering, and Supplement keys may be used in the CIDSystemInfo dictionary of the CIDFont. - Otherwise the corresponding values of the Registry and Ordering keys in both CIDSystemInfo dictionaries shall be identical, and the value of the Supplement key in the CIDSystemInfo dictionary of the CIDFont shall be less than or equal to the value of the Supplement key in the CIDSystemInfo dictionary of the CMap.*
 
 ### Error details
 
 CIDSystemInfo entries the CIDFont and CMap dictionaries of a Type 0 font are not compatible
 
-CIDFont and CMap dictionaries contain a CIDSystemInfo entry specifying the character collection assumed by the CIDFont or by each CIDFont associated with the CMap -- that is, the interpretation of the CID numbers used by the CIDFont. A character collection is uniquely identified by the Registry, Ordering, and Supplement entries in the CIDSystemInfo dictionary. Character collections whose Registry and Ordering values are the same are compatible.
+CIDFont and CMap dictionaries contain a CIDSystemInfo entry specifying the character collection assumed by the CIDFont or by each CIDFont associated with the CMap - that is, the interpretation of the CID numbers used by the CIDFont. A character collection is uniquely identified by the Registry, Ordering, and Supplement entries in the CIDSystemInfo dictionary. Character collections whose Registry and Ordering values are the same are compatible.
 
-PDF/A-4 standard requires that the Registry and Ordering strings of the CIDSystemInfo dictionaries for that font shall be identical and the value of the Supplement key in the CIDSystemInfo dictionary of the CIDFont shall be greater than or equal to the Supplement key in the CIDSystemInfo dictionary of the CMap, unless the value of the CMap dictionary UserCMap key is "Identity-H" or "Identity-V".
+PDF/A-4 standard requires that the Registry and Ordering strings of the CIDSystemInfo dictionaries for that font shall be identical and the value of the Supplement key in the CIDSystemInfo dictionary of the CIDFont shall be less than or equal to the Supplement key in the CIDSystemInfo dictionary of the CMap, unless the value of the CMap dictionary UserCMap key is "Identity-H" or "Identity-V".
 
 * Object type: `PDType0Font`
-* Test condition: `cmapName == "Identity-H" || cmapName == "Identity-V" || (areRegistryOrderingCompatible == true && isSupplementCompatible == true)`
+* Test condition: `cmapName == "Identity-H" || cmapName == "Identity-V" || (CIDFontOrdering != null && CIDFontOrdering == CMapOrdering && CIDFontRegistry != null && CIDFontRegistry == CMapRegistry && CIDFontSupplement != null && CMapSupplement != null && CIDFontSupplement <= CMapSupplement)`
 * Specification: ISO 19005-4:2020
 * Levels: 4, 4E, 4F
 
@@ -1185,7 +1183,7 @@ Glyph width information in the embedded font program is not consistent with the 
 This requirement is necessary to ensure predictable font rendering, regardless of whether a given reader uses the metrics in the Widths entry or those in the font program.
 
 * Object type: `Glyph`
-* Test condition: `renderingMode == 3 || isWidthConsistent == null || isWidthConsistent == true`
+* Test condition: `renderingMode == 3 || widthFromFontProgram == null || widthFromDictionary == null || Math.abs(widthFromFontProgram - widthFromDictionary) <= 1`
 * Specification: ISO 19005-4:2020
 * Levels: 4, 4E, 4F
 
@@ -1212,10 +1210,10 @@ The embedded font program for a non-symbolic TrueType font does not contain cont
 
 ### Error details
 
-A non-symbolic TrueType font has encoding different from MacRomanEncoding or WinAnsiEncoding, or the glyphs in the Differences array can not be mapped to the embedded font glyphs via the Adobe Glyph List
+A non-symbolic TrueType font encoding does not define a correct mapping to the Adobe Glyph List
 
 * Object type: `PDTrueTypeFont`
-* Test condition: `isSymbolic == true || (Encoding == "MacRomanEncoding" || Encoding == "WinAnsiEncoding") || (containsDifferences == true && differencesAreUnicodeCompliant == true)`
+* Test condition: `isSymbolic == true || ((Encoding == "MacRomanEncoding" || Encoding == "WinAnsiEncoding") && (containsDifferences == false || differencesAreUnicodeCompliant == true))`
 * Specification: ISO 19005-4:2020
 * Levels: 4, 4E, 4F
 
@@ -1259,7 +1257,7 @@ The embedded font program for a symbolic TrueType font does not contain Microsof
 
 ### Error details
 
-The glyph has an invalid Unicode value
+The glyph has an invalid Unicode value, which is either 0, or is equal to U+FEFF or U+FFFE.
 
 The font dictionary of all fonts, regardless of their rendering mode usage, shall include a ToUnicode entry whose value is a CMap stream object that maps character codes for at least all referenced glyphs to Unicode values, as described in ISO 32000-2:2020, 9.10.3, unless the font meets at least one of the following four conditions:
 - fonts that use the predefined encodings MacRomanEncoding, MacExpertEncoding or WinAnsiEncoding;
@@ -1282,7 +1280,7 @@ This requirement ensures that the values in the ToUnicode CMap will be useful va
 
 ### Error details
 
-The ActualText entry contains any PUA values.
+The ActualText entry contains a Private Unicoide Area value.
 
 * Object type: `CosActualText`
 * Test condition: `containsPUA == false`
@@ -1316,9 +1314,7 @@ Unknown or not permitted annotation type.
 
 An annotation associates an object such as a note, sound, or movie with a location on a page of a PDF document, or provides a means of interacting with the user via the mouse and keyboard. PDF includes a wide variety of standard annotation types, described in detail in ISO 32000-2:2020, 12.5.6, "Annotation Types."
 
-Support for multimedia content is outside the scope of PDF/A-4, and, thus, annotations of type "Sound", "Movie" and "Screen" are not permitted.
-
-Annotations of type "FileAttachment" are permitted only for PDF/A-4f flavor. Annotations of type "3D" and "RichMedia" are permitted for PDF/A-4e to allow embedding of 3D models.
+Support for multimedia content is outside the scope of PDF/A-4, and, thus, annotations of type "Sound" and "Movie" are not permitted.
 
 * PDF/A-4 validation:
   * Object type: `PDAnnot`
@@ -1367,7 +1363,7 @@ A dictionary of a non-Popup annotation does not contain F key
 
 ### Error details
 
-One of the annotation flags Hidden, Invisible, ToggleNoView, or NoView is set to 1, or the Print flag is set to 0
+Annotation flags are set the annotation to be hidden/invisible or non-printable
 
 The value of the annotation dictionary's F entry is an unsigned 32-bit integer containing flags specifying various characteristics of the annotation. Bit positions within the flag word are numbered from 1 (low-order) to 32 (high-order).
 
@@ -1497,7 +1493,7 @@ A document's Catalog contains NeedsRendering flag set to true
 
 ### Requirement
 
->*The Launch, Sound, Movie, ResetForm, ImportData, Hide, Rendition and Trans actions shall not be permitted. Additionally, the obsoleted set-state and no-op actions, that were defined in earlier PDF specifications, shall not be permitted. The SetOCGState, GoTo3DView and JavaScript actions shall only be permitted in a PDF/A-4e compliant file as described in Annex B.*
+>*The Launch, Sound, Movie, ResetForm, ImportData, Hide, Rendition and Trans actions shall not be permitted. Additionally, the obsoleted set-state and no-op actions, that were defined in earlier PDF specifications, shall not be permitted. The SetOCGState and GoTo3DView actions shall only be permitted in a PDF/A-4e compliant file as described in Annex B.*
 
 ### Error details
 
@@ -1548,10 +1544,10 @@ In response to each of the four allowed named actions, conforming interactive re
 
 ### Error details
 
-A document catalog dictionary include an AA entry and its value (which is an additional-actions dictionary) contains key not from the following list: E, X, D, U, Fo, and Bl
+A document catalog dictionary include an AA entry and its value (which is an additional-actions dictionary) contains key(s) not from the following list: E, X, D, U, Fo, and Bl
 
 * Object type: `PDAdditionalActions`
-* Test condition: `containsOtherActions == false`
+* Test condition: `parentType == 'WidgetAnnot' || parentType == 'FormField' || entries.split('&').filter(elem => elem != 'E' && elem != 'X' && elem != 'D' && elem != 'U' && elem != 'Fo' && elem != 'Bl').length == 0 || entries == ''`
 * Specification: ISO 19005-4:2020
 * Levels: 4, 4E, 4F
 
@@ -1768,7 +1764,7 @@ The MIME type information (Subtype entry) of an embedded file is missing or inva
 
 ### Error details
 
-The file specification dictionary for an embedded file does not contain either F or EF key
+The file specification dictionary for an embedded file does not contain either F or UF key
 
 * Object type: `CosFileSpecification`
 * Test condition: `containsEF == false || (F != null && UF != null)`
@@ -1865,7 +1861,7 @@ Optional content configuration dictionary has duplicated name
 Not all optional content groups are present in the Order entry of the optional content configuration dictionary
 
 * Object type: `PDOCConfig`
-* Test condition: `doesOrderContainAllOCGs == true`
+* Test condition: `OCGsNotContainedInOrder == null`
 * Specification: ISO 19005-4:2020
 * Levels: 4, 4E, 4F
 

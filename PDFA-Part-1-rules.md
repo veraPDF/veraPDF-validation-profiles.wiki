@@ -7,7 +7,7 @@
 
 ### Error details
 
-File header does not start at byte offset 0 or does not correctly identify the version of the PDF document.
+File header starts at non-zero offset or does not match the pattern %PDF-n.m.
 
 * Object type: `CosDocument`
 * Test condition: `headerOffset == 0 && /%PDF-\d\.\d/.test(header)`
@@ -24,7 +24,7 @@ File header does not start at byte offset 0 or does not correctly identify the v
 
 ### Error details
 
-Binary comment in the file header is missing or does not conform to Rule 6.1.2-2. 
+Binary comment in the file header is missing or does not start with 4 bytes with byte values above 127.
 
 The presence of encoded character byte values greater than decimal 127 near the beginning of a file is used by various software tools and protocols to classify the file as containing 8-bit binary data that should be preserved during processing.
 
@@ -48,7 +48,7 @@ Processing systems and documents may contain references to PDF files. Simply sto
 External file references can be made more reliable by including a file identifier in the file itself and using it in addition to the normal platform-based file designation. File identifiers are defined by the optional ID entry in a PDF file’s trailer dictionary. The value of this entry is an array of two strings. The first string is a permanent identifier based on the contents of the file at the time it was originally created, and does not change when the file is incrementally updated. The second string is a changing identifier based on the file's contents at the time it was last updated. When a file is first written, both identifiers are set to the same value. If both identifiers match when a file reference is resolved, it is very likely that the correct file has been found; if only the first identifier matches, then a different version of the correct file has been found.
 
 * Object type: `CosDocument`
-* Test condition: `(isLinearized == true && firstPageID != null) || ((isLinearized != true) && lastID != null)`
+* Test condition: `(isLinearized == true) ? (firstPageID != null) : (lastID != null)`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references:
@@ -119,7 +119,7 @@ As a result of this optimization, the ID of the linearized PDF can be fount in t
 
 ### Error details
 
-Spacings of a subsection header in the cross reference table do not conform to Rule 6.1.4-1.
+Extra or missing spacings around in a subsection header of the cross reference table.
 
 The cross-reference table contains information that permits random access to indirect objects within the file, so that the entire file need not be read to locate any particular object. The table contains a one-line entry for each indirect object, specifying the location of that object within the body of the file.
 
@@ -138,7 +138,7 @@ The cross-reference table is the only part of a PDF file with a fixed format; th
 
 ### Error details
 
-Spacings after the "xref" keyword in the cross reference table do not conform to Rule 6.1.4-2. 
+Extra spacings or missing EOL characters after the 'xref' keyword in the cross reference table.
 
 As mentioned in Rule 6.1.4-1, any variations in cross reference table format may result in incorrect parsing of the cross-reference table and, thus, errors in reading the PDF document.
 
@@ -207,7 +207,7 @@ Actual length of the stream does not match the value of the Length key in the St
 Every stream dictionary has a Length entry that indicates how many bytes of the PDF file are used for the stream's data. (If the stream has a filter, Length is the number of bytes of encoded data.) In addition, most filters are defined so that the data is self-limiting; that is, they use an encoding scheme in which an explicit end-of-data (EOD) marker delimits the extent of the data. Finally, streams are used to represent many objects from whose attributes a length can be inferred. All of these constraints must be consistent.
 
 * Object type: `CosStream`
-* Test condition: `isLengthCorrect`
+* Test condition: `Length == realLength`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 
@@ -219,7 +219,7 @@ Every stream dictionary has a Length entry that indicates how many bytes of the 
 
 ### Error details
 
-Spacings of keywords "stream" and "endstream" do not conform to Rule 6.1.7-2.
+Extra spacings or missing EOL characters around keywords 'stream' and 'endstream'.
 
 These requirements remove potential ambiguity regarding the ending of stream content.
 
@@ -255,7 +255,7 @@ These keys are used to point to document content external to the file. The expli
 
 ### Error details
 
-Spacings of object number and generation number or keywords "obj" and "endobj" do not conform to Rule 6.1.8-1.
+Extra spacings or missing EOL characters around indirect object/generation number or keywords 'obj' and 'endobj'.
 
 The definition of an indirect object in a PDF file consists of its object number and generation number, followed by the value of the object itself bracketed between the keywords "obj" and "endobj". The requirements of this rule guarantee that the definition of an indirect object can be parsed unambiguously. 
 
@@ -563,7 +563,7 @@ It is generally accepted in practice that PDF/A-1 documents may use any ICC colo
 
 File's OutputIntents array contains several output intent dictionaries with non-matching destination output profiles.
 
-A PDF document may conform to several PDF standard at the same time, such as PDF/X, PDF/E or PDF/UA. Each of these standards relies on the presence of the OutputIntent color profile and has to identify such profile via a standard-specific subtype entry (S key in the OutputIntent dictionary). For example, the value of this key is "GTS_PDFA1" for the PDF/A standards, and is "GTS_PDFX" for PDF/X standards. 
+A PDF document may conform to several PDF standards at the same time, such as PDF/X, PDF/E or PDF/UA. Each of these standards relies on the presence of the OutputIntent color profile and has to identify such profile via a standard-specific subtype entry (S key in the OutputIntent dictionary). For example, the value of this key is "GTS_PDFA1" for the PDF/A standards, and is "GTS_PDFX" for PDF/X standards. 
 
 The requirement for all output intent dictionaries to share the same output ICC profile minimizes risks that a wrong ICC output profile is used for rendering the PDF document.
 
@@ -1073,12 +1073,12 @@ Unsupported font file format of the embedded font.
 
 Registry and Ordering entries in the CIDFont and CMap dictionaries of a Type 0 font are not compatible.
 
-CIDFont and CMap dictionaries contain a CIDSystemInfo entry specifying the character collection assumed by the CIDFont or by each CIDFont associated with the CMap -- that is, the interpretation of the CID numbers used by the CIDFont. A character collection is uniquely identified by the Registry, Ordering, and Supplement entries in the CIDSystemInfo dictionary. Character collections whose Registry and Ordering values are the same are compatible.
+CIDFont and CMap dictionaries contain a CIDSystemInfo entry specifying the character collection assumed by the CIDFont or by each CIDFont associated with the CMap - that is, the interpretation of the CID numbers used by the CIDFont. A character collection is uniquely identified by the Registry, Ordering, and Supplement entries in the CIDSystemInfo dictionary. Character collections whose Registry and Ordering values are the same are compatible.
 
 PDF/A-1 standard requires that the Registry and Ordering strings of the CIDSystemInfo dictionaries for that font shall be identical, unless the value of the CMap dictionary UserCMap key is "Identity-H" or "Identity-V".
 
 * Object type: `PDType0Font`
-* Test condition: `cmapName == "Identity-H" || cmapName == "Identity-V" || areRegistryOrderingCompatible == true`
+* Test condition: `cmapName == "Identity-H" || cmapName == "Identity-V" || (CIDFontOrdering != null && CIDFontOrdering == CMapOrdering && CIDFontRegistry != null && CIDFontRegistry == CMapRegistry)`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
@@ -1134,8 +1134,7 @@ The "Identity−H" and "Identity−V" CMaps are two predefined CMap names that c
 
 ### Requirement
 
->*For those CMaps that are embedded, the integer value of the WMode entry in the CMap dictionary shall be identical to 
-the WMode value in the embedded CMap stream.*
+>*For those CMaps that are embedded, the integer value of the WMode entry in the CMap dictionary shall be identical to the WMode value in the embedded CMap stream.*
 
 ### Error details
 
@@ -1217,7 +1216,7 @@ Font subsets are acceptable by PDF/A as long as the embedded font programs provi
 
 ### Error details
 
-A CID Font subset does not define CIDSet entry in its Descriptor dictionary.
+A CIDSet entry in the Font descriptor is missing or does not correctly identify all glyphs present in the embedded font subset and used for rendering.
 
 The CIDSet stream data is organized as a table of bits indexed by CID. The bits should be stored in bytes with the high-order bit first. Each bit corresponds to a CID. The first bit of the first byte corresponds to CID 0, the next bit to CID 1, and so on.
 
@@ -1244,7 +1243,7 @@ Glyph width information in the embedded font program is not consistent with the 
 This requirement is necessary to ensure predictable font rendering, regardless of whether a given reader uses the metrics in the Widths entry or those in the font program.
 
 * Object type: `Glyph`
-* Test condition: `renderingMode == 3 || isWidthConsistent == null || isWidthConsistent == true`
+* Test condition: `renderingMode == 3 || widthFromFontProgram == null || widthFromDictionary == null || Math.abs(widthFromFontProgram - widthFromDictionary) <= 1`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
@@ -1258,7 +1257,7 @@ This requirement is necessary to ensure predictable font rendering, regardless o
 
 ### Error details
 
-A non-symbolic TrueType font has an encoding different from MacRomanEncoding or WinAnsiEncoding.
+A non-symbolic TrueType font encoding does not define a correct mapping to the Adobe Glyph List.
 
 Because some aspects of TrueType glyph selection are dependent on the viewer implementation or the operating system, PDF files that use TrueType fonts should follow certain guidelines to ensure predictable behavior across all viewer applications.
 
@@ -1267,7 +1266,7 @@ This requirement makes normative the suggested guidelines described in PDF 1.4 R
 A Font is called non-symbolic, if its character set is the Adobe standard Latin character set (or a subset of it) and it uses the standard names for those characters. The characters in this character set are given in PDF 1.4 Reference, Section D.1, "Latin Character Set and Encodings."
 
 * Object type: `PDTrueTypeFont`
-* Test condition: `isSymbolic == true || (Encoding == "MacRomanEncoding" || Encoding == "WinAnsiEncoding")`
+* Test condition: `isSymbolic == true || ((Encoding == "MacRomanEncoding" || Encoding == "WinAnsiEncoding") && containsDifferences == false)`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
@@ -1526,7 +1525,7 @@ The CA key specifies the constant opacity value to be used in painting the annot
 
 ### Error details
 
-Annotation flags are either missing or have forbidden values.
+Annotation flags are either missing or set the annotation to be hidden/invisible or non-printable.
 
 The value of the annotation dictionary's F entry is an unsigned 32-bit integer containing flags specifying various characteristics of the annotation. Bit positions within the flag word are numbered from 1 (low-order) to 32 (high-order).
 
@@ -1818,7 +1817,7 @@ An extension schema is any XMP schema that is not defined in the XMP Specificati
 
 ### Error details
 
-Invalid syntax of the extension schema container.
+Invalid type or prefix of the extension schema container.
 
 Extension schema container stores a sequence of extension schemas defined in the XMP package.
 
@@ -2013,7 +2012,7 @@ A property of the PDF/A Identification Schema has an invalid namespace prefix.
 
 ### Error details
 
-Marked entry of the MarkInfo dictionary is not present in the document catalog or is set to false.
+MarkInfo dictionary is not present in the document catalog, or Marked entry is set to false or is not present in the MarkInfo dictionary.
 
 This setting indicates that the file conforms to the Tagged PDF conventions.
 
@@ -2051,10 +2050,10 @@ The logical structure of a document is described by a hierarchy of objects calle
 
 ### Error details
 
-Non-standard structure type is not mapped to a standard type.
+Non-standard structure type is not mapped to a standard type, or a circular mapping for this structure type is detected.
 
-* Object type: `PDStructElem`
-* Test condition: `standardType != null`
+* Object type: `SENonStandard`
+* Test condition: `false`
 * Specification: ISO 19005-1:2005
 * Levels: A
 * Additional references: 
