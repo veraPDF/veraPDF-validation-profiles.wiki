@@ -984,7 +984,7 @@ These fonts, or their font metrics and suitable substitution fonts, are guarante
 
 A non-standard simple font dictionary has missing or invalid LastChar entry
 
-See also Rule 6.2.10.2-4.
+See also [rule 6.2.10.2-4](#rule-62102-4).
 
 * Object type: `PDSimpleFont`
 * Test condition: `isStandard == true || LastChar != null`
@@ -1006,7 +1006,7 @@ See also Rule 6.2.10.2-4.
 
 Widths array is missing or has invalid size
 
-See also Rule 6.2.10.2-4.
+See also [rule 6.2.10.2-4](#rule-62102-4).
 
 * Object type: `PDSimpleFont`
 * Test condition: `isStandard == true || (Widths_size != null && Widths_size == LastChar - FirstChar + 1)`
@@ -1406,11 +1406,11 @@ An annotation does not contain an appearance dictionary
 
 ### Requirement
 
->*For all annotation dictionaries containing an AP key, the appearance dictionary that it defines as its value shall contain only the N key. If an annotation dictionary's Subtype key has a value of Widget and its FT key has a value of Btn, the value of the N key shall be an appearance subdictionary, otherwise the value of the N key shall be an appearance stream.*
+>*For all annotation dictionaries containing an AP key, the appearance dictionary that it defines as its value shall contain only the N key.*
 
 ### Error details
 
-Annotation's appearance dictionary contains entries other than N or the N entry has an invalid type
+Annotation's appearance dictionary contains entries other than N
 
 An annotation can define as many as three separate appearances. The normal appearance (N key in the appearance dictionary) is used when the annotation is not interacting with the user. This is also the appearance that is used for printing the annotation. The rollover appearance (R key) is used when the user moves the cursor into the annotation's active area without pressing the mouse button. The down appearance (R key) is used when the mouse button is pressed or held down within the annotation's active area.
 
@@ -1421,7 +1421,41 @@ In accordance with the ISO 32000-2:2020, 12.5.5, a Button form field needs to ha
 Even if a Button form field has only one state, it is still required to have an appearance subdictionary with a single key as its default (and only) state.
 
 * Object type: `PDAnnot`
-* Test condition: `AP == null || ( AP == "N" && ( ((Subtype != "Widget" || FT != "Btn") && N_type == "Stream") || (Subtype == "Widget" && FT == "Btn" && N_type == "Dict"  && appearance_size > 0) ) )`
+* Test condition: `AP == null || AP == "N"`
+* Specification: ISO 19005-4:2020
+* Levels: 4, 4E, 4F
+
+## Rule 6.3.3-3
+
+### Requirement
+
+>*If an annotation dictionary's Subtype key has a value of Widget and its FT key has a value of Btn, the value of the N key shall be an appearance subdictionary.*
+
+### Error details
+
+An annotation dictionary's Subtype key has a value of Widget and its FT key has a value of Btn, but the value of the N key different from of appearance subdictionary
+
+See also [rule 6.3.3-2](#rule-633-2).
+
+* Object type: `PDAnnot`
+* Test condition: `AP != "N" || Subtype != "Widget" || FT != "Btn" || (N_type == "Dict" && appearance_size > 0)`
+* Specification: ISO 19005-4:2020
+* Levels: 4, 4E, 4F
+
+## Rule 6.3.3-4
+
+### Requirement
+
+>*If an annotation dictionary's Subtype key has value other than Widget, or if FT key associated with Widget annotation has value other than Btn, the value of the N key shall be an appearance stream.*
+
+### Error details
+
+An annotation dictionary's Subtype key has a value other than Widget or/and its FT key different from Btn, but the value of the N key is not an appearance stream
+
+See also [rule 6.3.3-2](#rule-633-2).
+
+* Object type: `PDAnnot`
+* Test condition: `AP != "N" || (Subtype == "Widget" && FT == "Btn") || N_type == "Stream"`
 * Specification: ISO 19005-4:2020
 * Levels: 4, 4E, 4F
 
@@ -1713,14 +1747,14 @@ A PDF/A-4f conforming file does not specify the value of pdfaid:conformance as F
 
 ### Requirement
 
->*The PDF/A Identification schema defined in Table 2 uses the namespace URI "http://www.aiim.org/pdfa/ns/id/". The required schema namespace prefix is pdfaid. It contains the following properties: pdfaid:part (Open Choice of Integer), pdfaid:rev (Open Choice of Integer).*
+>*Property part of the PDF/A Identification Schema shall have namespace prefix pdfaid*
 
 ### Error details
 
-A property of the PDF/A Identification Schema has an invalid namespace prefix
+Property part of the PDF/A Identification Schema has an invalid namespace prefix
 
 * Object type: `PDFAIdentification`
-* Test condition: `partPrefix == "pdfaid" && revPrefix == "pdfaid"`
+* Test condition: `partPrefix == null || partPrefix == "pdfaid"`
 * Specification: ISO 19005-4:2020
 * Levels: 4, 4E, 4F
 
@@ -1736,6 +1770,21 @@ The value of pdfaid:rev not the four digit year.
 
 * Object type: `PDFAIdentification`
 * Test condition: `/^\d{4}$/.test(rev)`
+* Specification: ISO 19005-4:2020
+* Levels: 4, 4E, 4F
+
+## Rule 6.7.3-6
+
+### Requirement
+
+>*Property rev of the PDF/A Identification Schema shall have namespace prefix pdfaid*
+
+### Error details
+
+Property rev of the PDF/A Identification Schema has an invalid namespace prefix
+
+* Object type: `PDFAIdentification`
+* Test condition: `revPrefix == null || revPrefix == "pdfaid"`
 * Specification: ISO 19005-4:2020
 * Levels: 4, 4E, 4F
 
@@ -1828,10 +1877,10 @@ A PDF/A-4f conforming file does not contain an EmbeddedFiles key in the name dic
 
 ### Error details
 
-Missing or empty Name entry of the optional content configuration dictionary
+Missing Name entry of the optional content configuration dictionary
 
 * Object type: `PDOCConfig`
-* Test condition: `Name != null && Name.length() > 0`
+* Test condition: `Name != null`
 * Specification: ISO 19005-4:2020
 * Levels: 4, 4E, 4F
 

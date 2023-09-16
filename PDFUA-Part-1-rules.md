@@ -93,10 +93,10 @@ Suspects entry has a value of true
 
 ### Error details
 
-Non-standard structure type is not mapped to a standard type, or a circular mapping for this structure type is detected
+Non-standard structure type is not mapped to a standard type
 
 * Object type: `SENonStandard`
-* Test condition: `false`
+* Test condition: `circularMappingExist == true`
 * Specification: ISO 14289-1:2014
 * Additional references:
   * ISO 32000-1:2008, 14.8.4
@@ -175,6 +175,24 @@ ViewerPreferences dictionary is not present in the document Catalog, or DisplayD
 * Test condition: `DisplayDocTitle == true`
 * Specification: ISO 14289-1:2014
 
+## Rule 7.1-11
+
+### Requirement
+
+>*The logical structure of the conforming file shall be described by a structure hierarchy rooted in the StructTreeRoot entry of the document's Catalog dictionary, as described in ISO 32000-1:2008, 14.7.*
+
+### Error details
+
+StructTreeRoot entry is not present in the document catalog
+
+The logical structure of a document is described by a hierarchy of objects called the structure hierarchy or structure tree. At the root of the hierarchy is a dictionary object called the structure tree root, located via the StructTreeRoot entry in the document catalog.
+
+* Object type: `PDDocument`
+* Test condition: `StructTreeRoot_size == 1`
+* Specifications: ISO 14289-1:2014
+* Additional references:
+  * ISO 32000-1:2008, 14.7
+
 ## Rule 7.2-2
 
 ### Requirement
@@ -193,14 +211,14 @@ Natural language in the Outline entries cannot be determined
 
 ### Requirement
 
->*Table element may contain a Caption element as its first or last kid and Table element may contain only TR, THead, TBody, TFoot and Caption elements*
+>*Table element may contain only TR, THead, TBody, TFoot and Caption elements*
 
 ### Error details
 
-Table element contains more than one Caption element or Table element contains a Caption element not as its first or last kid or Table element contains not a TR, THead, TBody, TFoot or Caption elements
+Table element contains element(s) different from TR, THead, TBode, TFoot or Caption
 
 * Object type: `SETable`
-* Test condition: `/^(Caption&)?(TR|THead|TBody|TFoot)(&(TR|THead|TBody|TFoot))*$/.test(kidsStandardTypes) || /^(TR|THead|TBody|TFoot)(&(TR|THead|TBody|TFoot))*(&Caption)?$/.test(kidsStandardTypes) || kidsStandardTypes == 'Caption' || kidsStandardTypes == ''`
+* Test condition: `kidsStandardTypes.split('&').filter(elem => elem != 'TR' && elem != 'THead' && elem != 'TBody' && elem != 'TFoot' && elem != 'Caption').length == 0 || kidsStandardTypes == ''`
 * Specification: ISO 14289-1:2014
 * Additional references:
   * ISO 32000-1, 14.8.4.3.4
@@ -209,7 +227,7 @@ Table element contains more than one Caption element or Table element contains a
 
 ### Requirement
 
->*TR element should contained in Table, THead, TBody or TFoot element*
+>*TR element should be contained in Table, THead, TBody or TFoot element*
 
 ### Error details
 
@@ -225,7 +243,7 @@ TR element not contained in Table, THead, TBody and TFoot element
 
 ### Requirement
 
->*THead element should contained in Table element*
+>*THead element should be contained in Table element*
 
 ### Error details
 
@@ -241,7 +259,7 @@ THead element not contained in Table element
 
 ### Requirement
 
->*TBody element should contained in Table element*
+>*TBody element should be contained in Table element*
 
 ### Error details
 
@@ -257,7 +275,7 @@ TBody element not contained in Table element
 
 ### Requirement
 
->*TFoot element should contained in Table element*
+>*TFoot element should be contained in Table element*
 
 ### Error details
 
@@ -273,7 +291,7 @@ TFoot element not contained in Table element
 
 ### Requirement
 
->*TH element should contained in TR element*
+>*TH element should be contained in TR element*
 
 ### Error details
 
@@ -289,7 +307,7 @@ TH element not contained in TR element
 
 ### Requirement
 
->*TD element should contained in TR element*
+>*TD element should be contained in TR element*
 
 ### Error details
 
@@ -385,14 +403,30 @@ Table element contains THead kid, but not contains TBody kids
 
 ### Requirement
 
->*Tables shall be regular, that is have the same number of cells in each row after accounting for rowspan and colspan attributes.*
+>*Table cell shall not have intersection with other cells*
 
 ### Error details
 
-Irregular table found
+Table cell has intersection with other cells
+
+* Object type: `SETableCell`
+* Test condition: `hasIntersection != true`
+* Specification: ISO 14289-1:2014
+* Additional references:
+  * ISO 32000-1, 14.8.4.3.4
+
+## Rule 7.2-16
+
+### Requirement
+
+>*Table element may contain a Caption element as its first or last kid*
+
+### Error details
+
+Table element contains Caption child not as its first or last one
 
 * Object type: `SETable`
-* Test condition: `isRegular == true`
+* Test condition: `kidsStandardTypes.indexOf('&Caption&') < 0`
 * Specification: ISO 14289-1:2014
 * Additional references:
   * ISO 32000-1, 14.8.4.3.4
@@ -401,7 +435,7 @@ Irregular table found
 
 ### Requirement
 
->*LI element should contained in L element*
+>*LI element should be contained in L element*
 
 ### Error details
 
@@ -417,7 +451,7 @@ LI element not contained in L element
 
 ### Requirement
 
->*LBody element should contained in LI element*
+>*LBody element should be contained in LI element*
 
 ### Error details
 
@@ -433,14 +467,14 @@ LBody element not contained in LI element
 
 ### Requirement
 
->*L element may contain a Caption element as its first kid and L element may contain only L, LI and Caption elements*
+>*L element may contain only L, LI and Caption elements*
 
 ### Error details
 
-L element contains more than one Caption element or L element contains a Caption element not as its first kid or L element contains not a L, LI or Caption elements
+L element contains element(s) different from L, LI or Caption
 
 * Object type: `SEL`
-* Test condition: `/^(Caption&)?(L|LI)(&(L|LI))*$/.test(kidsStandardTypes) || kidsStandardTypes == '' || kidsStandardTypes == 'Caption'`
+* Test condition: `kidsStandardTypes.split('&').filter(elem => elem != 'L' && elem != 'LI' && elem != 'Caption').length == 0 || kidsStandardTypes == ''`
 * Specification: ISO 14289-1:2014
 * Additional references:
   * ISO 32000-1, 14.8.4.3.3
@@ -535,7 +569,7 @@ Natural language in the TU key for form fields cannot be determined
 
 ### Requirement
 
->*TOCI element should contained in TOC element*
+>*TOCI element should be contained in TOC element*
 
 ### Error details
 
@@ -551,14 +585,30 @@ TOCI element not contained in TOC element
 
 ### Requirement
 
->*TOC element may contain a Caption element as its first kid and TOC element may contain only TOC, TOCI and Caption elements*
+>*TOC element may contain only TOC, TOCI and Caption elements*
 
 ### Error details
 
-TOC element contains more than one Caption element or TOC element contains a Caption element not as its first kid or TOC element contains not a TOC, TOCI or Caption elements
+TOC element contains element(s) different from TOC, TOCI or Caption
 
 * Object type: `SETOC`
-* Test condition: `/^(Caption&)?(TOC|TOCI)(&(TOC|TOCI))*$/.test(kidsStandardTypes) || kidsStandardTypes == 'Caption' || kidsStandardTypes == ''`
+* Test condition: `kidsStandardTypes.split('&').filter(elem => elem != 'TOC' && elem != 'TOCI' && elem != 'Caption').length == 0 || kidsStandardTypes == ''`
+* Specification: ISO 14289-1:2014
+* Additional references:
+  * ISO 32000-1, 14.8.4.2
+
+## Rule 7.2-28
+
+### Requirement
+
+>*TOC element may contain a Caption element only as its first kid*
+
+### Error details
+
+TOC element contains Caption child not as its first one
+
+* Object type: `SETOC`
+* Test condition: `kidsStandardTypes == '' || kidsStandardTypes.split('&').slice(1).findIndex(elem => elem == 'Caption') < 0`
 * Specification: ISO 14289-1:2014
 * Additional references:
   * ISO 32000-1, 14.8.4.2
@@ -698,6 +748,86 @@ TFoot element contains not a TR elements
 * Additional references:
   * ISO 32000-1, 14.8.4.3.4
 
+## Rule 7.2-39
+
+### Requirement
+
+>*Table element may contain only one Caption element*
+
+### Error details
+
+Table element contains several Caption elements instead of one
+
+* Object type: `SETable`
+* Test condition: `kidsStandardTypes.split('&').filter(elem => elem == 'Caption').length < 2`
+* Specification: ISO 14289-1:2014
+* Additional references:
+  * ISO 32000-1, 14.8.4.3.4
+
+## Rule 7.2-40
+
+### Requirement
+
+>*L element may contain a Caption element only as its first kid*
+
+### Error details
+
+L element contains Caption child not as its first one
+
+* Object type: `SEL`
+* Test condition: `kidsStandardTypes == '' || kidsStandardTypes.split('&').slice(1).findIndex(elem => elem == 'Caption') < 0`
+* Specification: ISO 14289-1:2014
+* Additional references:
+  * ISO 32000-1, 14.8.4.2
+
+## Rule 7.2-41
+
+### Requirement
+
+>*Table columns shall have the same number of rows (taking into account row spans)*
+
+### Error details
+
+Some table columns span different number of rows
+
+* Object type: `SETable`
+* Test condition: `numberOfColumnWithWrongRowSpan == null`
+* Specification: ISO 14289-1:2014
+* Additional references:
+  * ISO 32000-1, 14.8.4.3.4
+
+## Rule 7.2-42
+
+### Requirement
+
+>*Table rows shall have the same number of columns (taking into account column spans)*
+
+### Error details
+
+Some table rows span different number of columns
+
+* Object type: `SETable`
+* Test condition: `numberOfRowWithWrongColumnSpan == null || wrongColumnSpan != null`
+* Specification: ISO 14289-1:2014
+* Additional references:
+  * ISO 32000-1, 14.8.4.3.4
+
+## Rule 7.2-43
+
+### Requirement
+
+>*Table rows shall have the same number of columns (taking into account column spans)*
+
+### Error details
+
+Some table rows span different number of columns
+
+* Object type: `SETable`
+* Test condition: `numberOfRowWithWrongColumnSpan == null || wrongColumnSpan == null`
+* Specification: ISO 14289-1:2014
+* Additional references:
+  * ISO 32000-1, 14.8.4.3.4
+
 ## Rule 7.3-1
 
 ### Requirement
@@ -730,7 +860,7 @@ Figure structure element neither has an alternate description nor a replacement 
 
 ### Error details
 
-Does use numbered headings, but the first heading tag is not H1 or numbered heading levels in descending sequence are skipped
+A heading level is skipped in a descending sequence of header levels
 
 * Object type: `SEHn`
 * Test condition: `hasCorrectNestingLevel == true`
@@ -788,11 +918,29 @@ Document uses both H and H# tags
 
 ### Error details
 
-In a table not organized with Headers attributes and IDs, a TH cell does not contain a Scope attribute
+TD does not contain Headers attribute, and Headers for this table cell can not be determined via algorithm from ISO32000-2, 14.8.4.8.3.
 
-* Object type: `SETable`
-* Test condition: `useHeadersAndIdOrScope == true`
+* Object type: `SETD`
+* Test condition: `hasConnectedHeader != false || unknownHeaders != ''`
 * Specification: ISO 14289-1:2014
+* Additional references:
+  * ISO 32000-2, 14.8.4.8.3
+
+## Rule 7.5-2
+
+### Requirement
+
+>*If the table's structure is not determinable via Headers and IDs, then structure elements of type TH shall have a Scope attribute*
+
+### Error details
+
+TD references undefined Header(s), and Headers for this table cell can not be determined via algorithm from ISO32000-2, 14.8.4.8.3.
+
+* Object type: `SETD`
+* Test condition: `hasConnectedHeader != false || unknownHeaders == ''`
+* Specification: ISO 14289-1:2014
+* Additional references:
+  * ISO 32000-2, 14.8.4.8.3
 
 ## Rule 7.7-1
 

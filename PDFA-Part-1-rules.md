@@ -572,7 +572,7 @@ The requirement for all output intent dictionaries to share the same output ICC 
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 
-## Rule 6.2.3-1
+## Rule 6.2.3.2-1
 
 ### Requirement
 
@@ -594,7 +594,28 @@ ICC profiles can be used in PDF documents to identify the source color spaces. S
   * International Color Consortium, [ICC Specifications](http://color.org/icc_specs2.xalter)
   * Rule 6.2.2-1
 
-## Rule 6.2.3-2
+## Rule 6.2.3.2-2
+
+### Requirement
+
+>*All ICCBased colour spaces shall be embedded as ICC profile streams as described in PDF Reference 4.5. The number of color components in the color space described by the ICC profile data must match the number of components actually in the ICC profile. As of PDF 1.4, N must be 1, 3, or 4.*
+
+### Error details
+
+The N entry in the ICC profile dictionary is missing or does not match the number of components in the embedded ICC profile.
+
+PDF 1.4 References requires that the number of color components in the color space described by the ICC profile data must match the number of components actually in the ICC profile. As of PDF 1.4, N must be 1, 3, or 4.
+
+A conforming reader shall render ICCBased colour spaces as specified by the ICC specification, and shall not use the Alternate colour space specified in an ICC profile stream dictionary.
+
+* Object type: `ICCProfile`
+* Test condition: `N != null && ((N == 1 && colorSpace == "GRAY") || (N == 3 && (colorSpace == "RGB " || colorSpace == "Lab ")) || (N == 4 && colorSpace == "CMYK"))`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+* Additional references:
+  * PDF 1.4 Reference, 4.5.4, Table 4.16
+
+## Rule 6.2.3.3-1
 
 ### Requirement
 
@@ -613,7 +634,7 @@ When rendering colours specified in a device-dependent colour space a conforming
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 
-## Rule 6.2.3-3
+## Rule 6.2.3.3-2
 
 ### Requirement
 
@@ -633,7 +654,7 @@ When rendering colours specified in a device-dependent colour space a conforming
 * Levels: A, B
 
 
-## Rule 6.2.3-4
+## Rule 6.2.3.3-3
 
 ### Requirement
 
@@ -666,29 +687,6 @@ black = 1.0 – gray
 * Levels: A, B
 * Additional references:
   * PDF 1.4 Reference, 6.2.1, 6.2.2
-
-## Rule 6.2.3-5
-
-### Requirement
-
-
->*All ICCBased colour spaces shall be embedded as ICC profile streams as described in PDF Reference 4.5. The number of color components in the color space described by the ICC profile data must match the number of components actually in the ICC profile. As of PDF 1.4, N must be 1, 3, or 4.*
-
-### Error details
-
-The N entry in the ICC profile dictionary is missing or does not match the number of components in the embedded ICC profile.
-
-PDF 1.4 References requires that the number of color components in the color space described by the ICC profile data must match the number of components actually in the ICC profile. As of PDF 1.4, N must be 1, 3, or 4.
-
-A conforming reader shall render ICCBased colour spaces as specified by the ICC specification, and shall not use the Alternate colour space specified in an ICC profile stream dictionary.
-
-* Object type: `ICCProfile`
-* Test condition: `N != null && ((N == 1 && colorSpace == "GRAY") || (N == 3 && (colorSpace == "RGB " || colorSpace == "Lab ")) || (N == 4 && colorSpace == "CMYK"))`
-* Specification: ISO 19005-1:2005
-* Levels: A, B
-* Additional references: 
-  * PDF 1.4 Reference, 4.5.4, Table 4.16
-
 
 ## Rule 6.2.4-1
 
@@ -1011,7 +1009,7 @@ These fonts, or their font metrics and suitable substitution fonts, are guarante
 
 A non-standard simple font dictionary has missing or invalid LastChar entry.
 
-See also Rule 6.3.2-4.
+See also [rule 6.3.2-4](#rule-632-4).
 
 * Object type: `PDSimpleFont`
 * Test condition: `isStandard == true || LastChar != null`
@@ -1034,7 +1032,7 @@ See also Rule 6.3.2-4.
 
 Widths array is missing or has invalid size.
 
-See also Rule 6.3.2-4.
+See also [rule 6.3.2-4](#rule-632-4).
 
 * Object type: `PDSimpleFont`
 * Test condition: `isStandard == true || (Widths_size != null && Widths_size == LastChar - FirstChar + 1)`
@@ -1063,7 +1061,7 @@ Unsupported font file format of the embedded font.
   * PDF 1.4 Reference, 5.8 - Table 5.22,
   * Adobe Technical Note #5176, The Compact Font Format Specification
 
-## Rule 6.3.3-1
+## Rule 6.3.3.1-1
 
 ### Requirement
 
@@ -1085,7 +1083,7 @@ PDF/A-1 standard requires that the Registry and Ordering strings of the CIDSyste
   * PDF 1.4 Reference, 5.6.2,
   * ISO 19005-1:2005/Cor.2:2011, 6.3.3
 
-## Rule 6.3.3-2
+## Rule 6.3.3.2-1
 
 ### Requirement
 
@@ -1107,7 +1105,7 @@ If the TrueType font program is embedded, the Type 2 CIDFont dictionary must con
   * PDF 1.4 Reference, 5.6.3 - Table 5.13,
   * ISO 19005-1:2005/Cor.2:2011, 6.3.3
 
-## Rule 6.3.3-3
+## Rule 6.3.3.3-1
 
 ### Requirement
 
@@ -1130,7 +1128,7 @@ The "Identity−H" and "Identity−V" CMaps are two predefined CMap names that c
 * Additional references: 
   * PDF 1.4 Reference, 5.6.4
 
-## Rule 6.3.3-4
+## Rule 6.3.3.3-2
 
 ### Requirement
 
@@ -1220,7 +1218,7 @@ A CIDSet entry in the Font descriptor is missing or does not correctly identify 
 
 The CIDSet stream data is organized as a table of bits indexed by CID. The bits should be stored in bytes with the high-order bit first. Each bit corresponds to a CID. The first bit of the first byte corresponds to CID 0, the next bit to CID 1, and so on.
 
-See also Rule 6.3.5-2.
+See also [rule 6.3.5-2](#rule-635-2).
 
 * Object type: `PDCIDFont`
 * Test condition: `fontName.search(/[A-Z]{6}\+/) != 0 || (CIDSet_size == 1 && cidSetListsAllGlyphs == true)`
@@ -1554,7 +1552,7 @@ The restrictions on annotation flags prevent the use of annotations that are hid
 
 Annotation's color or interior color is used without specifying RGB-based destination output profile.
 
-These provisions ensure that the device colour spaces used in annotations by mechanisms other than an appearance stream are indirectly defined by means of the PDF/A-1 OutputIntent. See also Rule 6.2.3-2.
+These provisions ensure that the device colour spaces used in annotations by mechanisms other than an appearance stream are indirectly defined by means of the PDF/A-1 OutputIntent. See also [rule 6.2.3-2](#rule-623-2).
 
 * Object type: `PDAnnot`
 * Test condition: `(C_size == 0 && IC_size == 0) || gOutputCS == "RGB "`
@@ -1565,11 +1563,11 @@ These provisions ensure that the device colour spaces used in annotations by mec
 
 ### Requirement
 
->*For all annotation dictionaries containing an AP key, the appearance dictionary that it defines as its value shall contain only the N key. If an annotation dictionary's Subtype key has a value of Widget and its FT key has a value of Btn, the value of the N key shall be an appearance subdictionary; otherwise the value of the N key shall be an appearance stream.*
+>*For all annotation dictionaries containing an AP key, the appearance dictionary that it defines as its value shall contain only the N key.*
 
 ### Error details
 
-Annotation's appearance dictionary contains entries other than N or the N entry has an invalid type.
+Annotation's appearance dictionary contains entries other than N
 
 An annotation can define as many as three separate appearances. The normal appearance (N key in the appearance dictionary) is used when the annotation is not interacting with the user. This is also the appearance that is used for printing the annotation. The rollover appearance (R key) is used when the user moves the cursor into the annotation's active area without pressing the mouse button. The down appearance (R key) is used when the mouse button is pressed or held down within the annotation's active area.
 
@@ -1577,16 +1575,52 @@ In accordance with the PDF 1.4 Specification, 8.4.4, a Button form field needs t
 
 ### PDF Validation Technical Working Group notes
 
-Even if a Button form field has only one state, it is still required to have an appearance subdictionary with a single key as its default (and only) state. 
+Even if a Button form field has only one state, it is still required to have an appearance subdictionary with a single key as its default (and only) state.
 
 * Object type: `PDAnnot`
-* Test condition: `AP == null || ( AP == "N" && ( ((Subtype != "Widget" || FT != "Btn") && N_type == "Stream")
-			|| (Subtype == "Widget" && FT == "Btn" && N_type == "Dict" && appearance_size > 0) ) )`
-* Specification: ISO 19005-1:2005/Corr.2:2011
+* Test condition: `AP == null || AP == "N"`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+* Additional references:
+  * ISO19005-1/Cor.2:2011, 6.5.3
+
+## Rule 6.5.3-5
+
+### Requirement
+
+>*If an annotation dictionary's Subtype key has a value of Widget and its FT key has a value of Btn, the value of the N key shall be an appearance subdictionary.*
+
+### Error details
+
+An annotation dictionary's Subtype key has a value of Widget and its FT key has a value of Btn, but the value of the N key is different from appearance subdictionary
+
+See also [rule 6.5.3-4](#rule-653-4).
+
+* Object type: `PDAnnot`
+* Test condition: `AP != "N" || Subtype != "Widget" || FT != "Btn" || (N_type == "Dict" && appearance_size > 0)`
+* Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
   * ISO19005-1/Cor.2:2011, 6.5.3
-  * PDF 1.4 Reference, 8.4.4
+
+## Rule 6.5.3-6
+
+### Requirement
+
+>*If an annotation dictionary's Subtype key has value other than Widget, or if FT key associated with Widget annotation has value other than Btn, the value of the N key shall be an appearance stream.*
+
+### Error details
+
+An annotation dictionary's Subtype key has a value other than Widget or/and its FT key different from Btn, but the value of the N key is not an appearance stream
+
+See also [rule 6.5.3-4](#rule-653-4).
+
+* Object type: `PDAnnot`
+* Test condition: `AP != "N" || (Subtype == "Widget" && FT == "Btn") || N_type == "Stream"`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+* Additional references:
+  * ISO19005-1/Cor.2:2011, 6.5.3
 
 ## Rule 6.6.1-1
 
@@ -1741,19 +1775,138 @@ However, all other non-document Metadata streams may not conform to XMP or even 
 
 ### Requirement
 
->*If [a document information dictionary appears in a document], then all of its entries that have analogous properties in predefined XMP schemas … shall also be embedded in the file in XMP form with equivalent values.*
+>*The value of CreationDate entry from the document information dictionary, if present, and its analogous XMP property xmp:CreateDate shall be equivalent.*
 
 ### Error details
 
-Some of the document information dictionary entries that have analogous properties in predefined XMP schemas are not embedded, or do not have equivalent values, in XMP form.
+The value of CreationDate entry from the document Info dictionary and its matching XMP property xmp:CreateDate are not equivalent
 
 The explicit requirement for equivalence between the values of document information dictionary entries and their analogous XMP properties has the implicit effect of providing unambiguous interpretation of that property's value.
 
-* Object type: `CosDocument`
-* Test condition: `doesInfoMatchXMP`
+* Object type: `CosInfo`
+* Test condition: `doCreationDatesMatch != false`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
-* Additional references: 
+* Additional references:
+  * ISO 19005-1:2005/Cor.1:2007/Cor.2:2011, 6.7.3
+
+## Rule 6.7.3-2
+
+### Requirement
+
+>*The value of Title entry from the document information dictionary, if present, and its analogous XMP property dc:title['x-default'] shall be equivalent.*
+
+### Error details
+
+The value of Title entry from the document Info dictionary and its matching XMP property dc:title['x-default'] are not equivalent
+
+* Object type: `CosInfo`
+* Test condition: `Title == null || Title == XMPTitle`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+* Additional references:
+  * ISO 19005-1:2005/Cor.1:2007/Cor.2:2011, 6.7.3
+
+## Rule 6.7.3-3
+
+### Requirement
+
+>*The value of Author entry from the document information dictionary, if present, and its analogous XMP property dc:creator shall be equivalent. dc:creator shall contain exactly one entry*
+
+### Error details
+
+The value of Author entry from the document Info dictionary and its matching XMP property dc:creator are not equivalent
+
+* Object type: `CosInfo`
+* Test condition: `Author == null || (Author == XMPCreator && XMPCreatorSize == 1)`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+* Additional references:
+  * ISO 19005-1:2005/Cor.1:2007/Cor.2:2011, 6.7.3
+
+## Rule 6.7.3-4
+
+### Requirement
+
+>*The value of Subject entry from the document information dictionary, if present, and its analogous XMP property dc:description['x-default'] shall be equivalent.*
+
+### Error details
+
+The value of Subject entry from the document Info dictionary and its matching XMP property dc:description['x-default'] are not equivalent
+
+* Object type: `CosInfo`
+* Test condition: `Subject == null || Subject == XMPDescription`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+* Additional references:
+  * ISO 19005-1:2005/Cor.1:2007/Cor.2:2011, 6.7.3
+
+## Rule 6.7.3-5
+
+### Requirement
+
+>*The value of Keywords entry from the document information dictionary, if present, and its analogous XMP property pdf:Keywords shall be equivalent.*
+
+### Error details
+
+The value of Keywords entry from the document Info dictionary and its matching XMP property pdf:Keywords are not equivalent
+
+* Object type: `CosInfo`
+* Test condition: `Keywords == null || Keywords == XMPKeywords`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+* Additional references:
+  * ISO 19005-1:2005/Cor.1:2007/Cor.2:2011, 6.7.3
+
+## Rule 6.7.3-6
+
+### Requirement
+
+>*The value of Creator entry from the document information dictionary, if present, and its analogous XMP property xmp:CreatorTool shall be equivalent.*
+
+### Error details
+
+The value of Creator entry from the document Info dictionary and its matching XMP property xmp:CreatorTool are not equivalent
+
+* Object type: `CosInfo`
+* Test condition: `Creator == null || Creator == XMPCreatorTool`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+* Additional references:
+  * ISO 19005-1:2005/Cor.1:2007/Cor.2:2011, 6.7.3
+
+## Rule 6.7.3-7
+
+### Requirement
+
+>*The value of Producer entry from the document information dictionary, if present, and its analogous XMP property pdf:Producer shall be equivalent.*
+
+### Error details
+
+The value of Producer entry from the document Info dictionary and its matching XMP property pdf:Producer are not equivalent
+
+* Object type: `CosInfo`
+* Test condition: `Producer == null || Producer == XMPProducer`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+* Additional references:
+  * ISO 19005-1:2005/Cor.1:2007/Cor.2:2011, 6.7.3
+
+## Rule 6.7.3-8
+
+### Requirement
+
+>*The value of ModDate entry from the document information dictionary, if present, and its analogous XMP property xmp:ModifyDate shall be equivalent.*
+
+### Error details
+
+The value of ModDate entry from the document Info dictionary and its matching XMP property xmp:ModifyDate are not equivalent
+
+* Object type: `CosInfo`
+* Test condition: `doModDatesMatch != false`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+* Additional references:
   * ISO 19005-1:2005/Cor.1:2007/Cor.2:2011, 6.7.3
 
 ## Rule 6.7.5-1
@@ -1817,7 +1970,7 @@ An extension schema is any XMP schema that is not defined in the XMP Specificati
 
 ### Error details
 
-Invalid type or prefix of the extension schema container.
+The extension schema container has invalid type or doesn't have prefix 'pdfaExtension'.
 
 Extension schema container stores a sequence of extension schemas defined in the XMP package.
 
@@ -1832,72 +1985,266 @@ Extension schema container stores a sequence of extension schemas defined in the
 
 ### Requirement
 
->*The Schema type … is an XMP structure containing the definition of an extension schema. The field namespace URI is "http://www.aiim.org/pdfa/ns/schema#". The required field namespace prefix is pdfaSchema. [The Schema type includes the following fields: pdfaSchema:schema (Text), pdfaSchema:namespaceURI (URI), pdfaSchema:prefix (Text), pdfaSchema:property (Seq Property), pdfaSchema:valueType (Seq ValueType).]*
+>*Field 'schema' of the PDF/A Schema value type in the PDF/A extension schema shall be present and shall have type Text and namespace prefix 'pdfaSchema'.*
 
 ### Error details
 
-Invalid Extension Schema definition.
+Field 'schema' of the PDF/A Schema value type is not present, or doesn't have prefix 'pdfaSchema' or doesn't have type Text
 
 * Object type: `ExtensionSchemaDefinition`
-* Test condition: `(isSchemaValidText == true && schemaPrefix == "pdfaSchema") && (isNamespaceURIValidURI == true && namespaceURIPrefix == "pdfaSchema") && (isPrefixValidText == true && prefixPrefix == "pdfaSchema") && (isPropertyValidSeq == true && propertyPrefix == "pdfaSchema") && (isValueTypeValidSeq == true && (valueTypePrefix == null || valueTypePrefix == "pdfaSchema") )`
+* Test condition: `isSchemaValidText == true && schemaPrefix == "pdfaSchema"`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
-* Additional references: 
+* Additional references:
   * ISO 19005-1:2005/Cor.1:2007, 6.7.8
 
 ## Rule 6.7.8-4
 
 ### Requirement
 
->*The Property type … is an XMP structure containing the description of a schema property. The field namespace URI is "http://www.aiim.org/pdfa/ns/property#". The required field namespace prefix is pdfaProperty. [The Property type includes the following fields: pdfaProperty:name (Text), pdfaProperty:valueType (Open Choice of Text), pdfaProperty:category (Closed Choice of Text), pdfaProperty:description (Text).]*
+>*Field 'namespaceURI' of the PDF/A Schema value type in the PDF/A extension schema shall be present and shall have type URI and namespace prefix 'pdfaSchema'.*
 
 ### Error details
 
-Invalid Property type definition in an extension schema.
+Field 'namespaceURI' of the PDF/A Schema value type is not present, or doesn't have prefix 'pdfaSchema' or doesn't have type URI
 
-* Object type: `ExtensionSchemaProperty`
-* Test condition: `(isNameValidText == true && namePrefix == "pdfaProperty" ) && 
-			(isValueTypeValidText == true && isValueTypeDefined == true && valueTypePrefix == "pdfaProperty" ) &&
-			(isCategoryValidText == true && (category == "external" || category == "internal") && categoryPrefix == "pdfaProperty") &&
-			(isDescriptionValidText == true && descriptionPrefix == "pdfaProperty" )`
+* Object type: `ExtensionSchemaDefinition`
+* Test condition: `isNamespaceURIValidURI == true && namespaceURIPrefix == "pdfaSchema"`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
-* Additional references: 
+* Additional references:
   * ISO 19005-1:2005/Cor.1:2007, 6.7.8
 
 ## Rule 6.7.8-5
 
 ### Requirement
 
->*The ValueType type … is an XMP structure containing the definition of all property value types used by embedded extension schemas that are not defined in XMP Specification. The field namespace URI is "http://www.aiim.org/pdfa/ns/type#". The required field namespace prefix is pdfaType. [The ValueType type includes the following fields: pdfaType:type (Text), pdfaType:namespaceURI (URI), pdfaType:prefix (Text), pdfaType:description (Text), pdfaType:field (Seq Field).]*
+>*Field 'prefix' of the PDF/A Schema value type in the PDF/A extension schema shall be present and shall have type Text and namespace prefix 'pdfaSchema'.*
 
 ### Error details
 
-Invalid ValueType type definition in an extension schema.
+Field 'prefix' of the PDF/A Schema value type is not present, or doesn't have prefix 'pdfaSchema' or doesn't have type Text
 
-* Object type: `ExtensionSchemaValueType`
-* Test condition: `(isTypeValidText == true && typePrefix == "pdfaType") && (isNamespaceURIValidURI == true && namespaceURIPrefix == "pdfaType") && (isPrefixValidText == true && prefixPrefix == "pdfaType") && (isDescriptionValidText == true && descriptionPrefix == "pdfaType" ) && (isFieldValidSeq == true && (fieldPrefix == null || fieldPrefix == "pdfaType") )`
+* Object type: `ExtensionSchemaDefinition`
+* Test condition: `isPrefixValidText == true && prefixPrefix == "pdfaSchema"`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
-* Additional references: 
+* Additional references:
   * ISO 19005-1:2005/Cor.1:2007, 6.7.8
 
 ## Rule 6.7.8-6
 
 ### Requirement
 
->*The Field type … is an XMP structure containing the definition of a property value type field. The field namespace URI is "http://www.aiim.org/pdfa/ns/field#". The required field namespace prefix is pdfaField. [The Field type contains the following fields: pdfaField:name (Text), pdfaField:valueType (Open Choice of Text), pdfaField:description (Text).]*
+>*Field 'property' of the PDF/A Schema value type in the PDF/A extension schema be present and shall have type Seq Property and namespace prefix 'pdfaSchema'.*
 
 ### Error details
 
-Invalid Field type definition in an extension schema.
+Field 'property' of the PDF/A Schema value type is not present, or doesn't have prefix 'pdfaSchema' or doesn't have type Seq Property
 
-* Object type: `ExtensionSchemaField`
-* Test condition: `(isNameValidText == true && namePrefix == "pdfaField" ) && (isValueTypeValidText == true && isValueTypeDefined == true && valueTypePrefix == "pdfaField" ) && (isDescriptionValidText == true && descriptionPrefix == "pdfaField" )`
+* Object type: `ExtensionSchemaDefinition`
+* Test condition: `isPropertyValidSeq == true && propertyPrefix == "pdfaSchema"`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
-* Additional references: 
+* Additional references:
   * ISO 19005-1:2005/Cor.1:2007, 6.7.8
+
+## Rule 6.7.8-7
+
+### Requirement
+
+>*Field 'valueType' of the PDF/A Schema value type in the PDF/A extension schema shall have type Seq ValueType and namespace prefix 'pdfaSchema'.*
+
+### Error details
+
+Field 'valueType' of the PDF/A Schema value type doesn't have prefix 'pdfaSchema' or doesn't have type Seq ValueType
+
+* Object type: `ExtensionSchemaDefinition`
+* Test condition: `isValueTypeValidSeq == true && (valueTypePrefix == null || valueTypePrefix == "pdfaSchema")`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+* Additional references:
+  * ISO 19005-1:2005/Cor.1:2007, 6.7.8
+
+## Rule 6.7.8-8
+
+### Requirement
+
+>*Field 'name' of the PDF/A Property value type in the PDF/A extension schema shall be present and shall have type Text and namespace prefix 'pdfaProperty'.*
+
+### Error details
+
+Field 'name' of the PDF/A Property value type is not present, or doesn't have prefix 'pdfaProperty' or doesn't have type Text
+
+* Object type: `ExtensionSchemaProperty`
+* Test condition: `isNameValidText == true && namePrefix == "pdfaProperty"`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+
+## Rule 6.7.8-9
+
+### Requirement
+
+>*Field 'valueType' of the PDF/A Property value type in the PDF/A extension schema shall be present and shall have type Text and namespace prefix 'pdfaProperty'. Value of valueType property shall be defined.*
+
+### Error details
+
+Field 'valueType' of the PDF/A Property value type is not present, or doesn't have prefix 'pdfaProperty' or doesn't have type Text or value of valueType doesn't defined
+
+* Object type: `ExtensionSchemaProperty`
+* Test condition: `isValueTypeValidText == true && isValueTypeDefined == true && valueTypePrefix == "pdfaProperty"`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+
+## Rule 6.7.8-10
+
+### Requirement
+
+>*Field 'category' of the PDF/A Property value type in the PDF/A extension schema shall be present and shall have type Text, value external or internal and namespace prefix 'pdfaProperty'.*
+
+### Error details
+
+Field 'category' of the PDF/A Property value type is not present, or doesn't have prefix 'pdfaProperty' or doesn't have type Text (isCategoryValidText = %2) or has value different from external or internal
+
+* Object type: `ExtensionSchemaProperty`
+* Test condition: `isCategoryValidText == true && (category == "external" || category == "internal") && categoryPrefix == "pdfaProperty"`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+
+## Rule 6.7.8-11
+
+### Requirement
+
+>*Field 'description' of the PDF/A Property value type in the PDF/A extension schema shall be present and shall have type Text and namespace prefix 'pdfaProperty'.*
+
+### Error details
+
+Field 'description' of the PDF/A Property value type is not present, or doesn't have prefix 'pdfaProperty' or doesn't have type Text
+
+* Object type: `ExtensionSchemaProperty`
+* Test condition: `isDescriptionValidText == true && descriptionPrefix == "pdfaProperty"`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+
+## Rule 6.7.8-12
+
+### Requirement
+
+>*Field 'type' of the PDF/A ValueType value type in the PDF/A extension schema shall be present and shall have type Text and namespace prefix 'pdfaType'.*
+
+### Error details
+
+Field 'type' of the PDF/A ValueType value type is not present, or doesn't have prefix 'pdfaType' or doesn't have type Text
+
+* Object type: `ExtensionSchemaValueType`
+* Test condition: `isTypeValidText == true && typePrefix == "pdfaType"`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+
+## Rule 6.7.8-13
+
+### Requirement
+
+>*Field 'namespaceURI' of the PDF/A ValueType value type in the PDF/A extension schema shall be present and shall have type URI and namespace prefix 'pdfaType'.*
+
+### Error details
+
+Field 'namespaceURI' of the PDF/A ValueType value type is not present, or doesn't have prefix 'pdfaType' or doesn't have type URI
+
+* Object type: `ExtensionSchemaValueType`
+* Test condition: `isNamespaceURIValidURI == true && namespaceURIPrefix == "pdfaType"`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+
+## Rule 6.7.8-14
+
+### Requirement
+
+>*Field 'prefix' of the PDF/A ValueType value type in the PDF/A extension schema be present and shall have type Text and namespace prefix 'pdfaType'.*
+
+### Error details
+
+Field 'prefix' of the PDF/A ValueType value type is not present, or doesn't have prefix 'pdfaType' or doesn't have type Text
+
+* Object type: `ExtensionSchemaValueType`
+* Test condition: `isPrefixValidText == true && prefixPrefix == "pdfaType"`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+
+## Rule 6.7.8-15
+
+### Requirement
+
+>*Field 'description' of the PDF/A ValueType value type in the PDF/A extension schema shall be present and shall have type Text and namespace prefix 'pdfaType'.*
+
+### Error details
+
+Field 'description' of the PDF/A ValueType value type is not present, or doesn't have prefix 'pdfaType' or doesn't have type Text
+
+* Object type: `ExtensionSchemaValueType`
+* Test condition: `isDescriptionValidText == true && descriptionPrefix == "pdfaType"`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+
+## Rule 6.7.8-16
+
+### Requirement
+
+>*Field 'field' of the PDF/A ValueType value type in the PDF/A extension schema shall have type Seq Field and namespace prefix 'pdfaType'.*
+
+### Error details
+
+Field 'field' of the PDF/A ValueType value type doesn't have prefix 'pdfaType' or doesn't have type Seq Field
+
+* Object type: `ExtensionSchemaValueType`
+* Test condition: `isFieldValidSeq == true && (fieldPrefix == null || fieldPrefix == "pdfaType")`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+
+## Rule 6.7.8-17
+
+### Requirement
+
+>*Field 'name' of the PDF/A Field value type in the PDF/A extension schema shall have type Text and namespace prefix 'pdfaField'.*
+
+### Error details
+
+Field 'name' of the PDF/A Field value type is not present, or doesn't have prefix 'pdfaField' or doesn't have type Text
+
+* Object type: `ExtensionSchemaField`
+* Test condition: `isNameValidText == true && namePrefix == "pdfaField"`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+
+## Rule 6.7.8-18
+
+### Requirement
+
+>*Field 'valueType' of the PDF/A Field value type in the PDF/A extension schema shall have type Text and namespace prefix 'pdfaField'. Value of valueType property shall be defined.*
+
+### Error details
+
+Field 'valueType' of the PDF/A Field value type is not present, or doesn't have prefix 'pdfaField' or doesn't have type Text or value of valueType doesn't defined
+
+* Object type: `ExtensionSchemaField`
+* Test condition: `isValueTypeValidText == true && isValueTypeDefined == true && valueTypePrefix == "pdfaField"`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+
+## Rule 6.7.8-19
+
+### Requirement
+
+>*Field 'description' of the PDF/A Field value type in the PDF/A extension schema shall have type Text and namespace prefix 'pdfaField'.*
+
+### Error details
+
+Field 'description' of the PDF/A Field value type is not present, or doesn't have prefix 'pdfaField' or doesn't have type Text
+
+* Object type: `ExtensionSchemaField`
+* Test condition: `isDescriptionValidText == true && descriptionPrefix == "pdfaField"`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
 
 ## Rule 6.7.9-1
 
@@ -1916,19 +2263,33 @@ The serialization of the metadata stream does not conform to XMP Specification.
 * Additional references: 
   * XMP Specification January 2004
 
-
 ## Rule 6.7.9-2
 
 ### Requirement
 
->*Properties specified in XMP form shall use either the predefined schemas defined in XMP Specification, or extension schemas that comply with XMP Specification.*
+>*Properties specified in XMP form shall use either the predefined schemas defined in XMP Specification, or extension schemas that comply with XMP Specification*
 
 ### Error details
 
-A property is either not defined in XMP Specification, or is not defined in any of the extension schemas, or has an invalid value type.
+A property is either not defined in XMP Specification, or is not defined in any of the extension schemas.
 
 * Object type: `XMPProperty`
-* Test condition: `(isPredefinedInXMP2004 == true || isDefinedInCurrentPackage == true) && isValueTypeCorrect == true`
+* Test condition: `isPredefinedInXMP2004 == true || isDefinedInCurrentPackage == true`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+
+## Rule 6.7.9-3
+
+### Requirement
+
+>*Properties specified in XMP form shall use either the predefined schemas defined in XMP Specification, or extension schemas that comply with XMP Specification*
+
+### Error details
+
+XMP property does not correspond to defined type
+
+* Object type: `XMPProperty`
+* Test condition: `isValueTypeCorrect == true`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 
@@ -1992,19 +2353,48 @@ As Level B requirements form a strict subset of Level A requirements, validation
 
 ### Requirement
 
->*The [PDF/A] Identification schema … uses the namespace URI "http://www.aiim.org/pdfa/ns/id/". The required schema namespace prefix is pdfaid. [The Identification schema contains the following properties: pdfaid:part (Open Choice of Integer), pdfaid:amd (Open Choice of Text), pdfaid:conformance (Open Choice of Text).]*
+>*Property part of the PDF/A Identification Schema shall have namespace prefix pdfaid*
 
 ### Error details
 
-A property of the PDF/A Identification Schema has an invalid namespace prefix.
+Property part of the PDF/A Identification Schema has an invalid namespace prefix
 
 * Object type: `PDFAIdentification`
-* Test condition: `partPrefix == "pdfaid" && conformancePrefix == "pdfaid" &&
-			(amdPrefix == null || amdPrefix == "pdfaid")`
+* Test condition: `partPrefix == null || partPrefix == "pdfaid"`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 
-## Rule 6.8.2-1
+## Rule 6.7.11-5
+
+### Requirement
+
+>*Property conformance of the PDF/A Identification Schema shall have namespace prefix pdfaid*
+
+### Error details
+
+Property conformance of the PDF/A Identification Schema has an invalid namespace prefix
+
+* Object type: `PDFAIdentification`
+* Test condition: `conformancePrefix == null || conformancePrefix == "pdfaid"`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+
+## Rule 6.7.11-6
+
+### Requirement
+
+>*Property amd of the PDF/A Identification Schema shall have namespace prefix pdfaid*
+
+### Error details
+
+Property amd of the PDF/A Identification Schema has an invalid namespace prefix
+
+* Object type: `PDFAIdentification`
+* Test condition: `amdPrefix == null || amdPrefix == "pdfaid"`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+
+## Rule 6.8.2.2-1
 
 ### Requirement
 
@@ -2023,7 +2413,7 @@ This setting indicates that the file conforms to the Tagged PDF conventions.
 * Additional references: 
   * PDF 1.4 Reference, 9.7.1
 
-## Rule 6.8.3-1
+## Rule 6.8.3.3-1
 
 ### Requirement
 
@@ -2042,7 +2432,7 @@ The logical structure of a document is described by a hierarchy of objects calle
 * Additional references: 
   * PDF 1.4 Reference, 9.6.1
 
-## Rule 6.8.3-2
+## Rule 6.8.3.4-1
 
 ### Requirement
 
@@ -2050,10 +2440,27 @@ The logical structure of a document is described by a hierarchy of objects calle
 
 ### Error details
 
-Non-standard structure type is not mapped to a standard type, or a circular mapping for this structure type is detected.
+Non-standard structure type is not mapped to a standard type.
 
 * Object type: `SENonStandard`
-* Test condition: `false`
+* Test condition: `circularMappingExist == true`
+* Specification: ISO 19005-1:2005
+* Levels: A
+* Additional references: 
+  * PDF 1.4 Reference, 9.7.4
+
+## Rule 6.8.3.4-2
+
+### Requirement
+
+>*A circular mapping shall not exist.*
+
+### Error details
+
+A circular mapping exists.
+
+* Object type: `SENonStandard`
+* Test condition: `circularMappingExist != true`
 * Specification: ISO 19005-1:2005
 * Levels: A
 * Additional references: 
