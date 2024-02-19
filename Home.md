@@ -17,3 +17,5 @@ Understandings based on the discussions of the PDF Validation Technical Working 
 [Rules for PDF/A-4](./PDFA-Part-4-rules)
 
 [Rules for PDF/UA-1](./PDFUA-Part-1-rules)
+
+[Rules for PDF/UA-2](./PDFUA-Part-2-rules)
