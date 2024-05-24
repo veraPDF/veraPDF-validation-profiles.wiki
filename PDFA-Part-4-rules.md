@@ -573,7 +573,7 @@ A colorant of the DeviceN or NChannel color space is not defined in the Colorant
 Several occurrences of a Separation colour space with the same name are not consistent
 
 * Object type: `PDSeparation`
-* Test condition: `name == 'All' || name == 'None' || areTintAndAlternateConsistent == true`
+* Test condition: `areTintAndAlternateConsistent == true`
 * Specification: ISO 19005-4:2020
 * Levels: 4, 4E, 4F
 
@@ -730,6 +730,23 @@ However, the interpolation algorithm is implementation-dependent and is not spec
 * Test condition: `Interpolate == false`
 * Specification: ISO 19005-4:2020
 * Levels: 4, 4E, 4F
+
+## Rule 6.2.7.1-4
+
+### Requirement
+
+>*If an Image dictionary contains the BitsPerComponent key, its value shall be 1, 2, 4, 8 or 16*
+
+### Error details
+
+The value of the BitsPerComponent key in the Image dictionary is not equal to 1, 2, 4, 8 or 16
+
+* Object type: `PDXImage`
+* Test condition: `BitsPerComponent == null || BitsPerComponent == 1 || BitsPerComponent == 2 || BitsPerComponent == 4 || BitsPerComponent == 8 || BitsPerComponent == 16`
+* Specification: ISO 19005-4:2020
+* Levels: 4, 4E, 4F
+* Additional references:
+  * ISO 32000-2:2020, 8.9.5.1, Table 87
 
 ## Rule 6.2.7.3-1
 
@@ -1195,7 +1212,7 @@ This requirement is necessary to ensure predictable font rendering, regardless o
 
 ### Error details
 
-The embedded font program for a non-symbolic TrueType font does not contain contain Microsoft Symbol (3,0 – Platform ID=3, Encoding ID=0) or the Mac Roman (1,0 – Platform ID=1, Encoding ID=0) encoding.
+The embedded font program for a non-symbolic TrueType font does not contain Microsoft Symbol (3,1 – Platform ID=3, Encoding ID=1) or the Mac Roman (1,0 – Platform ID=1, Encoding ID=0) encoding.
 
 * Object type: `TrueTypeFontProgram`
 * Test condition: `isSymbolic == true || cmap31Present == true || cmap10Present == true`
@@ -1257,7 +1274,7 @@ The embedded font program for a symbolic TrueType font does not contain Microsof
 
 ### Error details
 
-The glyph has an invalid Unicode value, which is either 0, or is equal to U+FEFF or U+FFFE.
+The glyph has Unicode value 0, U+FEFF or U+FFFE, which is invalid by Unicode standard.
 
 The font dictionary of all fonts, regardless of their rendering mode usage, shall include a ToUnicode entry whose value is a CMap stream object that maps character codes for at least all referenced glyphs to Unicode values, as described in ISO 32000-2:2020, 9.10.3, unless the font meets at least one of the following four conditions:
 - fonts that use the predefined encodings MacRomanEncoding, MacExpertEncoding or WinAnsiEncoding;
@@ -1280,7 +1297,7 @@ This requirement ensures that the values in the ToUnicode CMap will be useful va
 
 ### Error details
 
-The ActualText entry contains a Private Unicoide Area value.
+The ActualText entry contains Unicode PUA (Private Use Area) code points.
 
 * Object type: `CosActualText`
 * Test condition: `containsPUA == false`
@@ -1695,7 +1712,7 @@ The document metadata stream doesn't contains PDF/A Identification Schema.
 
 ### Requirement
 
->*The value of pdfaid:part shall be the part number of ISO 19005 to which the file conforms.*
+>*The value of "pdfaid:part" shall be the part number of ISO 19005 to which the file conforms.*
 
 ### Error details
 
@@ -1710,15 +1727,15 @@ The "part" property of the PDF/A Identification Schema is does not match the PDF
 
 ### Requirement
 
->*A PDF/A-4e conforming file (as described in Annex B) shall specify the value of pdfaid:conformance as E. A PDF/A-4f conforming file (as described in Annex A) shall specify the value of pdfaid:conformance as F. A file that does not conform to either PDF/A-4e or PDF/A-4f shall not provide any pdfaid:conformance.*
+>*A PDF/A-4e conforming file (as described in Annex B) shall specify the value of "pdfaid:conformance" as E. A PDF/A-4f conforming file (as described in Annex A) shall specify the value of "pdfaid:conformance" as F. A file that does not conform to either PDF/A-4e or PDF/A-4f shall not provide any "pdfaid:conformance".*
 
 ### Error details
 
-A file that does not conform to either PDF/A-4e or PDF/A-4f provides pdfaid:conformance.
+A file that does not conform to either PDF/A-4e or PDF/A-4f provides "pdfaid:conformance".
 
-A PDF/A-4e conforming file does not specify the value of pdfaid:conformance as E.
+A PDF/A-4e conforming file does not specify the value of "pdfaid:conformance" as E.
 
-A PDF/A-4f conforming file does not specify the value of pdfaid:conformance as F.
+A PDF/A-4f conforming file does not specify the value of "pdfaid:conformance" as F.
 
 * PDF/A-4 validation:
   * Object type: `PDFAIdentification`
@@ -1747,11 +1764,11 @@ A PDF/A-4f conforming file does not specify the value of pdfaid:conformance as F
 
 ### Requirement
 
->*Property part of the PDF/A Identification Schema shall have namespace prefix pdfaid*
+>*Property "part" of the PDF/A Identification Schema shall have namespace prefix "pdfaid"*
 
 ### Error details
 
-Property part of the PDF/A Identification Schema has an invalid namespace prefix
+Property "part" of the PDF/A Identification Schema has an invalid namespace prefix
 
 * Object type: `PDFAIdentification`
 * Test condition: `partPrefix == null || partPrefix == "pdfaid"`
@@ -1762,11 +1779,11 @@ Property part of the PDF/A Identification Schema has an invalid namespace prefix
 
 ### Requirement
 
->*The value of pdfaid:rev shall be the four digit year.*
+>*The value of "pdfaid:rev" shall be the four digit year.*
 
 ### Error details
 
-The value of pdfaid:rev not the four digit year.
+The value of "pdfaid:rev" is not the four digit year.
 
 * Object type: `PDFAIdentification`
 * Test condition: `/^\d{4}$/.test(rev)`
@@ -1777,11 +1794,11 @@ The value of pdfaid:rev not the four digit year.
 
 ### Requirement
 
->*Property rev of the PDF/A Identification Schema shall have namespace prefix pdfaid*
+>*Property "rev" of the PDF/A Identification Schema shall have namespace prefix "pdfaid"*
 
 ### Error details
 
-Property rev of the PDF/A Identification Schema has an invalid namespace prefix
+Property "rev" of the PDF/A Identification Schema has an invalid namespace prefix
 
 * Object type: `PDFAIdentification`
 * Test condition: `revPrefix == null || revPrefix == "pdfaid"`

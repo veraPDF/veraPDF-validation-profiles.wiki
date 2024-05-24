@@ -17,14 +17,56 @@ The document metadata stream doesn't contains PDF/UA Identification Schema.
 
 ### Requirement
 
->*The value of pdfuaid:part shall be the part number of the International Standard to which the file conforms.*
+>*The value of "pdfuaid:part" shall be the part number of the International Standard to which the file conforms.*
 
 ### Error details
 
-The "part" property of the PDF/UA Identification Schema is not 1 for PDF/UA conforming file.
+The "part" property of the PDF/UA Identification Schema is not 1 for PDF/UA-1 conforming file.
 
 * Object type: `PDFUAIdentification`
 * Test condition: `part == 1`
+* Specification: ISO 14289-1:2014
+
+## Rule 5-3
+
+### Requirement
+
+>*Property "part" of the PDF/UA Identification Schema shall have namespace prefix "pdfuaid"*
+
+### Error details
+
+Property "part" of the PDF/UA Identification Schema has an invalid namespace prefix
+
+* Object type: `PDFUAIdentification`
+* Test condition: `partPrefix == null || partPrefix == "pdfuaid"`
+* Specification: ISO 14289-1:2014
+
+## Rule 5-4
+
+### Requirement
+
+>*Property "amd" of the PDF/UA Identification Schema shall have namespace prefix "pdfuaid"*
+
+### Error details
+
+Property "amd" of the PDF/UA Identification Schema has an invalid namespace prefix
+
+* Object type: `PDFUAIdentification`
+* Test condition: `amdPrefix == null || amdPrefix == "pdfuaid"`
+* Specification: ISO 14289-1:2014
+
+## Rule 5-5
+
+### Requirement
+
+>*Property "corr" of the PDF/UA Identification Schema shall have namespace prefix "pdfuaid"*
+
+### Error details
+
+Property "corr" of the PDF/UA Identification Schema has an invalid namespace prefix
+
+* Object type: `PDFUAIdentification`
+* Test condition: `corrPrefix == null || corrPrefix == "pdfuaid"`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.1-1
@@ -38,7 +80,7 @@ The "part" property of the PDF/UA Identification Schema is not 1 for PDF/UA conf
 Content marked as Artifact is present inside tagged content
 
 * Object type: `SEMarkedContent`
-* Test condition: `tag != 'Artifact' || parentStructureTag == null`
+* Test condition: `tag != 'Artifact' || isTaggedContent == false`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.1-2
@@ -52,7 +94,7 @@ Content marked as Artifact is present inside tagged content
 Tagged content is present inside content marked as Artifact
 
 * Object type: `SEMarkedContent`
-* Test condition: `structureTag == null || parentsTags.split('&').filter(elem => elem == 'Artifact').length == 0`
+* Test condition: `isTaggedContent == false || parentsTags.split('&').filter(elem => elem == 'Artifact').length == 0`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.1-3
@@ -66,7 +108,7 @@ Tagged content is present inside content marked as Artifact
 Content is neither marked as Artifact nor tagged as real content
 
 * Object type: `SESimpleContentItem`
-* Test condition: `parentStructureTag != null || parentsTags.split('&').filter(elem => elem == 'Artifact').length > 0`
+* Test condition: `isTaggedContent == true || parentsTags.split('&').filter(elem => elem == 'Artifact').length > 0`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.1-4
@@ -83,7 +125,7 @@ Suspects entry has a value of true
 * Test condition: `Suspects != true`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.7.1
+  * ISO 32000-1:2008, 14.7.1
 
 ## Rule 7.1-5
 
@@ -96,7 +138,7 @@ Suspects entry has a value of true
 Non-standard structure type is not mapped to a standard type
 
 * Object type: `SENonStandard`
-* Test condition: `circularMappingExist == true`
+* Test condition: `isNotMappedToStandardType == false`
 * Specification: ISO 14289-1:2014
 * Additional references:
   * ISO 32000-1:2008, 14.8.4
@@ -126,10 +168,10 @@ A circular mapping exists
 Standard type is remapped
 
 * Object type: `PDStructElem`
-* Test condition: `isRemappedStandardType == false`
+* Test condition: `remappedStandardType == null`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4
+  * ISO 32000-1:2008, 14.8.4
 
 ## Rule 7.1-8
 
@@ -145,7 +187,7 @@ The document catalog dictionary doesn't contain metadata key.
 * Test condition: `metadata_size == 1`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.3.2
+  * ISO 32000-1:2008, 14.3.2
 
 ## Rule 7.1-9
 
@@ -193,6 +235,22 @@ The logical structure of a document is described by a hierarchy of objects calle
 * Additional references:
   * ISO 32000-1:2008, 14.7
 
+## Rule 7.1-12
+
+### Requirement
+
+>*A structure element dictionary shall contain the P (parent) entry according to ISO 32000-1:2008, 14.7.2, Table 355*
+
+### Error details
+
+A structure element dictionary does not contain the P (parent) entry
+
+* Object type: `PDStructElem`
+* Test condition: `containsParent == true`
+* Specifications: ISO 14289-1:2014
+* Additional references:
+  * ISO 32000-1:2008, 14.7.2, Table 355
+
 ## Rule 7.2-2
 
 ### Requirement
@@ -221,7 +279,7 @@ Table element contains element(s) different from TR, THead, TBode, TFoot or Capt
 * Test condition: `kidsStandardTypes.split('&').filter(elem => elem != 'TR' && elem != 'THead' && elem != 'TBody' && elem != 'TFoot' && elem != 'Caption').length == 0 || kidsStandardTypes == ''`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.4
+  * ISO 32000-1:2008, 14.8.4.3.4
 
 ## Rule 7.2-4
 
@@ -237,7 +295,7 @@ TR element not contained in Table, THead, TBody and TFoot element
 * Test condition: `/^(Table|THead|TBody|TFoot)$/.test(parentStandardType)`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.4
+  * ISO 32000-1:2008, 14.8.4.3.4
 
 ## Rule 7.2-5
 
@@ -253,7 +311,7 @@ THead element not contained in Table element
 * Test condition: `parentStandardType == 'Table'`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.4
+  * ISO 32000-1:2008, 14.8.4.3.4
 
 ## Rule 7.2-6
 
@@ -269,7 +327,7 @@ TBody element not contained in Table element
 * Test condition: `parentStandardType == 'Table'`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.4
+  * ISO 32000-1:2008, 14.8.4.3.4
 
 ## Rule 7.2-7
 
@@ -285,7 +343,7 @@ TFoot element not contained in Table element
 * Test condition: `parentStandardType == 'Table'`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.4
+  * ISO 32000-1:2008, 14.8.4.3.4
 
 ## Rule 7.2-8
 
@@ -301,7 +359,7 @@ TH element not contained in TR element
 * Test condition: `parentStandardType == 'TR'`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.4
+  * ISO 32000-1:2008, 14.8.4.3.4
 
 ## Rule 7.2-9
 
@@ -317,7 +375,7 @@ TD element not contained in TR element
 * Test condition: `parentStandardType == 'TR'`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.4
+  * ISO 32000-1:2008, 14.8.4.3.4
 
 ## Rule 7.2-10
 
@@ -333,7 +391,7 @@ TR element contains not a TH or TD elements
 * Test condition: `/^(TH|TD)(&(TH|TD))*$/.test(kidsStandardTypes) || kidsStandardTypes == ''`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.4
+  * ISO 32000-1:2008, 14.8.4.3.4
 
 ## Rule 7.2-11
 
@@ -349,7 +407,7 @@ Table element contains more than one THead kid
 * Test condition: `kidsStandardTypes.split('&').filter(elem => elem == 'THead').length <= 1`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.4
+  * ISO 32000-1:2008, 14.8.4.3.4
 
 ## Rule 7.2-12
 
@@ -365,7 +423,7 @@ Table element contains more than one TFoot kid
 * Test condition: `kidsStandardTypes.split('&').filter(elem => elem == 'TFoot').length <= 1`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.4
+  * ISO 32000-1:2008, 14.8.4.3.4
 
 ## Rule 7.2-13
 
@@ -375,13 +433,13 @@ Table element contains more than one TFoot kid
 
 ### Error details
 
-Table element contains TFoot kid, but not contains TBody kids
+Table element contains TFoot kid, but does not contain TBody kids
 
 * Object type: `SETable`
 * Test condition: `kidsStandardTypes.split('&').filter(elem => elem == 'TFoot').length == 0 || kidsStandardTypes.split('&').filter(elem => elem == 'TBody').length > 0`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.4
+  * ISO 32000-1:2008, 14.8.4.3.4
 
 ## Rule 7.2-14
 
@@ -391,19 +449,19 @@ Table element contains TFoot kid, but not contains TBody kids
 
 ### Error details
 
-Table element contains THead kid, but not contains TBody kids
+Table element contains THead kid, but does not contain TBody kids
 
 * Object type: `SETable`
 * Test condition: `kidsStandardTypes.split('&').filter(elem => elem == 'THead').length == 0 || kidsStandardTypes.split('&').filter(elem => elem == 'TBody').length > 0`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.4
+  * ISO 32000-1:2008, 14.8.4.3.4
 
 ## Rule 7.2-15
 
 ### Requirement
 
->*Table cell shall not have intersection with other cells*
+>*A table cell shall not have intersection with other cells*
 
 ### Error details
 
@@ -413,7 +471,7 @@ Table cell has intersection with other cells
 * Test condition: `hasIntersection != true`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.4
+  * ISO 32000-1:2008, 14.8.4.3.4
 
 ## Rule 7.2-16
 
@@ -423,13 +481,13 @@ Table cell has intersection with other cells
 
 ### Error details
 
-Table element contains Caption child not as its first or last one
+Table element contains Caption not as its first or last child
 
 * Object type: `SETable`
 * Test condition: `kidsStandardTypes.indexOf('&Caption&') < 0`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.4
+  * ISO 32000-1:2008, 14.8.4.3.4
 
 ## Rule 7.2-17
 
@@ -445,7 +503,7 @@ LI element not contained in L element
 * Test condition: `parentStandardType == 'L'`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.3
+  * ISO 32000-1:2008, 14.8.4.3.3
 
 ## Rule 7.2-18
 
@@ -461,7 +519,7 @@ LBody element not contained in LI element
 * Test condition: `parentStandardType == 'LI'`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.3
+  * ISO 32000-1:2008, 14.8.4.3.3
 
 ## Rule 7.2-19
 
@@ -477,7 +535,7 @@ L element contains element(s) different from L, LI or Caption
 * Test condition: `kidsStandardTypes.split('&').filter(elem => elem != 'L' && elem != 'LI' && elem != 'Caption').length == 0 || kidsStandardTypes == ''`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.3
+  * ISO 32000-1:2008, 14.8.4.3.3
 
 ## Rule 7.2-20
 
@@ -493,7 +551,7 @@ LI element contains not a Lbl or LBody elements
 * Test condition: `/^(Lbl|LBody)(&(Lbl|LBody))*$/.test(kidsStandardTypes) || kidsStandardTypes == ''`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.3
+  * ISO 32000-1:2008, 14.8.4.3.3
 
 ## Rule 7.2-21
 
@@ -579,7 +637,7 @@ TOCI element not contained in TOC element
 * Test condition: `parentStandardType == 'TOC'`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.2
+  * ISO 32000-1:2008, 14.8.4.2
 
 ## Rule 7.2-27
 
@@ -595,7 +653,7 @@ TOC element contains element(s) different from TOC, TOCI or Caption
 * Test condition: `kidsStandardTypes.split('&').filter(elem => elem != 'TOC' && elem != 'TOCI' && elem != 'Caption').length == 0 || kidsStandardTypes == ''`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.2
+  * ISO 32000-1:2008, 14.8.4.2
 
 ## Rule 7.2-28
 
@@ -611,7 +669,7 @@ TOC element contains Caption child not as its first one
 * Test condition: `kidsStandardTypes == '' || kidsStandardTypes.split('&').slice(1).findIndex(elem => elem == 'Caption') < 0`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.2
+  * ISO 32000-1:2008, 14.8.4.2
 
 ## Rule 7.2-29
 
@@ -621,7 +679,7 @@ TOC element contains Caption child not as its first one
 
 ### Error details
 
-Value of the Lang entry is not Language-Tag
+Value of the Lang entry is not a Language-Tag
 
 * Object type: `CosLang`
 * Test condition: `/^[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*$/.test(unicodeValue)`
@@ -641,7 +699,7 @@ Value of the Lang entry is not Language-Tag
 Natural language for text in ActualText attribute in Span Marked Content cannot be determined
 
 * Object type: `SEMarkedContent`
-* Test condition: `tag != 'Span' || ActualText == null || Lang_size != 0 || inheritedLang != null || gSizeCatalogLang != 0`
+* Test condition: `tag != 'Span' || ActualText == null || Lang != null || inheritedLang != null || gSizeCatalogLang != 0`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.2-31
@@ -655,7 +713,7 @@ Natural language for text in ActualText attribute in Span Marked Content cannot 
 Natural language for text in Alt attribute in Span Marked Content cannot be determined
 
 * Object type: `SEMarkedContent`
-* Test condition: `tag != 'Span' || Alt == null || Lang_size != 0 || inheritedLang != null || gSizeCatalogLang != 0`
+* Test condition: `tag != 'Span' || Alt == null || Lang != null || inheritedLang != null || gSizeCatalogLang != 0`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.2-32
@@ -669,7 +727,7 @@ Natural language for text in Alt attribute in Span Marked Content cannot be dete
 Natural language for text in E attribute in Span Marked Content cannot be determined
 
 * Object type: `SEMarkedContent`
-* Test condition: `tag != 'Span' || E == null || Lang_size != 0 || inheritedLang != null || gSizeCatalogLang != 0`
+* Test condition: `tag != 'Span' || E == null || Lang != null || inheritedLang != null || gSizeCatalogLang != 0`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.2-33
@@ -714,7 +772,7 @@ THead element contains not a TR elements
 * Test condition: `kidsStandardTypes.split('&').filter(elem => elem != 'TR').length == 0 || kidsStandardTypes == ''`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.4
+  * ISO 32000-1:2008, 14.8.4.3.4
 
 ## Rule 7.2-37
 
@@ -730,7 +788,7 @@ TBody element contains not a TR elements
 * Test condition: `kidsStandardTypes.split('&').filter(elem => elem != 'TR').length == 0 || kidsStandardTypes == ''`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.4
+  * ISO 32000-1:2008, 14.8.4.3.4
 
 ## Rule 7.2-38
 
@@ -746,7 +804,7 @@ TFoot element contains not a TR elements
 * Test condition: `kidsStandardTypes.split('&').filter(elem => elem != 'TR').length == 0 || kidsStandardTypes == ''`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.4
+  * ISO 32000-1:2008, 14.8.4.3.4
 
 ## Rule 7.2-39
 
@@ -762,7 +820,7 @@ Table element contains several Caption elements instead of one
 * Test condition: `kidsStandardTypes.split('&').filter(elem => elem == 'Caption').length < 2`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.4
+  * ISO 32000-1:2008, 14.8.4.3.4
 
 ## Rule 7.2-40
 
@@ -778,7 +836,7 @@ L element contains Caption child not as its first one
 * Test condition: `kidsStandardTypes == '' || kidsStandardTypes.split('&').slice(1).findIndex(elem => elem == 'Caption') < 0`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.2
+  * ISO 32000-1:2008, 14.8.4.2
 
 ## Rule 7.2-41
 
@@ -794,7 +852,7 @@ Some table columns span different number of rows
 * Test condition: `numberOfColumnWithWrongRowSpan == null`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.4
+  * ISO 32000-1:2008, 14.8.4.3.4
 
 ## Rule 7.2-42
 
@@ -810,7 +868,7 @@ Some table rows span different number of columns
 * Test condition: `numberOfRowWithWrongColumnSpan == null || wrongColumnSpan != null`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.4
+  * ISO 32000-1:2008, 14.8.4.3.4
 
 ## Rule 7.2-43
 
@@ -826,7 +884,7 @@ Some table rows span different number of columns
 * Test condition: `numberOfRowWithWrongColumnSpan == null || wrongColumnSpan == null`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.4
+  * ISO 32000-1:2008, 14.8.4.3.4
 
 ## Rule 7.3-1
 
@@ -842,7 +900,7 @@ Figure structure element neither has an alternate description nor a replacement 
 * Test condition: `(Alt != null && Alt != '') || ActualText != null`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.7.2
+  * ISO 32000-1:2008, 14.7.2
 
 ## Rule 7.4.2-1
 
@@ -866,7 +924,7 @@ A heading level is skipped in a descending sequence of header levels
 * Test condition: `hasCorrectNestingLevel == true`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.3.5
+  * ISO 32000-1:2008, 14.8.4.3.5
 
 ## Rule 7.4.4-1
 
@@ -918,7 +976,7 @@ Document uses both H and H# tags
 
 ### Error details
 
-TD does not contain Headers attribute, and Headers for this table cell can not be determined via algorithm from ISO32000-2, 14.8.4.8.3.
+TD does not contain Headers attribute, and Headers for this table cell can not be determined via algorithm from ISO 32000-2, 14.8.4.8.3.
 
 * Object type: `SETD`
 * Test condition: `hasConnectedHeader != false || unknownHeaders != ''`
@@ -934,7 +992,7 @@ TD does not contain Headers attribute, and Headers for this table cell can not b
 
 ### Error details
 
-TD references undefined Header(s), and Headers for this table cell can not be determined via algorithm from ISO32000-2, 14.8.4.8.3.
+TD references undefined Header(s), and Headers for this table cell can not be determined via algorithm from ISO 32000-2, 14.8.4.8.3.
 
 * Object type: `SETD`
 * Test condition: `hasConnectedHeader != false || unknownHeaders == ''`
@@ -956,7 +1014,7 @@ Formula structure element neither has an alternate description nor a replacement
 * Test condition: `(Alt != null && Alt != '') || ActualText != null`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.5
+  * ISO 32000-1:2008, 14.8.4.5
 
 ## Rule 7.9-1
 
@@ -1056,45 +1114,45 @@ The file is encrypted but does not contain a P entry in its encryption dictionar
 * Test condition: `P != null && (P & 512) == 512`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 7.6.3.2
+  * ISO 32000-1:2008, 7.6.3.2
 
 ## Rule 7.18.1-1
 
 ### Requirement
 
->*An annotation, excluding annotations of subtype Widget, Popup or Link, shall be nested within an Annot tag*
+>*An annotation, excluding annotations of subtype Widget, PrinterMark or Link, shall be nested within an Annot tag*
 
 ### Error details
 
-An annotation, excluding annotations of subtype Widget, Popup or Link, is not nested within an Annot tag
+An annotation, excluding annotations of subtype Widget, PrinterMark or Link, is an Artifact or is not nested within an Annot tag
 
 * Object type: `PDAnnot`
-* Test condition: `Subtype == 'Widget' || Subtype == 'Popup' || Subtype == 'Link' || isOutsideCropBox == true || (F & 2) == 2 || structParentType == 'Annot'`
+* Test condition: `Subtype == 'Widget' || Subtype == 'PrinterMark' || Subtype == 'Link' || isOutsideCropBox == true || (F & 2) == 2 || structParentStandardType == 'Annot'`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.18.1-2
 
 ### Requirement
 
->*An annotation (except annotations of type Link, Widget or Popup, or hidden annotations, or those having rectangle outside the crop-box) shall have either Contents key or an Alt entry in the enclosing structure element*
+>*An annotation (except Widget annotations or hidden annotations, or those having rectangle outside the crop-box) shall have either Contents key or an Alt entry in the enclosing structure element*
 
 ### Error details
 
 An annotation whose hidden flag is not set and whose rectangle is not outside the crop-box has neither Contents key nor an Alt entry in the enclosing structure element
 
 * Object type: `PDAnnot`
-* Test condition: `Subtype == 'Widget' || Subtype == 'Popup' || Subtype == 'Link' || isOutsideCropBox == true || (F & 2) == 2 || (Contents != null && Contents != '') || (Alt != null && Alt != '')`
+* Test condition: `Subtype == 'Widget' || isOutsideCropBox == true || (F & 2) == 2 || (Contents != null && Contents != '') || (Alt != null && Alt != '')`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.18.1-3
 
 ### Requirement
 
->*A form field whose hidden flag is not set and whose rectangle is not outside the crop-box shall have a TU key present or all its Widget annotations shall have alternative descriptions (in the form of an Alt entry in the enclosing structure elements)*
+>*A form field shall have a TU key present or all its Widget annotations shall have alternative descriptions (in the form of an Alt entry in the enclosing structure elements)*
 
 ### Error details
 
-A form field whose hidden flag is not set and whose rectangle is not outside the crop-box neither has TU key nor its Widget annotations have alternative descriptions (in the form of an Alt entry in the enclosing structure element)
+A form field neither has TU key nor its Widget annotations have alternative descriptions (in the form of an Alt entry in the enclosing structure element)
 
 * Object type: `PDWidgetAnnot`
 * Test condition: `isOutsideCropBox == true || (F & 2) == 2 || (TU != null && TU != '') || (Alt != null && Alt != '')`
@@ -1122,7 +1180,7 @@ An annotation of subtype TrapNet exists
 
 ### Error details
 
-A page containing an annotation does not contain a Tabs key or has a Tabs key with a value other than S.
+A page with annotation(s) does not contain a Tabs key or has a Tabs key with a value other than S.
 
 * Object type: `PDPage`
 * Test condition: `annots_size == 0 || Tabs == 'S'`
@@ -1136,13 +1194,13 @@ A page containing an annotation does not contain a Tabs key or has a Tabs key wi
 
 ### Error details
 
-A widget annotation is not nested within a Form tag
+A widget annotation is an Artifact or is not nested within a Form tag
 
 * Object type: `PDWidgetAnnot`
-* Test condition: `structParentType == 'Form' || isOutsideCropBox == true || (F & 2) == 2`
+* Test condition: `structParentStandardType == 'Form' || isOutsideCropBox == true || (F & 2) == 2`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.5
+  * ISO 32000-1:2008, 14.8.4.5
 
 ## Rule 7.18.4-2
 
@@ -1158,7 +1216,7 @@ The Form element omits a Role attribute and doesn't have only one child identify
 * Test condition: `roleAttribute != null || hasOneInteractiveChild == true`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.5
+  * ISO 32000-1:2008, 14.8.4.5
 
 ## Rule 7.18.5-1
 
@@ -1168,13 +1226,13 @@ The Form element omits a Role attribute and doesn't have only one child identify
 
 ### Error details
 
-A link annotation is not nested within a Link tag
+A link annotation is an Artifact or is not nested within a Link tag
 
 * Object type: `PDLinkAnnot`
-* Test condition: `structParentType == 'Link' || isOutsideCropBox == true || (F & 2) == 2`
+* Test condition: `structParentStandardType == 'Link' || isOutsideCropBox == true || (F & 2) == 2`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.4.4.2
+  * ISO 32000-1:2008, 14.8.4.4.2
 
 ## Rule 7.18.5-2
 
@@ -1190,7 +1248,7 @@ A link annotation does not include an alternate description in the Contents Key
 * Test condition: `(Contents != null && Contents != '') || isOutsideCropBox == true || (F & 2) == 2`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.9.3
+  * ISO 32000-1:2008, 14.9.3
 
 ## Rule 7.18.6.2-1
 
@@ -1206,7 +1264,7 @@ CT key is missing from the media clip data dictionary.
 * Test condition: `CT != null`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 13.2.4.2
+  * ISO 32000-1:2008, 13.2.4.2
 
 ## Rule 7.18.6.2-2
 
@@ -1222,7 +1280,7 @@ Alt key is missing from the media clip data dictionary
 * Test condition: `hasCorrectAlt == true`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 13.2.4.2
+  * ISO 32000-1:2008, 13.2.4.2
 
 ## Rule 7.18.8-1
 
@@ -1238,7 +1296,7 @@ A PrinterMark annotation is included in logical structure
 * Test condition: `structParentType == null || isOutsideCropBox == true || (F & 2) == 2`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.8.2.2.3
+  * ISO 32000-1:2008, 14.8.2.2.3
 
 ## Rule 7.20-1
 
@@ -1272,7 +1330,7 @@ Form XObject contains MCIDs and is referenced more than once
 * Test condition: `isUniqueSemanticParent == true`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO 32000-1, 14.7.2
+  * ISO 32000-1:2008, 14.7.2
 
 ## Rule 7.21.3.1-1
 
@@ -1312,7 +1370,7 @@ If the TrueType font program is embedded, the Type 2 CIDFont dictionary must con
 * Test condition: `Subtype != "CIDFontType2" || CIDToGIDMap != null || fontFile_size == 0`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO32000-1:2008, 9.7.4, Table 117
+  * ISO 32000-1:2008, 9.7.4, Table 117
 
 ## Rule 7.21.3.3-1
 
@@ -1328,7 +1386,7 @@ A non-standard CMap is not embedded
 * Test condition: `CMapName == "Identity-H" || CMapName == "Identity-V" || CMapName == "GB-EUC-H" || CMapName == "GB-EUC-V" || CMapName == "GBpc-EUC-H" || CMapName == "GBpc-EUC-V" || CMapName == "GBK-EUC-H" || CMapName == "GBK-EUC-V" || CMapName == "GBKp-EUC-H" || CMapName == "GBKp-EUC-V" || CMapName == "GBK2K-H" || CMapName == "GBK2K-V" || CMapName == "UniGB-UCS2-H" || CMapName == "UniGB-UCS2-V" || CMapName == "UniGB-UFT16-H" || CMapName == "UniGB-UFT16-V" || CMapName == "B5pc-H" || CMapName == "B5pc-V" || CMapName == "HKscs-B5-H" || CMapName == "HKscs-B5-V" || CMapName == "ETen-B5-H" || CMapName == "ETen-B5-V" || CMapName == "ETenms-B5-H" || CMapName == "ETenms-B5-V" || CMapName == "CNS-EUC-H" || CMapName == "CNS-EUC-V" || CMapName == "UniCNS-UCS2-H" || CMapName == "UniCNS-UCS2-V" || CMapName == "UniCNS-UFT16-H" || CMapName == "UniCNS-UTF16-V" || CMapName == "83pv-RKSJ-H" || CMapName == "90ms-RKSJ-H" || CMapName == "90ms-RKSJ-V" || CMapName == "90msp-RKSJ-H" || CMapName == "90msp-RKSJ-V" || CMapName == "90pv-RKSJ-H" || CMapName == "Add-RKSJ-H" || CMapName == "Add-RKSJ-V" || CMapName == "EUC-H" || CMapName == "EUC-V" || CMapName == "Ext-RKSJ-H" || CMapName == "Ext-RKSJ-V" || CMapName == "H" || CMapName == "V" || CMapName == "UniJIS-UCS2-H" || CMapName == "UniJIS-UCS2-V" || CMapName == "UniJIS-UCS2-HW-H" || CMapName == "UniJIS-UCS2-HW-V" || CMapName == "UniJIS-UTF16-H" || CMapName == "UniJIS-UTF16-V" || CMapName == "KSC-EUC-H" || CMapName == "KSC-EUC-V" || CMapName == "KSCms-UHC-H" || CMapName == "KSCms-UHC-V" || CMapName == "KSCms-UHC-HW-H" || CMapName == "KSCms-UHC-HW-V" || CMapName == "KSCpc-EUC-H" || CMapName == "UniKS-UCS2-H" || CMapName == "UniKS-UCS2-V" || CMapName == "UniKS-UTF16-H" || CMapName == "UniKS-UTF16-V" || embeddedFile_size == 1`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO32000-1:2008, 9.7.5.2, Table 118
+  * ISO 32000-1:2008, 9.7.5.2, Table 118
 
 ## Rule 7.21.3.3-2
 
@@ -1362,7 +1420,7 @@ A CMap references another non-standard CMap
 * Test condition: `CMapName == "Identity-H" || CMapName == "Identity-V" || CMapName == "GB-EUC-H" || CMapName == "GB-EUC-V" || CMapName == "GBpc-EUC-H" || CMapName == "GBpc-EUC-V" || CMapName == "GBK-EUC-H" || CMapName == "GBK-EUC-V" || CMapName == "GBKp-EUC-H" || CMapName == "GBKp-EUC-V" || CMapName == "GBK2K-H" || CMapName == "GBK2K-V" || CMapName == "UniGB-UCS2-H" || CMapName == "UniGB-UCS2-V" || CMapName == "UniGB-UFT16-H" || CMapName == "UniGB-UFT16-V" || CMapName == "B5pc-H" || CMapName == "B5pc-V" || CMapName == "HKscs-B5-H" || CMapName == "HKscs-B5-V" || CMapName == "ETen-B5-H" || CMapName == "ETen-B5-V" || CMapName == "ETenms-B5-H" || CMapName == "ETenms-B5-V" || CMapName == "CNS-EUC-H" || CMapName == "CNS-EUC-V" || CMapName == "UniCNS-UCS2-H" || CMapName == "UniCNS-UCS2-V" || CMapName == "UniCNS-UFT16-H" || CMapName == "UniCNS-UTF16-V" || CMapName == "83pv-RKSJ-H" || CMapName == "90ms-RKSJ-H" || CMapName == "90ms-RKSJ-V" || CMapName == "90msp-RKSJ-H" || CMapName == "90msp-RKSJ-V" || CMapName == "90pv-RKSJ-H" || CMapName == "Add-RKSJ-H" || CMapName == "Add-RKSJ-V" || CMapName == "EUC-H" || CMapName == "EUC-V" || CMapName == "Ext-RKSJ-H" || CMapName == "Ext-RKSJ-V" || CMapName == "H" || CMapName == "V" || CMapName == "UniJIS-UCS2-H" || CMapName == "UniJIS-UCS2-V" || CMapName == "UniJIS-UCS2-HW-H" || CMapName == "UniJIS-UCS2-HW-V" || CMapName == "UniJIS-UTF16-H" || CMapName == "UniJIS-UTF16-V" || CMapName == "KSC-EUC-H" || CMapName == "KSC-EUC-V" || CMapName == "KSCms-UHC-H" || CMapName == "KSCms-UHC-V" || CMapName == "KSCms-UHC-HW-H" || CMapName == "KSCms-UHC-HW-V" || CMapName == "KSCpc-EUC-H" || CMapName == "UniKS-UCS2-H" || CMapName == "UniKS-UCS2-V" || CMapName == "UniKS-UTF16-H" || CMapName == "UniKS-UTF16-V"`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO32000-1:2008, 9.7.5.2, Table 118
+  * ISO 32000-1:2008, 9.7.5.2, Table 118
 
 ## Rule 7.21.4.1-1
 
@@ -1380,13 +1438,13 @@ Text rendering mode 3 specifies that glyphs are not stroked, filled or used as a
 * Test condition: `Subtype == "Type3" || Subtype == "Type0" || renderingMode == 3 || fontFile_size == 1`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO32000-1:2008, 9.9
+  * ISO 32000-1:2008, 9.9
 
 ## Rule 7.21.4.1-2
 
 ### Requirement
 
->*Embedded fonts shall define all glyphs referenced for rendering within the conforming file. A font referenced for use solely in rendering mode 3 is therefore not rendered and is thus exempt from the embedding requirement. In all cases for TrueType fonts that are to be rendered, character codes shall be able to be mapped to glyphs according to ISO 32000-1:2008, 9.6.6.4 without the use of a non-standard mapping chosen by the conforming processor.*
+>*Embedded fonts shall define all glyphs referenced for rendering within the conforming file. A font referenced solely in text rendering mode 3 is not rendered and is thus exempt from the requirements that impact the visual representation of the glyphs of a font. In all cases for TrueType fonts that are to be rendered, character codes shall be able to be mapped to glyphs according to ISO 32000-1:2008, 9.6.6.4 without the use of a non-standard mapping chosen by the conforming processor.*
 
 ### Error details
 
@@ -1408,7 +1466,7 @@ Times−BoldItalic Helvetica−BoldOblique Courier−BoldOblique
 * Test condition: `renderingMode == 3 || isGlyphPresent == null || isGlyphPresent == true`
 * Specification: ISO 14289-1:2014
 * Additional references:
-  * ISO32000-1:2008, 9.6.6.4
+  * ISO 32000-1:2008, 9.6.6.4
 
 ## Rule 7.21.4.2-1
 
@@ -1435,7 +1493,7 @@ A CharSet entry in the Descriptor dictionary of a Type1 font incorrectly lists g
 A CIDSet entry in the Font descriptor does not correctly identify all glyphs present in the embedded font subset
 
 * Object type: `PDCIDFont`
-* Test condition: `fontFile_size == 0 || fontName.search(/[A-Z]{6}\+/) != 0 || CIDSet_size == 0 || cidSetListsAllGlyphs == true`
+* Test condition: `fontFile_size == 0 || fontName.search(/[A-Z]{6}\+/) != 0 || containsCIDSet == false || cidSetListsAllGlyphs == true`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.21.5-1
@@ -1536,7 +1594,7 @@ The glyph can not be mapped to Unicode
 
 ### Error details
 
-The glyph has an invalid Unicode value, which is either 0, or is equal to U+FEFF or U+FFFE
+The glyph has an invalid Unicode value, which is either 0, or is equal to U+FEFF or U+FFFE.
 
 The font dictionary of all fonts, regardless of their rendering mode usage, shall include a ToUnicode entry whose value is a CMap stream object that maps character codes for at least all referenced glyphs to Unicode values, as described in ISO 32000-1:2008, 9.10.3, unless the font meets at least one of the following four conditions:
 - fonts that use the predefined encodings MacRomanEncoding, MacExpertEncoding or WinAnsiEncoding;
@@ -1563,4 +1621,3 @@ The document contains a reference to the .notdef glyph
 * Object type: `Glyph`
 * Test condition: `name != ".notdef"`
 * Specification: ISO 14289-1:2014
-

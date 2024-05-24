@@ -63,7 +63,7 @@ Property "rev" of the PDF/UA Identification Schema has an invalid namespace pref
 
 ### Error details
 
-The value of "pdfuaid:rev" not the four digit year
+The value of "pdfuaid:rev" is not the four digit year
 
 * Object type: `PDFUAIdentification`
 * Test condition: `/^\d{4}$/.test(rev)`
@@ -154,7 +154,6 @@ A circular mapping exists. This indicates that the structure tree of the PDF doc
 ### Error details
 
 A structure type is role mapped to other structure type in the same namespace. It is not permitted to redefine semantics of structure elements within the same namespace. It is however permitted to map structure element types from one namespace to another namespace.
-
 
 * Object type: `PDStructElem`
 * Test condition: `roleMapToSameNamespaceTag == null`
@@ -274,6 +273,20 @@ Ref entry in the FENote does not reference structure elements, while these struc
 
 ### Requirement
 
+>*Real content that refers to footnotes or endnotes (real content enclosed in FENote structure elements) shall use the Ref entry on the referring structure element to reference the FENote. The corresponding FENote shall also use the Ref entry to identify all citations that reference it*
+
+### Error details
+
+Ref entry in the FENote reference structure elements, while these structure elements do not reference this FENote
+
+* Object type: `SEFENote`
+* Test condition: `ghostRefs == null`
+* Specification: ISO 14289-2:202X
+
+## Rule 8.2.5.14-4
+
+### Requirement
+
 >*The value of the NoteType attribute of the FENote structure element shall be Footnote, Endnote or None*
 
 ### Error details
@@ -388,7 +401,7 @@ The LI structure element contains real content as its direct child instead of en
 
 ### Requirement
 
->*Tables shall be regular. Table cell shall not have intersection with other cells*
+>*Tables shall be regular. A table cell shall not have intersection with other cells*
 
 ### Error details
 
@@ -529,7 +542,7 @@ The math structure type is nested within tag other than Formula. The math struct
 Real content maps to Unicode PUA values, but ActualText and Alt entry are not present. Unicode Private Use Area (PUA) is a range of code points that, by definition, will not be assigned characters by the Unicode. It is required that any such code points in PDF are accompanied with either replacement text (specified via ActualText entry) or with an alternative description (via Alt entry). 
 
 * Object type: `Glyph`
-* Test condition: `unicodePUA == false || actualTextPresent == true || altPresent == true`
+* Test condition: `isRealContent == false || unicodePUA == false || actualTextPresent == true || altPresent == true`
 * Specification: ISO 14289-2:202X
 
 ## Rule 8.4.3-2
@@ -784,7 +797,7 @@ The glyph can not be mapped to Unicode
 * Test condition: `toUnicode != null`
 * Specification: ISO 14289-2:202X
 * Additional references:
-  * ISO 14289-2:2014, 8.4.5.8
+  * ISO 14289-2:2024, 8.4.5.8
   * ISO 32000-2:2020, 9.10.3
 
 ## Rule 8.4.5.8-2
@@ -816,23 +829,6 @@ The document contains a reference to the .notdef glyph
 * Specification: ISO 14289-2:202X
 * Additional references:
   * ISO 32000-2:2020, 9.7.6.3
-
-## Rule 8.5.1-1
-
-### Requirement
-
->*Real content that does not possess the semantics of text objects and does not have an alternate textual representation shall be enclosed within Figure or Formula structure elements as appropriate*
-
-### Error details
-
-Real content that does not possess the semantics of text objects (such as lineart or an image) and does not have an alternate textual representation is not enclosed within Figure or Formula structure elements
-
-* Object type: `SESimpleContentItem`
-* Test condition: `itemType == 'text' || isTaggedContent == false || ActualText != null || isArtifact == true || isFigure == true || isFormula == true`
-* Specification: ISO 14289-2:202X
-* Additional references:
-  * ISO 32000-2:2020, 14.8.4.8.5
-  * ISO 32000-2:2020, 14.8.4.8.6
 
 ## Rule 8.6-1
 
@@ -889,7 +885,7 @@ AS key is present in the optional content configuration dictionary. AS entry is 
 
 ### Error details
 
-Destination in Outline item or Link annotation is not a structure destination. Structure destinations define the target of a link as a structure element in the document, rather than a particular rectangle on the page. 
+Destination in Outline item, OpenAction or Link annotation is not a structure destination. Structure destinations define the target of a link as a structure element in the document, rather than a particular rectangle on the page. 
 
 * Object type: `PDDestination`
 * Test condition: `isStructDestination == true`
@@ -914,26 +910,6 @@ Destination in GoTo action is not a structure destination. Structure destination
 * Additional references:
   * ISO 32000-2:2020, 12.3.2
   * ISO 32000-2:2020, 12.3.2.3
-
-## Rule 8.9.2.1-1
-
-### Requirement
-
->*Annotations shall be included in the structure tree unless explicitly excluded by the specification (popups, printer marks, invisible annotations)*
-
-### Error details
-
-Annotation is not included in the structure tree
-
-* Object type: `PDAnnot`
-* Test condition: `(structParentType != null && isArtifact == false) || (Subtype == "Popup") || (Subtype == "PrinterMark") || (Subtype == "Widget" && width == 0 && height == 0) || ((F & 1) == 1) || ((F & 32) == 1 && (F & 256) == 0) `
-* Specification: ISO 14289-2:202X
-* Additional references:
-  * ISO 32000-2:2020, 12.5
-  * ISO 14289-2:202x, 8.9.2.2
-  * ISO 14289-2:202x, 8.9.2.4.9
-  * ISO 14289-2:202x, 8.9.2.4.13
-  * ISO 14289-2:202x, 8.9.2.4.14
 
 ## Rule 8.9.2.2-1
 

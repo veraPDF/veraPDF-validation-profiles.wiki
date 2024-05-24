@@ -749,6 +749,23 @@ However, the interpolation algorithm is implementation-dependent and is not spec
 * Additional references:
   * PDF 1.4 Reference, 4.8.4, Image interpolation
 
+## Rule 6.2.4-4
+
+### Requirement
+
+>*If an Image dictionary contains the BitsPerComponent key, its value shall be 1, 2, 4 or 8*
+
+### Error details
+
+The value of the BitsPerComponent key in the Image dictionary is not equal to 1, 2, 4 or 8
+
+* Object type: `PDXImage`
+* Test condition: `BitsPerComponent == null || BitsPerComponent == 1 || BitsPerComponent == 2 || BitsPerComponent == 4 || BitsPerComponent == 8`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+* Additional references:
+  * PDF 1.4 Reference, 4.8.4, Table 4.35
+
 ## Rule 6.2.5-1
 
 ### Requirement
@@ -1221,7 +1238,7 @@ The CIDSet stream data is organized as a table of bits indexed by CID. The bits 
 See also [rule 6.3.5-2](#rule-635-2).
 
 * Object type: `PDCIDFont`
-* Test condition: `fontName.search(/[A-Z]{6}\+/) != 0 || (CIDSet_size == 1 && cidSetListsAllGlyphs == true)`
+* Test condition: `fontName.search(/[A-Z]{6}\+/) != 0 || (containsCIDSet == true && cidSetListsAllGlyphs == true)`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
@@ -1555,7 +1572,7 @@ Annotation's color or interior color is used without specifying RGB-based destin
 These provisions ensure that the device colour spaces used in annotations by mechanisms other than an appearance stream are indirectly defined by means of the PDF/A-1 OutputIntent. See also [rule 6.2.3-2](#rule-623-2).
 
 * Object type: `PDAnnot`
-* Test condition: `(C_size == 0 && IC_size == 0) || gOutputCS == "RGB "`
+* Test condition: `(containsC == false && containsIC == false) || gOutputCS == "RGB "`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 
@@ -1775,11 +1792,11 @@ However, all other non-document Metadata streams may not conform to XMP or even 
 
 ### Requirement
 
->*The value of CreationDate entry from the document information dictionary, if present, and its analogous XMP property xmp:CreateDate shall be equivalent.*
+>*The value of CreationDate entry from the document information dictionary, if present, and its analogous XMP property "xmp:CreateDate" shall be equivalent.*
 
 ### Error details
 
-The value of CreationDate entry from the document Info dictionary and its matching XMP property xmp:CreateDate are not equivalent
+The value of CreationDate entry from the document Info dictionary and its matching XMP property "xmp:CreateDate" are not equivalent
 
 The explicit requirement for equivalence between the values of document information dictionary entries and their analogous XMP properties has the implicit effect of providing unambiguous interpretation of that property's value.
 
@@ -1794,11 +1811,11 @@ The explicit requirement for equivalence between the values of document informat
 
 ### Requirement
 
->*The value of Title entry from the document information dictionary, if present, and its analogous XMP property dc:title['x-default'] shall be equivalent.*
+>*The value of Title entry from the document information dictionary, if present, and its analogous XMP property "dc:title['x-default']" shall be equivalent.*
 
 ### Error details
 
-The value of Title entry from the document Info dictionary and its matching XMP property dc:title['x-default'] are not equivalent
+The value of Title entry from the document Info dictionary and its matching XMP property "dc:title['x-default']" are not equivalent
 
 * Object type: `CosInfo`
 * Test condition: `Title == null || Title == XMPTitle`
@@ -1811,11 +1828,11 @@ The value of Title entry from the document Info dictionary and its matching XMP 
 
 ### Requirement
 
->*The value of Author entry from the document information dictionary, if present, and its analogous XMP property dc:creator shall be equivalent. dc:creator shall contain exactly one entry*
+>*The value of Author entry from the document information dictionary, if present, and its analogous XMP property "dc:creator" shall be equivalent. dc:creator shall contain exactly one entry*
 
 ### Error details
 
-The value of Author entry from the document Info dictionary and its matching XMP property dc:creator are not equivalent
+The value of Author entry from the document Info dictionary and its matching XMP property "dc:creator" are not equivalent
 
 * Object type: `CosInfo`
 * Test condition: `Author == null || (Author == XMPCreator && XMPCreatorSize == 1)`
@@ -1828,11 +1845,11 @@ The value of Author entry from the document Info dictionary and its matching XMP
 
 ### Requirement
 
->*The value of Subject entry from the document information dictionary, if present, and its analogous XMP property dc:description['x-default'] shall be equivalent.*
+>*The value of Subject entry from the document information dictionary, if present, and its analogous XMP property "dc:description['x-default']" shall be equivalent.*
 
 ### Error details
 
-The value of Subject entry from the document Info dictionary and its matching XMP property dc:description['x-default'] are not equivalent
+The value of Subject entry from the document Info dictionary and its matching XMP property "dc:description['x-default']" are not equivalent
 
 * Object type: `CosInfo`
 * Test condition: `Subject == null || Subject == XMPDescription`
@@ -1845,11 +1862,11 @@ The value of Subject entry from the document Info dictionary and its matching XM
 
 ### Requirement
 
->*The value of Keywords entry from the document information dictionary, if present, and its analogous XMP property pdf:Keywords shall be equivalent.*
+>*The value of Keywords entry from the document information dictionary, if present, and its analogous XMP property "pdf:Keywords" shall be equivalent.*
 
 ### Error details
 
-The value of Keywords entry from the document Info dictionary and its matching XMP property pdf:Keywords are not equivalent
+The value of Keywords entry from the document Info dictionary and its matching XMP property "pdf:Keywords" are not equivalent
 
 * Object type: `CosInfo`
 * Test condition: `Keywords == null || Keywords == XMPKeywords`
@@ -1862,11 +1879,11 @@ The value of Keywords entry from the document Info dictionary and its matching X
 
 ### Requirement
 
->*The value of Creator entry from the document information dictionary, if present, and its analogous XMP property xmp:CreatorTool shall be equivalent.*
+>*The value of Creator entry from the document information dictionary, if present, and its analogous XMP property "xmp:CreatorTool" shall be equivalent.*
 
 ### Error details
 
-The value of Creator entry from the document Info dictionary and its matching XMP property xmp:CreatorTool are not equivalent
+The value of Creator entry from the document Info dictionary and its matching XMP property "xmp:CreatorTool" are not equivalent
 
 * Object type: `CosInfo`
 * Test condition: `Creator == null || Creator == XMPCreatorTool`
@@ -1879,11 +1896,11 @@ The value of Creator entry from the document Info dictionary and its matching XM
 
 ### Requirement
 
->*The value of Producer entry from the document information dictionary, if present, and its analogous XMP property pdf:Producer shall be equivalent.*
+>*The value of Producer entry from the document information dictionary, if present, and its analogous XMP property "pdf:Producer" shall be equivalent.*
 
 ### Error details
 
-The value of Producer entry from the document Info dictionary and its matching XMP property pdf:Producer are not equivalent
+The value of Producer entry from the document Info dictionary and its matching XMP property "pdf:Producer" are not equivalent
 
 * Object type: `CosInfo`
 * Test condition: `Producer == null || Producer == XMPProducer`
@@ -1896,11 +1913,11 @@ The value of Producer entry from the document Info dictionary and its matching X
 
 ### Requirement
 
->*The value of ModDate entry from the document information dictionary, if present, and its analogous XMP property xmp:ModifyDate shall be equivalent.*
+>*The value of ModDate entry from the document information dictionary, if present, and its analogous XMP property "xmp:ModifyDate" shall be equivalent.*
 
 ### Error details
 
-The value of ModDate entry from the document Info dictionary and its matching XMP property xmp:ModifyDate are not equivalent
+The value of ModDate entry from the document Info dictionary and its matching XMP property "xmp:ModifyDate" are not equivalent
 
 * Object type: `CosInfo`
 * Test condition: `doModDatesMatch != false`
@@ -2312,7 +2329,7 @@ The document metadata stream does not contain a PDF/A Identification Schema.
 
 ### Requirement
 
->*The value of pdfaid:part shall be the part number of ISO 19005 to which the file conforms.*
+>*The value of "pdfaid:part" shall be the part number of ISO 19005 to which the file conforms.*
 
 ### Error details
 
@@ -2327,7 +2344,7 @@ The "part" property of the PDF/A Identification Schema is not equal to 1 for a P
 
 ### Requirement
 
->*A Level A conforming file shall specify the value of pdfaid:conformance as A. A Level B conforming file shall specify the value of pdfaid:conformance as B.*
+>*A Level A conforming file shall specify the value of "pdfaid:conformance" as A. A Level B conforming file shall specify the value of "pdfaid:conformance" as B.*
 
 ### Error details
 
@@ -2353,11 +2370,11 @@ As Level B requirements form a strict subset of Level A requirements, validation
 
 ### Requirement
 
->*Property part of the PDF/A Identification Schema shall have namespace prefix pdfaid*
+>*Property "part" of the PDF/A Identification Schema shall have namespace prefix "pdfaid"*
 
 ### Error details
 
-Property part of the PDF/A Identification Schema has an invalid namespace prefix
+Property "part" of the PDF/A Identification Schema has an invalid namespace prefix
 
 * Object type: `PDFAIdentification`
 * Test condition: `partPrefix == null || partPrefix == "pdfaid"`
@@ -2368,11 +2385,11 @@ Property part of the PDF/A Identification Schema has an invalid namespace prefix
 
 ### Requirement
 
->*Property conformance of the PDF/A Identification Schema shall have namespace prefix pdfaid*
+>*Property "conformance" of the PDF/A Identification Schema shall have namespace prefix "pdfaid"*
 
 ### Error details
 
-Property conformance of the PDF/A Identification Schema has an invalid namespace prefix
+Property "conformance" of the PDF/A Identification Schema has an invalid namespace prefix
 
 * Object type: `PDFAIdentification`
 * Test condition: `conformancePrefix == null || conformancePrefix == "pdfaid"`
@@ -2383,11 +2400,11 @@ Property conformance of the PDF/A Identification Schema has an invalid namespace
 
 ### Requirement
 
->*Property amd of the PDF/A Identification Schema shall have namespace prefix pdfaid*
+>*Property "amd" of the PDF/A Identification Schema shall have namespace prefix "pdfaid"*
 
 ### Error details
 
-Property amd of the PDF/A Identification Schema has an invalid namespace prefix
+Property "amd" of the PDF/A Identification Schema has an invalid namespace prefix
 
 * Object type: `PDFAIdentification`
 * Test condition: `amdPrefix == null || amdPrefix == "pdfaid"`
@@ -2443,7 +2460,7 @@ The logical structure of a document is described by a hierarchy of objects calle
 Non-standard structure type is not mapped to a standard type.
 
 * Object type: `SENonStandard`
-* Test condition: `circularMappingExist == true`
+* Test condition: `isNotMappedToStandardType == false`
 * Specification: ISO 19005-1:2005
 * Levels: A
 * Additional references: 
@@ -2474,7 +2491,7 @@ A circular mapping exists.
 
 ### Error details
 
-The Lang value is invalid.
+Value of the Lang entry is not a Language-Tag
 
 * Object type: `CosLang`
 * Test condition: `unicodeValue == '' || /^[a-zA-Z]{1,8}(-[a-zA-Z]{1,8})*$/.test(unicodeValue)`

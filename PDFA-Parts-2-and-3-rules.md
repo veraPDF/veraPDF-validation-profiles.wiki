@@ -50,7 +50,7 @@ External file references can be made more reliable by including a file identifie
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
-  * ISO32000-1:2008, 14.4
+  * ISO 32000-1:2008, 14.4
 
 ## Rule 6.1.3-2
 
@@ -87,7 +87,7 @@ The trailer of a PDF file enables an application reading the file to quickly fin
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
-  * ISO32000-1:2008, 7.5.5
+  * ISO 32000-1:2008, 7.5.5
 
 ## Rule 6.1.4-2
 
@@ -246,7 +246,7 @@ In such situations, the sequence of bytes (after expansion of NUMBER SIGN sequen
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
-  * ISO32000-1:2008, 7.3.5
+  * ISO 32000-1:2008, 7.3.5
 
 ## Rule 6.1.9-1
 
@@ -528,7 +528,7 @@ The embedded PDF/A Output Intent colour profile has invalid header
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
-  * ISO32000-1:2008, 14.11.5
+  * ISO 32000-1:2008, 14.11.5
 
 
 ## Rule 6.2.3-2
@@ -674,7 +674,7 @@ A colorant of the DeviceN or NChannel color space is not defined in the Colorant
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
-  * ISO32000-1:2008, 8.6.6.5, Table 71
+  * ISO 32000-1:2008, 8.6.6.5, Table 71
 
 ## Rule 6.2.4.4-2
 
@@ -687,7 +687,7 @@ A colorant of the DeviceN or NChannel color space is not defined in the Colorant
 Several occurrences of a Separation colour space with the same name are not consistent
 
 * Object type: `PDSeparation`
-* Test condition: `name == 'All' || name == 'None' || areTintAndAlternateConsistent == true`
+* Test condition: `areTintAndAlternateConsistent == true`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 
@@ -787,7 +787,7 @@ Custom TransferFunction in a Halftone dictionary is not permitted for primary (C
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
-  * ISO32000-1:2008, Table 130
+  * ISO 32000-1:2008, Table 130
 
 ## Rule 6.2.6-1
 
@@ -863,6 +863,23 @@ However, the interpolation algorithm is implementation-dependent and is not spec
 * Test condition: `Interpolate == false`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
+
+## Rule 6.2.8-4
+
+### Requirement
+
+>*If an Image dictionary contains the BitsPerComponent key, its value shall be 1, 2, 4, 8 or 16*
+
+### Error details
+
+The value of the BitsPerComponent key in the Image dictionary is not equal to 1, 2, 4, 8 or 16
+
+* Object type: `PDXImage`
+* Test condition: `BitsPerComponent == null || BitsPerComponent == 1 || BitsPerComponent == 2 || BitsPerComponent == 4 || BitsPerComponent == 8 || BitsPerComponent == 16`
+* Specification: ISO 19005-2:2011, ISO 19005-3:2012
+* Levels: A, B, U
+* Additional references:
+    * ISO 32000-1:2008, 8.9.5.1, Table 89
 
 ## Rule 6.2.8.3-1
 
@@ -1007,7 +1024,7 @@ The document uses the blend mode not defined in ISO 32000-1:2008.
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
-  * ISO32000-1:2008, 11.3.5, Tables 136-137
+  * ISO 32000-1:2008, 11.3.5, Tables 136-137
 
 ## Rule 6.2.10-2
 
@@ -1026,7 +1043,7 @@ PDF transparency (as described in ISO 32000-1:2008, Clause 11) may be used in a 
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
-  * ISO32000-1:2008, 11.3.4
+  * ISO 32000-1:2008, 11.3.4
 
 ## Rule 6.2.11.2-1
 
@@ -1045,10 +1062,10 @@ A Font dictionary has missing or invalid Type entry
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
-  * ISO32000-1:2008, 9.6.2.1, Table 111
-  * ISO32000-1:2008, 9.6.5, Table 112
-  * ISO32000-1:2008, 9.7.4.1, Table 117
-  * ISO32000-1:2008, 9.7.6.1, Table 121
+  * ISO 32000-1:2008, 9.6.2.1, Table 111
+  * ISO 32000-1:2008, 9.6.5, Table 112
+  * ISO 32000-1:2008, 9.7.4.1, Table 117
+  * ISO 32000-1:2008, 9.7.6.1, Table 121
 
 ## Rule 6.2.11.2-2
 
@@ -1070,12 +1087,12 @@ The correct value of the Subtype entry in the font dictionary is critical for th
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
-  * ISO32000-1:2008, 9.6.2.1, Table 111
-  * ISO32000-1:2008, 9.6.2.3
-  * ISO32000-1:2008, 9.6.3
-  * ISO32000-1:2008, 9.6.5, Table 112
-  * ISO32000-1:2008, 9.7.4.1, Table 117
-  * ISO32000-1:2008, 9.7.6.1, Table 121
+  * ISO 32000-1:2008, 9.6.2.1, Table 111
+  * ISO 32000-1:2008, 9.6.2.3
+  * ISO 32000-1:2008, 9.6.3
+  * ISO 32000-1:2008, 9.6.5, Table 112
+  * ISO 32000-1:2008, 9.7.4.1, Table 117
+  * ISO 32000-1:2008, 9.7.6.1, Table 121
 
 ## Rule 6.2.11.2-3
 
@@ -1098,9 +1115,9 @@ For TrueType fonts the value of BaseFont is determined in one of two ways. It is
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
-  * ISO32000-1:2008, 9.6.2.1, Table 111
-  * ISO32000-1:2008, 9.7.4.1, Table 117
-  * ISO32000-1:2008, 9.7.6.1, Table 121
+  * ISO 32000-1:2008, 9.6.2.1, Table 111
+  * ISO 32000-1:2008, 9.7.4.1, Table 117
+  * ISO 32000-1:2008, 9.7.6.1, Table 121
 
 ## Rule 6.2.11.2-4
 
@@ -1128,8 +1145,8 @@ These fonts, or their font metrics and suitable substitution fonts, are guarante
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
-  * ISO32000-1:2008, 9.6.2.1, Table 111
-  * ISO32000-1:2008, 9.6.5, Table 112
+  * ISO 32000-1:2008, 9.6.2.1, Table 111
+  * ISO 32000-1:2008, 9.6.5, Table 112
 
 ## Rule 6.2.11.2-5
 
@@ -1150,8 +1167,8 @@ See also [rule 6.2.11.2-4](#rule-62112-4).
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
-  * ISO32000-1:2008, 9.6.2.1, Table 111
-  * ISO32000-1:2008, 9.6.5, Table 112
+  * ISO 32000-1:2008, 9.6.2.1, Table 111
+  * ISO 32000-1:2008, 9.6.5, Table 112
 
 ## Rule 6.2.11.2-6
 
@@ -1172,8 +1189,8 @@ See also [rule 6.2.11.2-4](#rule-62112-4).
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
-  * ISO32000-1:2008, 9.6.2.1, Table 111
-  * ISO32000-1:2008, 9.6.5, Table 112
+  * ISO 32000-1:2008, 9.6.2.1, Table 111
+  * ISO 32000-1:2008, 9.6.5, Table 112
 
 ## Rule 6.2.11.2-7
 
@@ -1190,7 +1207,7 @@ Unsupported font file format of the embedded font.
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
-  * ISO32000-1:2008, 9.9, Table 126,
+  * ISO 32000-1:2008, 9.9, Table 126,
   * Adobe Technical Note #5176, The Compact Font Format Specification,
   * OpenType Font Specification 1.4, December 2004, Microsoft
 
@@ -1232,7 +1249,7 @@ If the TrueType font program is embedded, the Type 2 CIDFont dictionary must con
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
-  * ISO32000-1:2008, 9.7.4, Table 117
+  * ISO 32000-1:2008, 9.7.4, Table 117
 
 ## Rule 6.2.11.3.3-1
 
@@ -1264,7 +1281,7 @@ A non-standard CMap is not embedded
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
-  * ISO32000-1:2008, 9.7.5.2, Table 118
+  * ISO 32000-1:2008, 9.7.5.2, Table 118
 
 ## Rule 6.2.11.3.3-2
 
@@ -1300,7 +1317,7 @@ A CMap references another non-standard CMap
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
-  * ISO32000-1:2008, 9.7.5.2, Table 118
+  * ISO 32000-1:2008, 9.7.5.2, Table 118
 
 ## Rule 6.2.11.4.1-1
 
@@ -1319,7 +1336,7 @@ Text rendering mode 3 specifies that glyphs are not stroked, filled or used as a
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
-  * ISO32000-1:2008, 9.9
+  * ISO 32000-1:2008, 9.9
 
 ## Rule 6.2.11.4.1-2
 
@@ -1342,7 +1359,7 @@ There is no exemption from the requirements of this rule for the 14 standard Typ
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references:
-    * ISO32000-1:2008, 9.6.6.4
+    * ISO 32000-1:2008, 9.6.6.4
 
 ## Rule 6.2.11.4.2-1
 
@@ -1370,7 +1387,7 @@ A CharSet entry in the Descriptor dictionary of a Type1 font incorrectly lists g
 A CIDSet entry in the Font descriptor does not correctly identify all glyphs present in the embedded font subset.
 
 * Object type: `PDCIDFont`
-* Test condition: `fontFile_size == 0 || fontName.search(/[A-Z]{6}\+/) != 0 || CIDSet_size == 0 || cidSetListsAllGlyphs == true`
+* Test condition: `fontFile_size == 0 || fontName.search(/[A-Z]{6}\+/) != 0 || containsCIDSet == false || cidSetListsAllGlyphs == true`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 
@@ -1410,7 +1427,7 @@ The embedded font program for a non-symbolic TrueType font does not contain non-
 
 ### Requirement
 
->*All non-symbolic TrueType fonts shall have either MacRomanEncoding or WinAnsiEncoding as the value for the Encoding key in the Font dictionary or as the value for the BaseEncoding key in the dictionary which is the value of the Encoding key in the Font dictionary. In addition, no non-symbolic TrueType font shall define a Differences array unless all of the glyph names in the Differences array are listed in the Adobe Glyph List and the embedded font program contains at least the Microsoft Unicode (3,1 – Platform ID=3, Encoding ID=1) encoding in the 'cmap' table.*
+>*All non-symbolic TrueType fonts shall have either MacRomanEncoding or WinAnsiEncoding as the value for the Encoding key in the Font dictionary or as the value for the BaseEncoding key dictionary that is the value of the Encoding key in the Font dictionary. In addition, all non-symbolic TrueType fonts shall not define a Differences array unless all of the glyph names in the Differences array are listed in the Adobe Glyph List and the embedded font program contains at least the Microsoft Unicode (3,1 – Platform ID = 3, Encoding ID = 1) encoding in the 'cmap' table.*
 
 ### Error details
 
@@ -1476,7 +1493,7 @@ The glyph can not be mapped to Unicode
 
 ### Error details
 
-The glyph has an invalid Unicode value, which is either 0, or is equal to U+FEFF or U+FFFE.
+The glyph has Unicode value 0, U+FEFF or U+FFFE, which is invalid by Unicode standard.
 
 The font dictionary of all fonts, regardless of their rendering mode usage, shall include a ToUnicode entry whose value is a CMap stream object that maps character codes for at least all referenced glyphs to Unicode values, as described in ISO 32000-1:2008, 9.10.3, unless the font meets at least one of the following four conditions:
 - fonts that use the predefined encodings MacRomanEncoding, MacExpertEncoding or WinAnsiEncoding;
@@ -1669,7 +1686,7 @@ See also [rule 6.3.3-2](#rule-633-2).
 
 ### Requirement
 
->*A Widget annotation dictionary shall not contains the A or AA keys.*
+>*A Widget annotation dictionary shall not contain the A or AA keys.*
 
 ### Error details
 
@@ -1686,7 +1703,7 @@ Such actions may modify the values of the forms and alter the visual representat
 
 ### Requirement
 
->*A Field dictionary shall not contains the A or AA keys.*
+>*A Field dictionary shall not contain the A or AA keys.*
 
 ### Error details
 
@@ -1822,7 +1839,7 @@ Support for multimedia content is outside the scope of PDF/A-2 and PDF/A-3. The 
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
-  * ISO32000-1:2008, 12.6.4.1, Table 198
+  * ISO 32000-1:2008, 12.6.4.1, Table 198
 
 ## Rule 6.5.1-2
 
@@ -1841,7 +1858,7 @@ In response to each of the four allowed named actions, conforming interactive re
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
-  * ISO32000-1:2008, 12.6.4.11, Table 211
+  * ISO 32000-1:2008, 12.6.4.11, Table 211
 
 ## Rule 6.5.2-1
 
@@ -1896,7 +1913,7 @@ A metadata stream can be attached to a document through the Metadata entry in th
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
 * Additional references: 
-  * ISO 32000-1, 14.3.2
+  * ISO 32000-1:2008, 14.3.2
 
 
 ## Rule 6.6.2.1-2
@@ -2307,7 +2324,7 @@ The document metadata stream doesn't contains PDF/A Identification Schema.
 
 ### Requirement
 
->*The value of pdfaid:part shall be the part number of ISO 19005 to which the file conforms.*
+>*The value of "pdfaid:part" shall be the part number of ISO 19005 to which the file conforms.*
 
 ### Error details
 
@@ -2322,7 +2339,7 @@ The "part" property of the PDF/A Identification Schema is does not match the PDF
 
 ### Requirement
 
->*A Level A conforming file shall specify the value of pdfaid:conformance as A. A Level B conforming file shall specify the value of pdfaid:conformance as B. A Level U conforming file shall specify the value of pdfaid:conformance as U.*
+>*A Level A conforming file shall specify the value of "pdfaid:conformance" as A. A Level B conforming file shall specify the value of "pdfaid:conformance" as B. A Level U conforming file shall specify the value of "pdfaid:conformance" as U.*
 
 ### Error details
 
@@ -2349,11 +2366,11 @@ As Level U requirements form a strict subset of Level A requirements, validation
 
 ### Requirement
 
->*Property part of the PDF/A Identification Schema shall have namespace prefix pdfaid*
+>*Property "part" of the PDF/A Identification Schema shall have namespace prefix "pdfaid"*
 
 ### Error details
 
-Property part of the PDF/A Identification Schema has an invalid namespace prefix
+Property "part" of the PDF/A Identification Schema has an invalid namespace prefix
 
 * Object type: `PDFAIdentification`
 * Test condition: `partPrefix == null || partPrefix == "pdfaid"`
@@ -2364,11 +2381,11 @@ Property part of the PDF/A Identification Schema has an invalid namespace prefix
 
 ### Requirement
 
->*Property conformance of the PDF/A Identification Schema shall have namespace prefix pdfaid*
+>*Property "conformance" of the PDF/A Identification Schema shall have namespace prefix "pdfaid"*
 
 ### Error details
 
-Property conformance of the PDF/A Identification Schema has an invalid namespace prefix
+Property "conformance" of the PDF/A Identification Schema has an invalid namespace prefix
 
 * Object type: `PDFAIdentification`
 * Test condition: `conformancePrefix == null || conformancePrefix == "pdfaid"`
@@ -2379,11 +2396,11 @@ Property conformance of the PDF/A Identification Schema has an invalid namespace
 
 ### Requirement
 
->*Property amd of the PDF/A Identification Schema shall have namespace prefix pdfaid*
+>*Property "amd" of the PDF/A Identification Schema shall have namespace prefix "pdfaid"*
 
 ### Error details
 
-Property amd of the PDF/A Identification Schema has an invalid namespace prefix
+Property "amd" of the PDF/A Identification Schema has an invalid namespace prefix
 
 * Object type: `PDFAIdentification`
 * Test condition: `amdPrefix == null || amdPrefix == "pdfaid"`
@@ -2394,11 +2411,11 @@ Property amd of the PDF/A Identification Schema has an invalid namespace prefix
 
 ### Requirement
 
->*Property corr of the PDF/A Identification Schema shall have namespace prefix pdfaid*
+>*Property "corr" of the PDF/A Identification Schema shall have namespace prefix "pdfaid"*
 
 ### Error details
 
-Property corr of the PDF/A Identification Schema has an invalid namespace prefix
+Property "corr" of the PDF/A Identification Schema has an invalid namespace prefix
 
 * Object type: `PDFAIdentification`
 * Test condition: `corrPrefix == null || corrPrefix == "pdfaid"`
@@ -2422,7 +2439,7 @@ This setting indicates that the file conforms to the Tagged PDF conventions.
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A
 * Additional references: 
-  * ISO 32000-1, 14.7.1
+  * ISO 32000-1:2008, 14.7.1
 
 ## Rule 6.7.3.3-1
 
@@ -2454,7 +2471,7 @@ The logical structure of a document is described by a hierarchy of objects calle
 Non-standard structure type is not mapped to a standard type, or a circular mapping for this structure type is detected.
 
 * Object type: `SENonStandard`
-* Test condition: `false`
+* Test condition: `isNotMappedToStandardType == false`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A
 * Additional references: 
@@ -2477,6 +2494,23 @@ A circular mapping exists.
 * Additional references:
     * ISO 32000-1:2008, 14.8.4
 
+## Rule 6.7.3.4-3
+
+### Requirement
+
+>*Standard tags shall not be remapped to a non-standard type*
+
+### Error details
+
+A standard structure type is remapped to a non-standard type
+
+* Object type: `SENonStandard`
+* Test condition: `remappedStandardType == null`
+* Specifications: ISO 19005-2:2011, ISO 19005-3:2012
+* Levels: A
+* Additional references:
+    * ISO 32000-1:2008, 14.8.4
+
 ## Rule 6.7.4-1
 
 ### Requirement
@@ -2486,7 +2520,7 @@ A language identifier shall either be the empty text string, to indicate that th
 
 ### Error details
 
-The Lang value is invalid.
+Value of the Lang entry is not a Language-Tag
 
 * Object type: `CosLang`
 * Test condition: `unicodeValue == '' || /^[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*$/.test(unicodeValue)`
@@ -2530,11 +2564,11 @@ The file specification dictionary for an embedded file does not contain either F
 
 ### Requirement
 
->*In order to enable identification of the relationship between the file specification dictionary and the content that is referring to it, a new (required) key has been defined and its presence (in the dictionary) is required.*
+>*The file specification dictionary shall contain key AFRelationship of type Name identifying the relationship between the embedded file and the content of the document*
 
 ### Error details
 
-The file specification dictionary for an embedded file does not contain the AFRelationship key.
+The file specification dictionary for an embedded file does not contain the AFRelationship key or it has invalid value type
 
 * Object type: `CosFileSpecification`
 * Test condition: `AFRelationship != null`
