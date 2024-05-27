@@ -7,7 +7,7 @@
 
 ### Error details
 
-File conforming to the WTPDF 1.0 conformance level for reuse doesn't include a PDF Declaration with the URI identifier "http://pdfa.org/declarations/wtpdf#reuse1.0" as its "pdfd:conformsTo" entry.*
+File conforming to the WTPDF 1.0 conformance level for reuse doesn't include a PDF Declaration with the URI identifier "http://pdfa.org/declarations/wtpdf#reuse1.0" as its "pdfd:conformsTo" entry.
 
 * Object type: `MainXMPPackage`
 * Test condition: `declarations.split(',').filter(declarations => declarations == 'http://pdfa.org/declarations/wtpdf#reuse1.0').length == 1`
@@ -18,7 +18,7 @@ File conforming to the WTPDF 1.0 conformance level for reuse doesn't include a P
 
 ### Requirement
 
->*File conforming to the WTPDF 1.0 conformance level for accessibility shall include a PDF Declaration with the URI identifier "http://pdfa.org/declarations/wtpdf#accessibility1.0" as its "pdfd:conformsTo" entry.
+>*File conforming to the WTPDF 1.0 conformance level for accessibility shall include a PDF Declaration with the URI identifier "http://pdfa.org/declarations/wtpdf#accessibility1.0" as its "pdfd:conformsTo" entry.*
 
 ### Error details
 
