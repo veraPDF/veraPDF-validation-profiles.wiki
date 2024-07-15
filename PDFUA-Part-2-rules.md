@@ -11,7 +11,7 @@ The document metadata stream does not contains PDF/UA Identification Schema
 
 * Object type: `MainXMPPackage`
 * Test condition: `UAIdentification_size == 1`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 5-2
 
@@ -25,7 +25,7 @@ The "part" property of the PDF/UA Identification Schema is not 2 for PDF/UA-2 co
 
 * Object type: `PDFUAIdentification`
 * Test condition: `part == 2`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 5-3
 
@@ -39,7 +39,7 @@ Property "part" of the PDF/UA Identification Schema has an invalid namespace pre
 
 * Object type: `PDFUAIdentification`
 * Test condition: `partPrefix == null || partPrefix == "pdfuaid"`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 5-4
 
@@ -53,7 +53,7 @@ Property "rev" of the PDF/UA Identification Schema has an invalid namespace pref
 
 * Object type: `PDFUAIdentification`
 * Test condition: `revPrefix == null || revPrefix == "pdfuaid"`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 5-5
 
@@ -67,7 +67,7 @@ The value of "pdfuaid:rev" is not the four digit year
 
 * Object type: `PDFUAIdentification`
 * Test condition: `/^\d{4}$/.test(rev)`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.2.1-1
 
@@ -81,7 +81,7 @@ StructTreeRoot entry is not present in the document catalog. This indicates that
 
 * Object type: `PDDocument`
 * Test condition: `StructTreeRoot_size == 1`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 14.7
 
@@ -97,7 +97,7 @@ A structure element dictionary does not contain the P (parent) entry. This usual
 
 * Object type: `PDStructElem`
 * Test condition: `containsParent == true`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 14.7.2, Table 323
 
@@ -113,7 +113,7 @@ Content is neither marked as Artifact nor tagged as real content. This error ind
 
 * Object type: `SESimpleContentItem`
 * Test condition: `isTaggedContent == true || parentsTags.split('&').filter(elem => elem == 'Artifact').length > 0`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.2.4-1
 
@@ -127,7 +127,7 @@ A non-standard structure type is not mapped to a standard type. The semantics of
 
 * Object type: `SENonStandard`
 * Test condition: `isNotMappedToStandardType == false`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 14.8.6
 
@@ -143,7 +143,7 @@ A circular mapping exists. This indicates that the structure tree of the PDF doc
 
 * Object type: `PDStructElem`
 * Test condition: `circularMappingExist != true`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.2.4-3
 
@@ -157,7 +157,7 @@ A structure type is role mapped to other structure type in the same namespace. I
 
 * Object type: `PDStructElem`
 * Test condition: `roleMapToSameNamespaceTag == null`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.2.4-4
 
@@ -171,7 +171,7 @@ A standard structure type is remapped to a non-standard type. It is only permitt
 
 * Object type: `SENonStandard`
 * Test condition: `remappedStandardType == null`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 14.8.6
 
@@ -187,7 +187,7 @@ The structure tree root contains element(s) other than a single Document structu
 
 * Object type: `PDStructTreeRoot`
 * Test condition: `kidsStandardTypes == 'Document'`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 14.7.2
   * ISO 32000-2:2020, 14.8.6
@@ -206,7 +206,7 @@ The structure tree root contains a single Document structure element, but this e
 
 * Object type: `PDStructTreeRoot`
 * Test condition: `kidsStandardTypes != 'Document' || firstChildStandardTypeNamespaceURL == 'http://iso.org/pdf2/ssn'`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 14.7.2
   * ISO 32000-2:2020, 14.8.6
@@ -225,7 +225,7 @@ TOCI (TOC item) in the TOC (Tabled of Contents) does not contain the Ref entry, 
 
 * Object type: `SETOCI`
 * Test condition: `containsRef == true`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.2.5.12-1
 
@@ -239,7 +239,7 @@ Document uses H structure type. This structure element has a meaning of a generi
 
 * Object type: `SEH`
 * Test condition: `false`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.2.5.14-1
 
@@ -253,7 +253,7 @@ Document uses Note structure type. This structure element exists only in PDF 1.7
 
 * Object type: `SENote`
 * Test condition: `false`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.2.5.14-2
 
@@ -267,7 +267,7 @@ Ref entry in the FENote does not reference structure elements, while these struc
 
 * Object type: `SEFENote`
 * Test condition: `orphanRefs == null`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.2.5.14-3
 
@@ -281,7 +281,7 @@ Ref entry in the FENote reference structure elements, while these structure elem
 
 * Object type: `SEFENote`
 * Test condition: `ghostRefs == null`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.2.5.14-4
 
@@ -295,7 +295,7 @@ NoteType attribute of the FENote structure element has value other than Footnote
 
 * Object type: `SEFENote`
 * Test condition: `NoteType == 'Footnote' || NoteType == 'Endnote' || NoteType == 'None'`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.2.5.20-1
 
@@ -309,7 +309,7 @@ A Link annotation is an Artifact or is nested within tag other than Link or Refe
 
 * Object type: `PDLinkAnnot`
 * Test condition: `structParentStandardType == 'Link' || structParentStandardType == 'Reference'`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.2.5.20-2
 
@@ -323,7 +323,7 @@ Structure element contains Link annotations that target different locations. All
 
 * Object type: `PDLinkAnnot`
 * Test condition: `differentTargetAnnotObjectKey == null`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.2.5.20-3
 
@@ -337,7 +337,7 @@ Annotations target the same location, but are included into different structure 
 
 * Object type: `PDLinkAnnot`
 * Test condition: `sameTargetAnnotObjectKey == null`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.2.5.23-1
 
@@ -351,7 +351,7 @@ The Ruby structure element has invalid sequence of children
 
 * Object type: `SERuby`
 * Test condition: `kidsStandardTypes == 'RB&RT' || kidsStandardTypes == 'RB&RP&RT&RP'`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.2.5.24-1
 
@@ -365,7 +365,7 @@ The Warichu structure element has invalid sequence of children
 
 * Object type: `SEWarichu`
 * Test condition: `kidsStandardTypes == 'WP&WT&WP'`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.2.5.25-1
 
@@ -379,9 +379,9 @@ List items contain Lbl structure elements, but the ListNumbering attribute is no
 
 * Object type: `SEL`
 * Test condition: `containsLabels == false || ListNumbering != 'None'`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
-  * ISO 14289-2:202x, Annex B, 2
+  * ISO 14289-2:2024, Annex B, 2
 
 ## Rule 8.2.5.25-2
 
@@ -395,7 +395,7 @@ The LI structure element contains real content as its direct child instead of en
 
 * Object type: `SELI`
 * Test condition: `hasContentItems == false`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.2.5.26-1
 
@@ -409,7 +409,7 @@ Table cell has intersection with other cells. This may happen if row or column s
 
 * Object type: `SETableCell`
 * Test condition: `hasIntersection != true`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.2.5.26-2
 
@@ -423,7 +423,7 @@ Some table columns have different number of rows in table, or within one of row 
 
 * Object type: `SETable`
 * Test condition: `numberOfColumnWithWrongRowSpan == null`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.2.5.26-3
 
@@ -437,7 +437,7 @@ Some table rows have different number of columns. Columns are counted taking int
 
 * Object type: `SETable`
 * Test condition: `numberOfRowWithWrongColumnSpan == null || wrongColumnSpan != null`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.2.5.26-4
 
@@ -451,7 +451,7 @@ Some table row has number of columns that exceeds the number of columns in the f
 
 * Object type: `SETable`
 * Test condition: `numberOfRowWithWrongColumnSpan == null || wrongColumnSpan == null`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.2.5.26-5
 
@@ -465,7 +465,7 @@ TD does not contain explicit Headers attribute, and Headers for this table cell 
 
 * Object type: `SETD`
 * Test condition: `hasConnectedHeader != false || unknownHeaders != ''`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 14.8.4.8.3
   * ISO 32000-2:2020, 14.8.5.7
@@ -482,7 +482,7 @@ TD references undefined Header(s), and Headers for this table cell cannot be det
 
 * Object type: `SETD`
 * Test condition: `hasConnectedHeader != false || unknownHeaders == ''`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 14.8.4.8.3
   * ISO 32000-2:2020, 14.8.5.7
@@ -499,7 +499,7 @@ A structure element contains Caption not as its first or last child
 
 * Object type: `PDStructElem`
 * Test condition: `kidsStandardTypes.indexOf('&Caption&') < 0`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.2.5.28.2-1
 
@@ -513,7 +513,7 @@ Figure structure element neither has an alternate description nor a replacement 
 
 * Object type: `SEFigure`
 * Test condition: `Alt != null || ActualText != null`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 14.9.3
 
@@ -529,7 +529,7 @@ The math structure type is nested within tag other than Formula. The math struct
 
 * Object type: `SEMathMLStructureElement`
 * Test condition: `parentStandardType == 'Formula' || parentStandardType == 'MathML'`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.4.3-1
 
@@ -543,7 +543,7 @@ Real content maps to Unicode PUA values, but ActualText and Alt entry are not pr
 
 * Object type: `Glyph`
 * Test condition: `isRealContent == false || unicodePUA == false || actualTextPresent == true || altPresent == true`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.4.3-2
 
@@ -557,7 +557,7 @@ The ActualText entry contains Unicode PUA (Private Use Area) code points
 
 * Object type: `CosActualText`
 * Test condition: `containsPUA == false`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.4.3-3
 
@@ -571,7 +571,7 @@ The Alt entry contains Unicode PUA (Private Use Area) code points
 
 * Object type: `CosAlt`
 * Test condition: `containsPUA == false`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.4.4-1
 
@@ -585,7 +585,7 @@ Catalog dictionary does not contain Lang entry. This Lang entry defines the defa
 
 * Object type: `PDDocument`
 * Test condition: `Lang_size > 0`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.4.4-2
 
@@ -599,7 +599,7 @@ Value of the Lang entry is not a Language-Tag. The permitted formats for Languag
 
 * Object type: `CosLang`
 * Test condition: `/^[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*$/.test(unicodeValue)`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 14.9.2
   * RFC 3066, 2.1
@@ -616,7 +616,7 @@ CIDSystemInfo entries the CIDFont and CMap dictionaries of a Type 0 font are not
 
 * Object type: `PDType0Font`
 * Test condition: `cmapName == "Identity-H" || cmapName == "Identity-V" || (CIDFontOrdering != null && CIDFontOrdering == CMapOrdering && CIDFontRegistry != null && CIDFontRegistry == CMapRegistry && CIDFontSupplement != null && CMapSupplement != null && CIDFontSupplement <= CMapSupplement)`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.4.5.3.2-1
 
@@ -630,7 +630,7 @@ A Type 2 CIDFont dictionary has missing or invalid CIDToGIDMap entry. This entry
 
 * Object type: `PDCIDFont`
 * Test condition: `Subtype != "CIDFontType2" || CIDToGIDMap != null || fontFile_size == 0`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 9.7.4, Table 115
 
@@ -646,7 +646,7 @@ A non-standard CMap is not embedded
 
 * Object type: `PDCMap`
 * Test condition: `CMapName == "Identity-H" || CMapName == "Identity-V" || CMapName == "GB-EUC-H" || CMapName == "GB-EUC-V" || CMapName == "GBpc-EUC-H" || CMapName == "GBpc-EUC-V" || CMapName == "GBK-EUC-H" || CMapName == "GBK-EUC-V" || CMapName == "GBKp-EUC-H" || CMapName == "GBKp-EUC-V" || CMapName == "GBK2K-H" || CMapName == "GBK2K-V" || CMapName == "UniGB-UCS2-H" || CMapName == "UniGB-UCS2-V" || CMapName == "UniGB-UFT16-H" || CMapName == "UniGB-UFT16-V" || CMapName == "B5pc-H" || CMapName == "B5pc-V" || CMapName == "HKscs-B5-H" || CMapName == "HKscs-B5-V" || CMapName == "ETen-B5-H" || CMapName == "ETen-B5-V" || CMapName == "ETenms-B5-H" || CMapName == "ETenms-B5-V" || CMapName == "CNS-EUC-H" || CMapName == "CNS-EUC-V" || CMapName == "UniCNS-UCS2-H" || CMapName == "UniCNS-UCS2-V" || CMapName == "UniCNS-UFT16-H" || CMapName == "UniCNS-UTF16-V" || CMapName == "83pv-RKSJ-H" || CMapName == "90ms-RKSJ-H" || CMapName == "90ms-RKSJ-V" || CMapName == "90msp-RKSJ-H" || CMapName == "90msp-RKSJ-V" || CMapName == "90pv-RKSJ-H" || CMapName == "Add-RKSJ-H" || CMapName == "Add-RKSJ-V" || CMapName == "EUC-H" || CMapName == "EUC-V" || CMapName == "Ext-RKSJ-H" || CMapName == "Ext-RKSJ-V" || CMapName == "H" || CMapName == "V" || CMapName == "UniJIS-UCS2-H" || CMapName == "UniJIS-UCS2-V" || CMapName == "UniJIS-UCS2-HW-H" || CMapName == "UniJIS-UCS2-HW-V" || CMapName == "UniJIS-UTF16-H" || CMapName == "UniJIS-UTF16-V" || CMapName == "KSC-EUC-H" || CMapName == "KSC-EUC-V" || CMapName == "KSCms-UHC-H" || CMapName == "KSCms-UHC-V" || CMapName == "KSCms-UHC-HW-H" || CMapName == "KSCms-UHC-HW-V" || CMapName == "KSCpc-EUC-H" || CMapName == "UniKS-UCS2-H" || CMapName == "UniKS-UCS2-V" || CMapName == "UniKS-UTF16-H" || CMapName == "UniKS-UTF16-V" || embeddedFile_size == 1`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 9.7.5.2, Table 116
 
@@ -662,7 +662,7 @@ WMode entry in the embedded CMap and in the CMap dictionary are not identical. T
 
 * Object type: `CMapFile`
 * Test condition: `WMode == dictWMode`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.4.5.4-3
 
@@ -676,7 +676,7 @@ A CMap references another non-standard CMap
 
 * Object type: `PDReferencedCMap`
 * Test condition: `CMapName == "Identity-H" || CMapName == "Identity-V" || CMapName == "GB-EUC-H" || CMapName == "GB-EUC-V" || CMapName == "GBpc-EUC-H" || CMapName == "GBpc-EUC-V" || CMapName == "GBK-EUC-H" || CMapName == "GBK-EUC-V" || CMapName == "GBKp-EUC-H" || CMapName == "GBKp-EUC-V" || CMapName == "GBK2K-H" || CMapName == "GBK2K-V" || CMapName == "UniGB-UCS2-H" || CMapName == "UniGB-UCS2-V" || CMapName == "UniGB-UFT16-H" || CMapName == "UniGB-UFT16-V" || CMapName == "B5pc-H" || CMapName == "B5pc-V" || CMapName == "HKscs-B5-H" || CMapName == "HKscs-B5-V" || CMapName == "ETen-B5-H" || CMapName == "ETen-B5-V" || CMapName == "ETenms-B5-H" || CMapName == "ETenms-B5-V" || CMapName == "CNS-EUC-H" || CMapName == "CNS-EUC-V" || CMapName == "UniCNS-UCS2-H" || CMapName == "UniCNS-UCS2-V" || CMapName == "UniCNS-UFT16-H" || CMapName == "UniCNS-UTF16-V" || CMapName == "83pv-RKSJ-H" || CMapName == "90ms-RKSJ-H" || CMapName == "90ms-RKSJ-V" || CMapName == "90msp-RKSJ-H" || CMapName == "90msp-RKSJ-V" || CMapName == "90pv-RKSJ-H" || CMapName == "Add-RKSJ-H" || CMapName == "Add-RKSJ-V" || CMapName == "EUC-H" || CMapName == "EUC-V" || CMapName == "Ext-RKSJ-H" || CMapName == "Ext-RKSJ-V" || CMapName == "H" || CMapName == "V" || CMapName == "UniJIS-UCS2-H" || CMapName == "UniJIS-UCS2-V" || CMapName == "UniJIS-UCS2-HW-H" || CMapName == "UniJIS-UCS2-HW-V" || CMapName == "UniJIS-UTF16-H" || CMapName == "UniJIS-UTF16-V" || CMapName == "KSC-EUC-H" || CMapName == "KSC-EUC-V" || CMapName == "KSCms-UHC-H" || CMapName == "KSCms-UHC-V" || CMapName == "KSCms-UHC-HW-H" || CMapName == "KSCms-UHC-HW-V" || CMapName == "KSCpc-EUC-H" || CMapName == "UniKS-UCS2-H" || CMapName == "UniKS-UCS2-V" || CMapName == "UniKS-UTF16-H" || CMapName == "UniKS-UTF16-V"`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 9.7.5.2, Table 116
 
@@ -692,7 +692,7 @@ The font program is not embedded
 
 * Object type: `PDFont`
 * Test condition: `Subtype == "Type3" || Subtype == "Type0" || renderingMode == 3 || fontFile_size == 1`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 9.9
 
@@ -708,7 +708,7 @@ Not all glyphs referenced for rendering are present in the embedded font program
 
 * Object type: `Glyph`
 * Test condition: `renderingMode == 3 || isGlyphPresent == null || isGlyphPresent == true`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 9.3.6
   * ISO 32000-2:2020, 9.6.5
@@ -725,7 +725,7 @@ Glyph width in the embedded font program is not consistent with the Widths entry
 
 * Object type: `Glyph`
 * Test condition: `renderingMode == 3 || widthFromFontProgram == null || widthFromDictionary == null || Math.abs(widthFromFontProgram - widthFromDictionary) <= 1`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.4.5.7-1
 
@@ -739,7 +739,7 @@ The embedded font program for a non-symbolic TrueType font does not contain Micr
 
 * Object type: `TrueTypeFontProgram`
 * Test condition: `isSymbolic == true || cmap31Present == true || cmap10Present == true`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.4.5.7-2
 
@@ -753,7 +753,7 @@ A non-symbolic TrueType font encoding does not define a correct mapping to the A
 
 * Object type: `PDTrueTypeFont`
 * Test condition: `isSymbolic == true || ((Encoding == "MacRomanEncoding" || Encoding == "WinAnsiEncoding") && (containsDifferences == false || differencesAreUnicodeCompliant == true))`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.4.5.7-3
 
@@ -767,7 +767,7 @@ A symbolic TrueType font specifies an Encoding entry in its dictionary
 
 * Object type: `PDTrueTypeFont`
 * Test condition: `isSymbolic == false || Encoding == null`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.4.5.7-4
 
@@ -781,7 +781,7 @@ The embedded font program for a symbolic TrueType font does not contain Microsof
 
 * Object type: `TrueTypeFontProgram`
 * Test condition: `isSymbolic == false || cmap30Present == true || cmap10Present == true`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.4.5.8-1
 
@@ -795,7 +795,7 @@ The glyph can not be mapped to Unicode
 
 * Object type: `Glyph`
 * Test condition: `toUnicode != null`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 14289-2:2024, 8.4.5.8
   * ISO 32000-2:2020, 9.10.3
@@ -812,7 +812,7 @@ The glyph has Unicode value 0, U+FEFF or U+FFFE, which is invalid by Unicode sta
 
 * Object type: `Glyph`
 * Test condition: `toUnicode == null || (toUnicode.indexOf("\u0000") == -1 && toUnicode.indexOf("\uFFFE") == -1 && toUnicode.indexOf("\uFEFF") == -1)`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.4.5.9-1
 
@@ -826,7 +826,7 @@ The document contains a reference to the .notdef glyph
 
 * Object type: `Glyph`
 * Test condition: `name != ".notdef"`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 9.7.6.3
 
@@ -842,7 +842,7 @@ Text string intended to be human readable (such as outline, font name or other) 
 
 * Object type: `CosTextString`
 * Test condition: `containsPUA == false`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 7.9.2.2
 
@@ -858,7 +858,7 @@ Missing or empty Name entry of the optional content configuration dictionary. Th
 
 * Object type: `PDOCConfig`
 * Test condition: `gContainsConfigs == false || (Name != null && Name.length() > 0)`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 7.7.2, Table 29
   * ISO 32000-2:2020, 8.11.2.1, Table 96
@@ -875,7 +875,7 @@ AS key is present in the optional content configuration dictionary. AS entry is 
 
 * Object type: `PDOCConfig`
 * Test condition: `AS == null`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.8-1
 
@@ -889,7 +889,7 @@ Destination in Outline item, OpenAction or Link annotation is not a structure de
 
 * Object type: `PDDestination`
 * Test condition: `isStructDestination == true`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 12.3.2
   * ISO 32000-2:2020, 12.3.2.3
@@ -906,7 +906,7 @@ Destination in GoTo action is not a structure destination. Structure destination
 
 * Object type: `PDGoToAction`
 * Test condition: `containsStructDestination == true`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 12.3.2
   * ISO 32000-2:2020, 12.3.2.3
@@ -923,7 +923,7 @@ An invisible annotation is included in logical structure. Annotations may be mar
 
 * Object type: `PDAnnot`
 * Test condition: `structParentType == null || isArtifact == true || (F & 1) == 0`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 12.5.3, Table 167
 
@@ -939,7 +939,7 @@ A no-view annotation is included in logical structure. Annotations may have a no
 
 * Object type: `PDAnnot`
 * Test condition: `structParentType == null || isArtifact == true || ((F & 32) == 0 || (F & 256) == 1)`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 12.5.3, Table 167
 
@@ -955,7 +955,7 @@ A Markup annotation is an Artifact or is nested within tag other than Annot
 
 * Object type: `PDMarkupAnnot`
 * Test condition: `structParentStandardType == 'Annot'`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.9.2.3-2
 
@@ -969,7 +969,7 @@ A Markup annotation contains Contents and RC entries with non-equivalent textual
 
 * Object type: `PDMarkupAnnot`
 * Test condition: `containsRC == false || Contents == null || RC == Contents`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.9.2.4.7-1
 
@@ -983,7 +983,7 @@ Rubber stamp annotation contains neither Name nor Contents entry
 
 * Object type: `PDRubberStampAnnot`
 * Test condition: `Name != null || Contents != null`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 12.5.6.2
 
@@ -999,7 +999,7 @@ Ink annotation does not contain Contents entry
 
 * Object type: `PDInkAnnot`
 * Test condition: `Contents != null`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.9.2.4.9-1
 
@@ -1013,7 +1013,7 @@ A Popup annotation is included in the logical structure of the document. Popup a
 
 * Object type: `PDPopupAnnot`
 * Test condition: `structParentType == null`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 14.11.3
 
@@ -1029,7 +1029,7 @@ The file specification dictionary referenced by a file attachment annotation doe
 
 * Object type: `PDFileAttachmentAnnot`
 * Test condition: `containsFS == false || AFRelationship != null`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 7.11.3
   * ISO 32000-2:2020, 12.5.6.15
@@ -1046,7 +1046,7 @@ An annotation of subtype Sound exists
 
 * Object type: `PDSoundAnnot`
 * Test condition: `false`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.9.2.4.11-2
 
@@ -1060,7 +1060,7 @@ An annotation of subtype Movie exists
 
 * Object type: `PDMovieAnnot`
 * Test condition: `false`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.9.2.4.12-1
 
@@ -1074,7 +1074,7 @@ Screen annotation does not contain Contents entry
 
 * Object type: `PDScreenAnnot`
 * Test condition: `Contents != null`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.9.2.4.13-1
 
@@ -1088,7 +1088,7 @@ A Widget annotation of zero height and width is not marked as an Artifact. Widge
 
 * Object type: `PDWidgetAnnot`
 * Test condition: `width != 0 || height != 0 || structParentType == null || isArtifact == true`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 12.7.5.5
 
@@ -1104,7 +1104,7 @@ A PrinterMark annotation is included in logical structure. Printer marks are use
 
 * Object type: `PDPrinterMarkAnnot`
 * Test condition: `structParentType == null || isArtifact == true`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 14.11.3
 
@@ -1120,7 +1120,7 @@ An annotation of subtype TrapNet exists. TrapNet annotations are used for docume
 
 * Object type: `PDTrapNetAnnot`
 * Test condition: `false`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.9.2.4.16-1
 
@@ -1134,7 +1134,7 @@ A Watermark annotation is nested within a tag other than Annot
 
 * Object type: `PDWatermarkAnnot`
 * Test condition: `structParentType == null || isArtifact == true || structParentStandardType == 'Annot'`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.9.2.4.19-1
 
@@ -1148,7 +1148,7 @@ A Watermark annotation is nested within a tag other than Annot
 
 * Object type: `PD3DAnnot`
 * Test condition: `Contents != null`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 12.5.2, Table 166
 
@@ -1164,7 +1164,7 @@ RichMedia annotation does not contain Contents entry
 
 * Object type: `PDRichMediaAnnot`
 * Test condition: `Contents != null`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 12.5.2, Table 166
 
@@ -1180,7 +1180,7 @@ A page with annotation(s) contains Tabs key with value other than A, W or S. The
 
 * Object type: `PDPage`
 * Test condition: `annots_size == 0 || Tabs == 'A' || Tabs == 'W' || Tabs == 'S'`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.9.4.2-1
 
@@ -1194,7 +1194,7 @@ Both Contents and Alt entries are present for the annotation, but they are not i
 
 * Object type: `PDAnnot`
 * Test condition: `Contents == null || Alt == null || Contents == Alt`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.10.1-1
 
@@ -1208,7 +1208,7 @@ A Widget annotation is nested within tag other than Form or Artifact. Widget ann
 
 * Object type: `PDWidgetAnnot`
 * Test condition: `structParentType == null || structParentStandardType == 'Form' || isArtifact == true`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.10.1-2
 
@@ -1222,7 +1222,7 @@ A Form structure element contains more than one widget annotation. Widget annota
 
 * Object type: `SEForm`
 * Test condition: `widgetAnnotsCount <= 1`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.10.1-3
 
@@ -1236,7 +1236,7 @@ XFA form is present. XFA is a deprecated technology to construct PDF content dyn
 
 * Object type: `PDAcroForm`
 * Test condition: `containsXFA == false`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, Annex K
 
@@ -1252,7 +1252,7 @@ Widget annotation contains neither label nor Contents entry. This makes an alter
 
 * Object type: `PDWidgetAnnot`
 * Test condition: `containsLbl == true || Contents != null`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.10.2.3-2
 
@@ -1266,7 +1266,7 @@ Widget annotation dictionary contains an AA entry, but does not contain the Cont
 
 * Object type: `PDWidgetAnnot`
 * Test condition: `containsAA == false || Contents != null`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, Table 191
 
@@ -1282,7 +1282,7 @@ Text field contains RV entry, but no V entry or they are not textually equivalen
 
 * Object type: `PDTextField`
 * Test condition: `containsRV == false || (V != null && RV == V)`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, Table 226
   * ISO 32000-2:2020, Table 228
@@ -1299,7 +1299,7 @@ A portion of the appearance of a signature is represented by a graphic, but alte
 
 * Object type: `SELineArtItem`
 * Test condition: `isSignature == false || Alt != null`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 
 ## Rule 8.11.1-1
 
@@ -1313,7 +1313,7 @@ Metadata stream does not contain dc:title. The dc:title metadata property is use
 
 * Object type: `MainXMPPackage`
 * Test condition: `dc_title != null`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 14.3
 
@@ -1329,7 +1329,7 @@ ViewerPreferences dictionary is not present in the document Catalog, or DisplayD
 
 * Object type: `CosDocument`
 * Test condition: `DisplayDocTitle == true`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 12.2, Table 147
 
@@ -1345,4 +1345,4 @@ The file specification dictionary for an embedded file does not contain Desc key
 
 * Object type: `CosFileSpecification`
 * Test condition: `containsDesc == true || presentInEmbeddedFiles == false`
-* Specification: ISO 14289-2:202X
+* Specification: ISO 14289-2:2024
