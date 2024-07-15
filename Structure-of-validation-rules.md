@@ -16,9 +16,9 @@ type CosArray extends CosObject {
 }
 </pre>
 
-A validation profile that lists all requirements for each object type, or validation rules in formal terminology. Each rule is defined with a Boolean expression built from the object properties, elementary arithmetic, and Boolean operations. The complete set of all rules forming PDF/A validation profiles in located in [GitHub veraPDF-validation-profiles repository](https://github.com/veraPDF/veraPDF-validation-profiles).
+A validation profile that lists all requirements for each object type, or validation rules in formal terminology. Each rule is defined with a Boolean expression built from the object properties, elementary arithmetic, and Boolean operations. The complete set of all rules forming validation profiles in located in [GitHub veraPDF-validation-profiles repository](https://github.com/veraPDF/veraPDF-validation-profiles).
 
-Each of the rules is based on a specific "shall" requirement from one of the PDF/A specifications. Often, references to the relevant PDF specifications are included for extra details. For example, one of the requirements in PDF/A-1 is that any array shall contain at most 8191 elements. This is reflected as a Rule 6.1.12-5 in PDF/A-1b and PDF/A-1a validation profiles. It is formalized as a boolean test condition:
+Each of the rules is based on a specific "shall" requirement from one of the specifications. Often, references to the relevant PDF specifications are included for extra details. For example, one of the requirements in PDF/A-1 is that any array shall contain at most 8191 elements. This is reflected as a Rule 6.1.12-5 in PDF/A-1b and PDF/A-1a validation profiles. It is formalized as a boolean test condition:
 
 `size <= 8191`
 
