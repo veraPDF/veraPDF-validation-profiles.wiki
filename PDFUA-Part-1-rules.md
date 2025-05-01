@@ -7,10 +7,10 @@
 
 ### Error details
 
-The document metadata stream doesn't contains PDF/UA Identification Schema.
+The document metadata stream doesn't contain PDF/UA Identification Schema.
 
 * Object type: `MainXMPPackage`
-* Test condition: `UAIdentification_size == 1`
+* Test condition: `containsPDFUAIdentification == true`
 * Specification: ISO 14289-1:2014
 
 ## Rule 5-2
@@ -69,11 +69,43 @@ Property "corr" of the PDF/UA Identification Schema has an invalid namespace pre
 * Test condition: `corrPrefix == null || corrPrefix == "pdfuaid"`
 * Specification: ISO 14289-1:2014
 
+## Rule 6.1-1
+
+### Requirement
+
+>*The file header shall consist of "%PDF-1.n" followed by a single EOL marker, where 'n' is a single digit number between 0 (30h) and 7 (37h)*
+
+### Error details
+
+A file header does not match the pattern %PDF-1.n, where 'n' is a single digit number between 0 and 7
+
+* Object type: `CosDocument`
+* Test condition: `/^%PDF-1\.[0-7]$/.test(header)`
+* Specification: ISO 14289-1:2014
+
+## Rule 6.2-1
+
+### Requirement
+
+>*The document catalog dictionary shall include a MarkInfo dictionary containing an entry, Marked, whose value shall be true.*
+
+### Error details
+
+MarkInfo dictionary is not present in the document catalog, or Marked entry is set to false or is not present in the MarkInfo dictionary.
+
+This setting indicates that the file conforms to the Tagged PDF conventions.
+
+* Object type: `CosDocument`
+* Test condition: `Marked == true`
+* Specifications: ISO 14289-1:2014
+* Additional references:
+  * ISO 32000-1:2008, 14.7.1
+
 ## Rule 7.1-1
 
 ### Requirement
 
->*Content marked as Artifact should not present inside tagged content*
+>*Content marked as Artifact should not be present inside tagged content*
 
 ### Error details
 
@@ -87,14 +119,14 @@ Content marked as Artifact is present inside tagged content
 
 ### Requirement
 
->*Tagged content should not present inside content marked as Artifact*
+>*Tagged content should not be present inside content marked as Artifact*
 
 ### Error details
 
 Tagged content is present inside content marked as Artifact
 
 * Object type: `SEMarkedContent`
-* Test condition: `isTaggedContent == false || parentsTags.split('&').filter(elem => elem == 'Artifact').length == 0`
+* Test condition: `isTaggedContent == false || parentsTags.contains('Artifact') == false`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.1-3
@@ -108,7 +140,7 @@ Tagged content is present inside content marked as Artifact
 Content is neither marked as Artifact nor tagged as real content
 
 * Object type: `SESimpleContentItem`
-* Test condition: `isTaggedContent == true || parentsTags.split('&').filter(elem => elem == 'Artifact').length > 0`
+* Test condition: `isTaggedContent == true || parentsTags.contains('Artifact') == true`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.1-4
@@ -177,14 +209,14 @@ Standard type is remapped
 
 ### Requirement
 
->*The Catalog dictionary of a conforming file shall contain the Metadata key whose value is a metadata stream as defined in ISO 32000-1:2008, 14.3.2.*
+>*The Catalog dictionary of a conforming file shall contain the Metadata key whose value is a metadata stream as defined in ISO 32000-1:2008, 14.3.2. The metadata stream dictionary shall contain entry Type with value /Metadata and entry Subtype with value /XML*
 
 ### Error details
 
-The document catalog dictionary doesn't contain metadata key.
+The document catalog dictionary doesn't contain metadata key or metadata stream dictionary does not contain either entry Type with value /Metadata or entry Subtype with value /XML.
 
 * Object type: `PDDocument`
-* Test condition: `metadata_size == 1`
+* Test condition: `containsMetadata == true`
 * Specification: ISO 14289-1:2014
 * Additional references:
   * ISO 32000-1:2008, 14.3.2
@@ -230,7 +262,7 @@ StructTreeRoot entry is not present in the document catalog
 The logical structure of a document is described by a hierarchy of objects called the structure hierarchy or structure tree. At the root of the hierarchy is a dictionary object called the structure tree root, located via the StructTreeRoot entry in the document catalog.
 
 * Object type: `PDDocument`
-* Test condition: `StructTreeRoot_size == 1`
+* Test condition: `containsStructTreeRoot == true`
 * Specifications: ISO 14289-1:2014
 * Additional references:
   * ISO 32000-1:2008, 14.7
@@ -262,7 +294,7 @@ A structure element dictionary does not contain the P (parent) entry
 Natural language in the Outline entries cannot be determined
 
 * Object type: `PDOutline`
-* Test condition: `gSizeCatalogLang != 0`
+* Test condition: `gContainsCatalogLang == true`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.2-3
@@ -564,7 +596,7 @@ LI element contains not a Lbl or LBody elements
 Natural language for text in ActualText attribute cannot be determined
 
 * Object type: `PDStructElem`
-* Test condition: `ActualText == null || Lang_size != 0 || parentLang != null || gSizeCatalogLang != 0`
+* Test condition: `ActualText == null || containsLang == true || parentLang != null || gContainsCatalogLang == true`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.2-22
@@ -578,7 +610,7 @@ Natural language for text in ActualText attribute cannot be determined
 Natural language for text in Alt attribute cannot be determined
 
 * Object type: `PDStructElem`
-* Test condition: `Alt == null || Lang_size != 0 || parentLang != null || gSizeCatalogLang != 0`
+* Test condition: `Alt == null || containsLang == true || parentLang != null || gContainsCatalogLang == true`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.2-23
@@ -592,7 +624,7 @@ Natural language for text in Alt attribute cannot be determined
 Natural language for text in E attribute cannot be determined
 
 * Object type: `PDStructElem`
-* Test condition: `E == null || Lang_size != 0 || parentLang != null || gSizeCatalogLang != 0`
+* Test condition: `E == null || containsLang == true || parentLang != null || gContainsCatalogLang == true`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.2-24
@@ -606,7 +638,7 @@ Natural language for text in E attribute cannot be determined
 Natural language in the Contents entry for annotations cannot be determined
 
 * Object type: `PDAnnot`
-* Test condition: `Contents == null || Lang_size != 0 || gSizeCatalogLang != 0`
+* Test condition: `Contents == null || containsLang == true || gContainsCatalogLang == true`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.2-25
@@ -620,7 +652,7 @@ Natural language in the Contents entry for annotations cannot be determined
 Natural language in the TU key for form fields cannot be determined
 
 * Object type: `PDFormField`
-* Test condition: `TU == null || Lang_size != 0 || gSizeCatalogLang != 0`
+* Test condition: `TU == null || containsLang == true || gContainsCatalogLang == true`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.2-26
@@ -699,7 +731,7 @@ Value of the Lang entry is not a Language-Tag
 Natural language for text in ActualText attribute in Span Marked Content cannot be determined
 
 * Object type: `SEMarkedContent`
-* Test condition: `tag != 'Span' || ActualText == null || Lang != null || inheritedLang != null || gSizeCatalogLang != 0`
+* Test condition: `tag != 'Span' || ActualText == null || Lang != null || inheritedLang != null || gContainsCatalogLang == true`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.2-31
@@ -713,7 +745,7 @@ Natural language for text in ActualText attribute in Span Marked Content cannot 
 Natural language for text in Alt attribute in Span Marked Content cannot be determined
 
 * Object type: `SEMarkedContent`
-* Test condition: `tag != 'Span' || Alt == null || Lang != null || inheritedLang != null || gSizeCatalogLang != 0`
+* Test condition: `tag != 'Span' || Alt == null || Lang != null || inheritedLang != null || gContainsCatalogLang == true`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.2-32
@@ -727,7 +759,7 @@ Natural language for text in Alt attribute in Span Marked Content cannot be dete
 Natural language for text in E attribute in Span Marked Content cannot be determined
 
 * Object type: `SEMarkedContent`
-* Test condition: `tag != 'Span' || E == null || Lang != null || inheritedLang != null || gSizeCatalogLang != 0`
+* Test condition: `tag != 'Span' || E == null || Lang != null || inheritedLang != null || gContainsCatalogLang == true`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.2-33
@@ -741,7 +773,7 @@ Natural language for text in E attribute in Span Marked Content cannot be determ
 Natural language for document metadata cannot be determined
 
 * Object type: `XMPLangAlt`
-* Test condition: `xDefault == false || gSizeCatalogLang != 0`
+* Test condition: `xDefault == false || gContainsCatalogLang == true`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.2-34
@@ -755,7 +787,7 @@ Natural language for document metadata cannot be determined
 Natural language for text in page content cannot be determined
 
 * Object type: `SETextItem`
-* Test condition: `gSizeCatalogLang != 0 || Lang != null`
+* Test condition: `gContainsCatalogLang == true || Lang != null`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.2-36
@@ -1183,7 +1215,7 @@ An annotation of subtype TrapNet exists
 A page with annotation(s) does not contain a Tabs key or has a Tabs key with a value other than S.
 
 * Object type: `PDPage`
-* Test condition: `annots_size == 0 || Tabs == 'S'`
+* Test condition: `containsAnnotations == false || Tabs == 'S'`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.18.4-1
@@ -1367,7 +1399,7 @@ For Type 2, the CIDFont program is actually a TrueType font program, which has n
 If the TrueType font program is embedded, the Type 2 CIDFont dictionary must contain a CIDToGIDMap entry that maps CIDs to the glyph indices for the appropriate glyph descriptions in that font program.
 
 * Object type: `PDCIDFont`
-* Test condition: `Subtype != "CIDFontType2" || CIDToGIDMap != null || fontFile_size == 0`
+* Test condition: `Subtype != "CIDFontType2" || CIDToGIDMap != null || containsFontFile == false`
 * Specification: ISO 14289-1:2014
 * Additional references:
   * ISO 32000-1:2008, 9.7.4, Table 117
@@ -1383,7 +1415,7 @@ If the TrueType font program is embedded, the Type 2 CIDFont dictionary must con
 A non-standard CMap is not embedded
 
 * Object type: `PDCMap`
-* Test condition: `CMapName == "Identity-H" || CMapName == "Identity-V" || CMapName == "GB-EUC-H" || CMapName == "GB-EUC-V" || CMapName == "GBpc-EUC-H" || CMapName == "GBpc-EUC-V" || CMapName == "GBK-EUC-H" || CMapName == "GBK-EUC-V" || CMapName == "GBKp-EUC-H" || CMapName == "GBKp-EUC-V" || CMapName == "GBK2K-H" || CMapName == "GBK2K-V" || CMapName == "UniGB-UCS2-H" || CMapName == "UniGB-UCS2-V" || CMapName == "UniGB-UFT16-H" || CMapName == "UniGB-UFT16-V" || CMapName == "B5pc-H" || CMapName == "B5pc-V" || CMapName == "HKscs-B5-H" || CMapName == "HKscs-B5-V" || CMapName == "ETen-B5-H" || CMapName == "ETen-B5-V" || CMapName == "ETenms-B5-H" || CMapName == "ETenms-B5-V" || CMapName == "CNS-EUC-H" || CMapName == "CNS-EUC-V" || CMapName == "UniCNS-UCS2-H" || CMapName == "UniCNS-UCS2-V" || CMapName == "UniCNS-UFT16-H" || CMapName == "UniCNS-UTF16-V" || CMapName == "83pv-RKSJ-H" || CMapName == "90ms-RKSJ-H" || CMapName == "90ms-RKSJ-V" || CMapName == "90msp-RKSJ-H" || CMapName == "90msp-RKSJ-V" || CMapName == "90pv-RKSJ-H" || CMapName == "Add-RKSJ-H" || CMapName == "Add-RKSJ-V" || CMapName == "EUC-H" || CMapName == "EUC-V" || CMapName == "Ext-RKSJ-H" || CMapName == "Ext-RKSJ-V" || CMapName == "H" || CMapName == "V" || CMapName == "UniJIS-UCS2-H" || CMapName == "UniJIS-UCS2-V" || CMapName == "UniJIS-UCS2-HW-H" || CMapName == "UniJIS-UCS2-HW-V" || CMapName == "UniJIS-UTF16-H" || CMapName == "UniJIS-UTF16-V" || CMapName == "KSC-EUC-H" || CMapName == "KSC-EUC-V" || CMapName == "KSCms-UHC-H" || CMapName == "KSCms-UHC-V" || CMapName == "KSCms-UHC-HW-H" || CMapName == "KSCms-UHC-HW-V" || CMapName == "KSCpc-EUC-H" || CMapName == "UniKS-UCS2-H" || CMapName == "UniKS-UCS2-V" || CMapName == "UniKS-UTF16-H" || CMapName == "UniKS-UTF16-V" || embeddedFile_size == 1`
+* Test condition: `CMapName == "Identity-H" || CMapName == "Identity-V" || CMapName == "GB-EUC-H" || CMapName == "GB-EUC-V" || CMapName == "GBpc-EUC-H" || CMapName == "GBpc-EUC-V" || CMapName == "GBK-EUC-H" || CMapName == "GBK-EUC-V" || CMapName == "GBKp-EUC-H" || CMapName == "GBKp-EUC-V" || CMapName == "GBK2K-H" || CMapName == "GBK2K-V" || CMapName == "UniGB-UCS2-H" || CMapName == "UniGB-UCS2-V" || CMapName == "UniGB-UFT16-H" || CMapName == "UniGB-UFT16-V" || CMapName == "B5pc-H" || CMapName == "B5pc-V" || CMapName == "HKscs-B5-H" || CMapName == "HKscs-B5-V" || CMapName == "ETen-B5-H" || CMapName == "ETen-B5-V" || CMapName == "ETenms-B5-H" || CMapName == "ETenms-B5-V" || CMapName == "CNS-EUC-H" || CMapName == "CNS-EUC-V" || CMapName == "UniCNS-UCS2-H" || CMapName == "UniCNS-UCS2-V" || CMapName == "UniCNS-UFT16-H" || CMapName == "UniCNS-UTF16-V" || CMapName == "83pv-RKSJ-H" || CMapName == "90ms-RKSJ-H" || CMapName == "90ms-RKSJ-V" || CMapName == "90msp-RKSJ-H" || CMapName == "90msp-RKSJ-V" || CMapName == "90pv-RKSJ-H" || CMapName == "Add-RKSJ-H" || CMapName == "Add-RKSJ-V" || CMapName == "EUC-H" || CMapName == "EUC-V" || CMapName == "Ext-RKSJ-H" || CMapName == "Ext-RKSJ-V" || CMapName == "H" || CMapName == "V" || CMapName == "UniJIS-UCS2-H" || CMapName == "UniJIS-UCS2-V" || CMapName == "UniJIS-UCS2-HW-H" || CMapName == "UniJIS-UCS2-HW-V" || CMapName == "UniJIS-UTF16-H" || CMapName == "UniJIS-UTF16-V" || CMapName == "KSC-EUC-H" || CMapName == "KSC-EUC-V" || CMapName == "KSCms-UHC-H" || CMapName == "KSCms-UHC-V" || CMapName == "KSCms-UHC-HW-H" || CMapName == "KSCms-UHC-HW-V" || CMapName == "KSCpc-EUC-H" || CMapName == "UniKS-UCS2-H" || CMapName == "UniKS-UCS2-V" || CMapName == "UniKS-UTF16-H" || CMapName == "UniKS-UTF16-V" || containsEmbeddedFile == true`
 * Specification: ISO 14289-1:2014
 * Additional references:
   * ISO 32000-1:2008, 9.7.5.2, Table 118
@@ -1435,7 +1467,7 @@ The font program is not embedded
 Text rendering mode 3 specifies that glyphs are not stroked, filled or used as a clipping boundary. A font referenced for use solely in this mode is therefore not rendered and is thus exempt from the embedding requirement.
 
 * Object type: `PDFont`
-* Test condition: `Subtype == "Type3" || Subtype == "Type0" || renderingMode == 3 || fontFile_size == 1`
+* Test condition: `Subtype == "Type3" || Subtype == "Type0" || renderingMode == 3 || containsFontFile == true`
 * Specification: ISO 14289-1:2014
 * Additional references:
   * ISO 32000-1:2008, 9.9
@@ -1479,7 +1511,7 @@ Times−BoldItalic Helvetica−BoldOblique Courier−BoldOblique
 A CharSet entry in the Descriptor dictionary of a Type1 font incorrectly lists glyphs present in the font program
 
 * Object type: `PDType1Font`
-* Test condition: `fontFile_size == 0 || fontName.search(/[A-Z]{6}\+/) != 0 || CharSet == null || charSetListsAllGlyphs == true`
+* Test condition: `containsFontFile == false || fontName.search(/[A-Z]{6}\+/) != 0 || CharSet == null || charSetListsAllGlyphs == true`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.21.4.2-2
@@ -1493,7 +1525,7 @@ A CharSet entry in the Descriptor dictionary of a Type1 font incorrectly lists g
 A CIDSet entry in the Font descriptor does not correctly identify all glyphs present in the embedded font subset
 
 * Object type: `PDCIDFont`
-* Test condition: `fontFile_size == 0 || fontName.search(/[A-Z]{6}\+/) != 0 || containsCIDSet == false || cidSetListsAllGlyphs == true`
+* Test condition: `containsFontFile == false || fontName.search(/[A-Z]{6}\+/) != 0 || containsCIDSet == false || cidSetListsAllGlyphs == true`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.21.5-1

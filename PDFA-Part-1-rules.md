@@ -760,7 +760,24 @@ However, the interpolation algorithm is implementation-dependent and is not spec
 The value of the BitsPerComponent key in the Image dictionary is not equal to 1, 2, 4 or 8
 
 * Object type: `PDXImage`
-* Test condition: `BitsPerComponent == null || BitsPerComponent == 1 || BitsPerComponent == 2 || BitsPerComponent == 4 || BitsPerComponent == 8`
+* Test condition: `isMask == true || BitsPerComponent == null || BitsPerComponent == 1 || BitsPerComponent == 2 || BitsPerComponent == 4 || BitsPerComponent == 8`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+* Additional references:
+  * PDF 1.4 Reference, 4.8.4, Table 4.35
+
+## Rule 6.2.4-5
+
+### Requirement
+
+>*If an image mask dictionary contains the BitsPerComponent key, its value shall be 1*
+
+### Error details
+
+The value of the BitsPerComponent key in the image mask dictionary is not equal to 1
+
+* Object type: `PDMaskImage`
+* Test condition: `BitsPerComponent == null || BitsPerComponent == 1`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references:
@@ -841,7 +858,7 @@ In PDF, a transfer function adjusts the values of color components to compensate
 As this may lead in significantly different visual appearance of PDF documents on different devices, the use of transfer functions is not permitted by PDF/A.
 
 * Object type: `PDExtGState`
-* Test condition: `TR == null`
+* Test condition: `containsTR == false`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references:
@@ -860,7 +877,7 @@ An ExtGState dictionary contains the TR2 key with a value other than Default.
 The TR2 key has the same meaning as TR key (see Rule 6.2.8-1) except that the value may also be the name or name Default, denoting the transfer function used by default by the output device. And this is the only case, permitted in PDF/A-compliant documents.
 
 * Object type: `PDExtGState`
-* Test condition: `TR2 == null || TR2 == "Default"`
+* Test condition: `containsTR2 == false || TR2NameValue == "Default"`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references:
@@ -1139,7 +1156,7 @@ A CMap may be specified in two ways: as a name object identifying a predefined C
 The "Identity−H" and "Identity−V" CMaps are two predefined CMap names that can be used to refer to characters directly by their CIDs when showing a text string.
 
 * Object type: `PDCMap`
-* Test condition: `CMapName == "Identity-H" || CMapName == "Identity-V" || embeddedFile_size == 1`
+* Test condition: `CMapName == "Identity-H" || CMapName == "Identity-V" || containsEmbeddedFile == true`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
@@ -1177,7 +1194,7 @@ The font program is not embedded.
 Text rendering mode 3 specifies that glyphs are not stroked, filled or used as a clipping boundary. A font referenced for use solely in this mode is therefore not rendered and is thus exempt from the embedding requirement.
 
 * Object type: `PDFont`
-* Test condition: `Subtype == "Type3" || Subtype == "Type0" || renderingMode == 3 || fontFile_size == 1`
+* Test condition: `Subtype == "Type3" || Subtype == "Type0" || renderingMode == 3 || containsFontFile == true`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
@@ -1371,7 +1388,7 @@ The SMask key in an ExtGState dictionary defines the soft mask, which specifies 
 This provision, along with Rules 6.4-2 to 6.4-6, prohibits the use of transparency within a conforming PDF/A-1 document.
 
 * Object type: `PDExtGState`
-* Test condition: `SMask == null || SMask == "None"`
+* Test condition: `containsSMask == false || SMaskNameValue == "None"`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references:
@@ -1427,7 +1444,7 @@ This provision, along with Rules 6.4-1, 6.4-2, and 6.4-4 to 6.4-6, prohibits the
 
 ### Requirement
 
->*The following keys, if present in an ExtGState object, shall have the values shown: BM - Normal or Compatible.*
+>*If a BM key is present in an ExtGState object, its value shall be Normal or Compatible*
 
 ### Error details
 
@@ -1450,7 +1467,7 @@ This provision, along with Rules 6.4-1 to 6.4-3, 6.4-5, and 6.4-6, prohibits the
 
 ### Requirement
 
->*The following keys, if present in an ExtGState object, shall have the values shown: CA - 1.0.*
+>*If a CA key is present in an ExtGState object, its value shall be 1.0*
 
 ### Error details
 
@@ -1471,7 +1488,7 @@ This provision, along with Rules 6.4-1 to 6.4-4 and 6.4-6, prohibits the use of 
 
 ### Requirement
 
->*The following keys, if present in an ExtGState object, shall have the values shown: ca - 1.0.*
+>*If a ca key is present in an ExtGState object, its value shall be 1.0*
 
 ### Error details
 
@@ -1614,7 +1631,7 @@ An annotation dictionary's Subtype key has a value of Widget and its FT key has 
 See also [rule 6.5.3-4](#rule-653-4).
 
 * Object type: `PDAnnot`
-* Test condition: `AP != "N" || Subtype != "Widget" || FT != "Btn" || (N_type == "Dict" && appearance_size > 0)`
+* Test condition: `AP != "N" || Subtype != "Widget" || FT != "Btn" || (N_type == "Dict" && containsAppearances == true)`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 * Additional references: 
@@ -1748,11 +1765,11 @@ These additional-actions dictionaries define arbitrary JavaScript actions. The e
 
 ### Requirement
 
->*The document catalog dictionary of a conforming file shall contain the Metadata key.*
+>*The document catalog dictionary of a conforming file shall contain the Metadata key. The metadata stream dictionary shall contain entry Type with value /Metadata and entry Subtype with value /XML*
 
 ### Error details
 
-The document catalog dictionary doesn't contain Metadata key.
+The document catalog dictionary doesn't contain Metadata key or metadata stream dictionary does not contain either entry Type with value /Metadata or entry Subtype with value /XML.
 
 Metadata is essential for effective management of a file throughout its life cycle. A file depends on metadata for identification and description, as well as for describing appropriate technical and administrative matters.
 
@@ -1761,7 +1778,7 @@ Metadata, both for an entire document and for components within a document, can 
 A metadata stream can be attached to a document through the Metadata entry in the document catalog.
 
 * Object type: `PDDocument`
-* Test condition: `metadata_size == 1`
+* Test condition: `containsMetadata == true`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 
@@ -2321,7 +2338,7 @@ XMP property does not correspond to defined type
 The document metadata stream does not contain a PDF/A Identification Schema.
 
 * Object type: `MainXMPPackage`
-* Test condition: `Identification_size == 1`
+* Test condition: `containsPDFAIdentification == true`
 * Specification: ISO 19005-1:2005
 * Levels: A, B
 
@@ -2443,7 +2460,7 @@ StructTreeRoot entry is not present in the document catalog.
 The logical structure of a document is described by a hierarchy of objects called the structure hierarchy or structure tree. At the root of the hierarchy is a dictionary object called the structure tree root, located via the StructTreeRoot entry in the document catalog.
 
 * Object type: `PDDocument`
-* Test condition: `StructTreeRoot_size == 1`
+* Test condition: `containsStructTreeRoot == true`
 * Specification: ISO 19005-1:2005
 * Levels: A
 * Additional references: 

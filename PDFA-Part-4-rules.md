@@ -592,7 +592,7 @@ In PDF, a transfer function adjusts the values of color components to compensate
 As this may lead in significantly different visual appearance of PDF documents on different devices, the use of transfer functions is not permitted by PDF/A.
 
 * Object type: `PDExtGState`
-* Test condition: `TR == null`
+* Test condition: `containsTR == false`
 * Specification: ISO 19005-4:2020
 * Levels: 4, 4E, 4F
 * Additional references:
@@ -611,7 +611,7 @@ A graphics state parameter dictionary contains the TR2 key with a value other th
 The TR2 key has the same meaning as TR key (see Rule 6.2.5-1) except that the value may also be the name or name Default, denoting the transfer function used by default by the output device. And this is the only case, permitted in PDF/A-compliant documents.
 
 * Object type: `PDExtGState`
-* Test condition: `TR2 == null || TR2 == "Default"`
+* Test condition: `containsTR2 == false || TR2NameValue == "Default"`
 * Specification: ISO 19005-4:2020
 * Levels: 4, 4E, 4F
 
@@ -742,7 +742,24 @@ However, the interpolation algorithm is implementation-dependent and is not spec
 The value of the BitsPerComponent key in the Image dictionary is not equal to 1, 2, 4, 8 or 16
 
 * Object type: `PDXImage`
-* Test condition: `BitsPerComponent == null || BitsPerComponent == 1 || BitsPerComponent == 2 || BitsPerComponent == 4 || BitsPerComponent == 8 || BitsPerComponent == 16`
+* Test condition: `isMask == true || BitsPerComponent == null || BitsPerComponent == 1 || BitsPerComponent == 2 || BitsPerComponent == 4 || BitsPerComponent == 8 || BitsPerComponent == 16`
+* Specification: ISO 19005-4:2020
+* Levels: 4, 4E, 4F
+* Additional references:
+  * ISO 32000-2:2020, 8.9.5.1, Table 87
+
+## Rule 6.2.7.1-5
+
+### Requirement
+
+>*If an image mask dictionary contains the BitsPerComponent key, its value shall be 1*
+
+### Error details
+
+The value of the BitsPerComponent key in the image mask dictionary is not equal to 1
+
+* Object type: `PDMaskImage`
+* Test condition: `BitsPerComponent == null || BitsPerComponent == 1`
 * Specification: ISO 19005-4:2020
 * Levels: 4, 4E, 4F
 * Additional references:
@@ -1086,7 +1103,7 @@ For Type 2, the CIDFont program is actually a TrueType font program, which has n
 If the TrueType font program is embedded, the Type 2 CIDFont dictionary must contain a CIDToGIDMap entry that maps CIDs to the glyph indices for the appropriate glyph descriptions in that font program.
 
 * Object type: `PDCIDFont`
-* Test condition: `Subtype != "CIDFontType2" || CIDToGIDMap != null || fontFile_size == 0`
+* Test condition: `Subtype != "CIDFontType2" || CIDToGIDMap != null || containsFontFile == false`
 * Specification: ISO 19005-4:2020
 * Levels: 4, 4E, 4F
 * Additional references:
@@ -1103,7 +1120,7 @@ If the TrueType font program is embedded, the Type 2 CIDFont dictionary must con
 A non-standard CMap is not embedded
 
 * Object type: `PDCMap`
-* Test condition: `CMapName == "Identity-H" || CMapName == "Identity-V" || CMapName == "GB-EUC-H" || CMapName == "GB-EUC-V" || CMapName == "GBpc-EUC-H" || CMapName == "GBpc-EUC-V" || CMapName == "GBK-EUC-H" || CMapName == "GBK-EUC-V" || CMapName == "GBKp-EUC-H" || CMapName == "GBKp-EUC-V" || CMapName == "GBK2K-H" || CMapName == "GBK2K-V" || CMapName == "UniGB-UCS2-H" || CMapName == "UniGB-UCS2-V" || CMapName == "UniGB-UFT16-H" || CMapName == "UniGB-UFT16-V" || CMapName == "B5pc-H" || CMapName == "B5pc-V" || CMapName == "HKscs-B5-H" || CMapName == "HKscs-B5-V" || CMapName == "ETen-B5-H" || CMapName == "ETen-B5-V" || CMapName == "ETenms-B5-H" || CMapName == "ETenms-B5-V" || CMapName == "CNS-EUC-H" || CMapName == "CNS-EUC-V" || CMapName == "UniCNS-UCS2-H" || CMapName == "UniCNS-UCS2-V" || CMapName == "UniCNS-UFT16-H" || CMapName == "UniCNS-UTF16-V" || CMapName == "83pv-RKSJ-H" || CMapName == "90ms-RKSJ-H" || CMapName == "90ms-RKSJ-V" || CMapName == "90msp-RKSJ-H" || CMapName == "90msp-RKSJ-V" || CMapName == "90pv-RKSJ-H" || CMapName == "Add-RKSJ-H" || CMapName == "Add-RKSJ-V" || CMapName == "EUC-H" || CMapName == "EUC-V" || CMapName == "Ext-RKSJ-H" || CMapName == "Ext-RKSJ-V" || CMapName == "H" || CMapName == "V" || CMapName == "UniJIS-UCS2-H" || CMapName == "UniJIS-UCS2-V" || CMapName == "UniJIS-UCS2-HW-H" || CMapName == "UniJIS-UCS2-HW-V" || CMapName == "UniJIS-UTF16-H" || CMapName == "UniJIS-UTF16-V" || CMapName == "KSC-EUC-H" || CMapName == "KSC-EUC-V" || CMapName == "KSCms-UHC-H" || CMapName == "KSCms-UHC-V" || CMapName == "KSCms-UHC-HW-H" || CMapName == "KSCms-UHC-HW-V" || CMapName == "KSCpc-EUC-H" || CMapName == "UniKS-UCS2-H" || CMapName == "UniKS-UCS2-V" || CMapName == "UniKS-UTF16-H" || CMapName == "UniKS-UTF16-V" || embeddedFile_size == 1`
+* Test condition: `CMapName == "Identity-H" || CMapName == "Identity-V" || CMapName == "GB-EUC-H" || CMapName == "GB-EUC-V" || CMapName == "GBpc-EUC-H" || CMapName == "GBpc-EUC-V" || CMapName == "GBK-EUC-H" || CMapName == "GBK-EUC-V" || CMapName == "GBKp-EUC-H" || CMapName == "GBKp-EUC-V" || CMapName == "GBK2K-H" || CMapName == "GBK2K-V" || CMapName == "UniGB-UCS2-H" || CMapName == "UniGB-UCS2-V" || CMapName == "UniGB-UFT16-H" || CMapName == "UniGB-UFT16-V" || CMapName == "B5pc-H" || CMapName == "B5pc-V" || CMapName == "HKscs-B5-H" || CMapName == "HKscs-B5-V" || CMapName == "ETen-B5-H" || CMapName == "ETen-B5-V" || CMapName == "ETenms-B5-H" || CMapName == "ETenms-B5-V" || CMapName == "CNS-EUC-H" || CMapName == "CNS-EUC-V" || CMapName == "UniCNS-UCS2-H" || CMapName == "UniCNS-UCS2-V" || CMapName == "UniCNS-UFT16-H" || CMapName == "UniCNS-UTF16-V" || CMapName == "83pv-RKSJ-H" || CMapName == "90ms-RKSJ-H" || CMapName == "90ms-RKSJ-V" || CMapName == "90msp-RKSJ-H" || CMapName == "90msp-RKSJ-V" || CMapName == "90pv-RKSJ-H" || CMapName == "Add-RKSJ-H" || CMapName == "Add-RKSJ-V" || CMapName == "EUC-H" || CMapName == "EUC-V" || CMapName == "Ext-RKSJ-H" || CMapName == "Ext-RKSJ-V" || CMapName == "H" || CMapName == "V" || CMapName == "UniJIS-UCS2-H" || CMapName == "UniJIS-UCS2-V" || CMapName == "UniJIS-UCS2-HW-H" || CMapName == "UniJIS-UCS2-HW-V" || CMapName == "UniJIS-UTF16-H" || CMapName == "UniJIS-UTF16-V" || CMapName == "KSC-EUC-H" || CMapName == "KSC-EUC-V" || CMapName == "KSCms-UHC-H" || CMapName == "KSCms-UHC-V" || CMapName == "KSCms-UHC-HW-H" || CMapName == "KSCms-UHC-HW-V" || CMapName == "KSCpc-EUC-H" || CMapName == "UniKS-UCS2-H" || CMapName == "UniKS-UCS2-V" || CMapName == "UniKS-UTF16-H" || CMapName == "UniKS-UTF16-V" || containsEmbeddedFile == true`
 * Specification: ISO 19005-4:2020
 * Levels: 4, 4E, 4F
 * Additional references:
@@ -1158,7 +1175,7 @@ The font program is not embedded
 Text rendering mode 3 specifies that glyphs are not stroked, filled or used as a clipping boundary. A font referenced for use solely in this mode is therefore not rendered and is thus exempt from the embedding requirement.
 
 * Object type: `PDFont`
-* Test condition: `Subtype == "Type3" || Subtype == "Type0" || renderingMode == 3 || fontFile_size == 1`
+* Test condition: `Subtype == "Type3" || Subtype == "Type0" || renderingMode == 3 || containsFontFile == true`
 * Specification: ISO 19005-4:2020
 * Levels: 4, 4E, 4F
 * Additional references:
@@ -1455,7 +1472,7 @@ An annotation dictionary's Subtype key has a value of Widget and its FT key has 
 See also [rule 6.3.3-2](#rule-633-2).
 
 * Object type: `PDAnnot`
-* Test condition: `AP != "N" || Subtype != "Widget" || FT != "Btn" || (N_type == "Dict" && appearance_size > 0)`
+* Test condition: `AP != "N" || Subtype != "Widget" || FT != "Btn" || (N_type == "Dict" && containsAppearances == true)`
 * Specification: ISO 19005-4:2020
 * Levels: 4, 4E, 4F
 
@@ -1606,11 +1623,11 @@ A document catalog dictionary include an AA entry and its value (which is an add
 
 ### Requirement
 
->*The document catalog dictionary of a conforming file shall contain the Metadata key whose value is a metadata stream as defined in ISO 32000-2:2020, 14.3.2.*
+>*The document catalog dictionary of a conforming file shall contain the Metadata key whose value is a metadata stream as defined in ISO 32000-2:2020, 14.3.2. The metadata stream dictionary shall contain entry Type with value /Metadata and entry Subtype with value /XML*
 
 ### Error details
 
-The document catalog dictionary doesn't contain metadata key.
+The document catalog dictionary doesn't contain metadata key or metadata stream dictionary does not contain either entry Type with value /Metadata or entry Subtype with value /XML.
 
 Metadata is essential for effective management of a file throughout its life cycle. A file depends on metadata for identification and description, as well as for describing appropriate technical and administrative matters.
 
@@ -1619,7 +1636,7 @@ Metadata, both for an entire document and for components within a document, can 
 A metadata stream can be attached to a document through the Metadata entry in the document catalog.
 
 * Object type: `PDDocument`
-* Test condition: `metadata_size == 1`
+* Test condition: `containsMetadata == true`
 * Specification: ISO 19005-4:2020
 * Levels: 4, 4E, 4F
 * Additional references:
@@ -1701,10 +1718,10 @@ The XMP package uses an encoding different from UTF-8.
 
 ### Error details
 
-The document metadata stream doesn't contains PDF/A Identification Schema.
+The document metadata stream doesn't contain PDF/A Identification Schema.
 
 * Object type: `MainXMPPackage`
-* Test condition: `Identification_size == 1`
+* Test condition: `containsPDFAIdentification == true`
 * Specification: ISO 19005-4:2020
 * Levels: 4, 4E, 4F
 

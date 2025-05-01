@@ -10,7 +10,7 @@
 The document metadata stream does not contains PDF/UA Identification Schema
 
 * Object type: `MainXMPPackage`
-* Test condition: `UAIdentification_size == 1`
+* Test condition: `containsPDFUAIdentification == true`
 * Specification: ISO 14289-2:2024
 
 ## Rule 5-2
@@ -69,6 +69,24 @@ The value of "pdfuaid:rev" is not the four digit year
 * Test condition: `/^\d{4}$/.test(rev)`
 * Specification: ISO 14289-2:2024
 
+## Rule 6.2-1
+
+### Requirement
+
+>*The document catalog dictionary shall include a MarkInfo dictionary containing an entry, Marked, whose value shall be true.*
+
+### Error details
+
+MarkInfo dictionary is not present in the document catalog, or Marked entry is set to false or is not present in the MarkInfo dictionary.
+
+This setting indicates that the file conforms to the Tagged PDF conventions.
+
+* Object type: `CosDocument`
+* Test condition: `Marked == true`
+* Specifications: ISO 14289-2:2014
+* Additional references:
+  * ISO 32000-2:2020, 14.7.1
+
 ## Rule 8.2.1-1
 
 ### Requirement
@@ -80,7 +98,7 @@ The value of "pdfuaid:rev" is not the four digit year
 StructTreeRoot entry is not present in the document catalog. This indicates that the document is not tagged.
 
 * Object type: `PDDocument`
-* Test condition: `StructTreeRoot_size == 1`
+* Test condition: `containsStructTreeRoot == true`
 * Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 14.7
@@ -112,7 +130,7 @@ A structure element dictionary does not contain the P (parent) entry. This usual
 Content is neither marked as Artifact nor tagged as real content. This error indicates that a part of the document is not properly tagged.
 
 * Object type: `SESimpleContentItem`
-* Test condition: `isTaggedContent == true || parentsTags.split('&').filter(elem => elem == 'Artifact').length > 0`
+* Test condition: `isTaggedContent == true || parentsTags.contains('Artifact') == true`
 * Specification: ISO 14289-2:2024
 
 ## Rule 8.2.4-1
@@ -527,7 +545,7 @@ Figure structure element neither has an alternate description nor a replacement 
 
 The math structure type is nested within tag other than Formula. The math structure type is used in PDF to represent mathematical formulas in MathML syntax.
 
-* Object type: `SEMathMLStructureElement`
+* Object type: `SEMathMLStructElem`
 * Test condition: `parentStandardType == 'Formula' || parentStandardType == 'MathML'`
 * Specification: ISO 14289-2:2024
 
@@ -584,7 +602,7 @@ The Alt entry contains Unicode PUA (Private Use Area) code points
 Catalog dictionary does not contain Lang entry. This Lang entry defines the default language for all text strings in the document.
 
 * Object type: `PDDocument`
-* Test condition: `Lang_size > 0`
+* Test condition: `containsLang == true`
 * Specification: ISO 14289-2:2024
 
 ## Rule 8.4.4-2
@@ -629,7 +647,7 @@ CIDSystemInfo entries the CIDFont and CMap dictionaries of a Type 0 font are not
 A Type 2 CIDFont dictionary has missing or invalid CIDToGIDMap entry. This entry is used to map characters in PDF page content to the glyph identifiers in the embedded TrueType / OpenType font program.  
 
 * Object type: `PDCIDFont`
-* Test condition: `Subtype != "CIDFontType2" || CIDToGIDMap != null || fontFile_size == 0`
+* Test condition: `Subtype != "CIDFontType2" || CIDToGIDMap != null || containsFontFile == false`
 * Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 9.7.4, Table 115
@@ -645,7 +663,7 @@ A Type 2 CIDFont dictionary has missing or invalid CIDToGIDMap entry. This entry
 A non-standard CMap is not embedded
 
 * Object type: `PDCMap`
-* Test condition: `CMapName == "Identity-H" || CMapName == "Identity-V" || CMapName == "GB-EUC-H" || CMapName == "GB-EUC-V" || CMapName == "GBpc-EUC-H" || CMapName == "GBpc-EUC-V" || CMapName == "GBK-EUC-H" || CMapName == "GBK-EUC-V" || CMapName == "GBKp-EUC-H" || CMapName == "GBKp-EUC-V" || CMapName == "GBK2K-H" || CMapName == "GBK2K-V" || CMapName == "UniGB-UCS2-H" || CMapName == "UniGB-UCS2-V" || CMapName == "UniGB-UFT16-H" || CMapName == "UniGB-UFT16-V" || CMapName == "B5pc-H" || CMapName == "B5pc-V" || CMapName == "HKscs-B5-H" || CMapName == "HKscs-B5-V" || CMapName == "ETen-B5-H" || CMapName == "ETen-B5-V" || CMapName == "ETenms-B5-H" || CMapName == "ETenms-B5-V" || CMapName == "CNS-EUC-H" || CMapName == "CNS-EUC-V" || CMapName == "UniCNS-UCS2-H" || CMapName == "UniCNS-UCS2-V" || CMapName == "UniCNS-UFT16-H" || CMapName == "UniCNS-UTF16-V" || CMapName == "83pv-RKSJ-H" || CMapName == "90ms-RKSJ-H" || CMapName == "90ms-RKSJ-V" || CMapName == "90msp-RKSJ-H" || CMapName == "90msp-RKSJ-V" || CMapName == "90pv-RKSJ-H" || CMapName == "Add-RKSJ-H" || CMapName == "Add-RKSJ-V" || CMapName == "EUC-H" || CMapName == "EUC-V" || CMapName == "Ext-RKSJ-H" || CMapName == "Ext-RKSJ-V" || CMapName == "H" || CMapName == "V" || CMapName == "UniJIS-UCS2-H" || CMapName == "UniJIS-UCS2-V" || CMapName == "UniJIS-UCS2-HW-H" || CMapName == "UniJIS-UCS2-HW-V" || CMapName == "UniJIS-UTF16-H" || CMapName == "UniJIS-UTF16-V" || CMapName == "KSC-EUC-H" || CMapName == "KSC-EUC-V" || CMapName == "KSCms-UHC-H" || CMapName == "KSCms-UHC-V" || CMapName == "KSCms-UHC-HW-H" || CMapName == "KSCms-UHC-HW-V" || CMapName == "KSCpc-EUC-H" || CMapName == "UniKS-UCS2-H" || CMapName == "UniKS-UCS2-V" || CMapName == "UniKS-UTF16-H" || CMapName == "UniKS-UTF16-V" || embeddedFile_size == 1`
+* Test condition: `CMapName == "Identity-H" || CMapName == "Identity-V" || CMapName == "GB-EUC-H" || CMapName == "GB-EUC-V" || CMapName == "GBpc-EUC-H" || CMapName == "GBpc-EUC-V" || CMapName == "GBK-EUC-H" || CMapName == "GBK-EUC-V" || CMapName == "GBKp-EUC-H" || CMapName == "GBKp-EUC-V" || CMapName == "GBK2K-H" || CMapName == "GBK2K-V" || CMapName == "UniGB-UCS2-H" || CMapName == "UniGB-UCS2-V" || CMapName == "UniGB-UFT16-H" || CMapName == "UniGB-UFT16-V" || CMapName == "B5pc-H" || CMapName == "B5pc-V" || CMapName == "HKscs-B5-H" || CMapName == "HKscs-B5-V" || CMapName == "ETen-B5-H" || CMapName == "ETen-B5-V" || CMapName == "ETenms-B5-H" || CMapName == "ETenms-B5-V" || CMapName == "CNS-EUC-H" || CMapName == "CNS-EUC-V" || CMapName == "UniCNS-UCS2-H" || CMapName == "UniCNS-UCS2-V" || CMapName == "UniCNS-UFT16-H" || CMapName == "UniCNS-UTF16-V" || CMapName == "83pv-RKSJ-H" || CMapName == "90ms-RKSJ-H" || CMapName == "90ms-RKSJ-V" || CMapName == "90msp-RKSJ-H" || CMapName == "90msp-RKSJ-V" || CMapName == "90pv-RKSJ-H" || CMapName == "Add-RKSJ-H" || CMapName == "Add-RKSJ-V" || CMapName == "EUC-H" || CMapName == "EUC-V" || CMapName == "Ext-RKSJ-H" || CMapName == "Ext-RKSJ-V" || CMapName == "H" || CMapName == "V" || CMapName == "UniJIS-UCS2-H" || CMapName == "UniJIS-UCS2-V" || CMapName == "UniJIS-UCS2-HW-H" || CMapName == "UniJIS-UCS2-HW-V" || CMapName == "UniJIS-UTF16-H" || CMapName == "UniJIS-UTF16-V" || CMapName == "KSC-EUC-H" || CMapName == "KSC-EUC-V" || CMapName == "KSCms-UHC-H" || CMapName == "KSCms-UHC-V" || CMapName == "KSCms-UHC-HW-H" || CMapName == "KSCms-UHC-HW-V" || CMapName == "KSCpc-EUC-H" || CMapName == "UniKS-UCS2-H" || CMapName == "UniKS-UCS2-V" || CMapName == "UniKS-UTF16-H" || CMapName == "UniKS-UTF16-V" || containsEmbeddedFile == true`
 * Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 9.7.5.2, Table 116
@@ -691,7 +709,7 @@ A CMap references another non-standard CMap
 The font program is not embedded
 
 * Object type: `PDFont`
-* Test condition: `Subtype == "Type3" || Subtype == "Type0" || renderingMode == 3 || fontFile_size == 1`
+* Test condition: `Subtype == "Type3" || Subtype == "Type0" || renderingMode == 3 || containsFontFile == true`
 * Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 9.9
@@ -938,7 +956,7 @@ An invisible annotation is included in logical structure. Annotations may be mar
 A no-view annotation is included in logical structure. Annotations may have a no-view flag, which makes them invisible suggests that they are not a part of a real content. 
 
 * Object type: `PDAnnot`
-* Test condition: `structParentType == null || isArtifact == true || ((F & 32) == 0 || (F & 256) == 1)`
+* Test condition: `structParentType == null || isArtifact == true || ((F & 32) == 0 || (F & 256) == 256)`
 * Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 12.5.3, Table 167
@@ -1179,7 +1197,7 @@ RichMedia annotation does not contain Contents entry
 A page with annotation(s) contains Tabs key with value other than A, W or S. The Tabs entry defines the order in which page annotations shall be processed. If this entry is missing, different PDF processors may choose different order, which creates ambiguity in the document presentation. 
 
 * Object type: `PDPage`
-* Test condition: `annots_size == 0 || Tabs == 'A' || Tabs == 'W' || Tabs == 'S'`
+* Test condition: `containsAnnotations == false || Tabs == 'A' || Tabs == 'W' || Tabs == 'S'`
 * Specification: ISO 14289-2:2024
 
 ## Rule 8.9.4.2-1
@@ -1297,7 +1315,7 @@ Text field contains RV entry, but no V entry or they are not textually equivalen
 
 A portion of the appearance of a signature is represented by a graphic, but alternative text is not provided for that graphic
 
-* Object type: `SELineArtItem`
+* Object type: `SEGraphicContentItem`
 * Test condition: `isSignature == false || Alt != null`
 * Specification: ISO 14289-2:2024
 
@@ -1316,6 +1334,22 @@ Metadata stream does not contain dc:title. The dc:title metadata property is use
 * Specification: ISO 14289-2:2024
 * Additional references:
   * ISO 32000-2:2020, 14.3
+
+## Rule 8.11.1-2
+
+### Requirement
+
+>*The Catalog dictionary of a conforming file shall contain the Metadata key whose value is a metadata stream as defined in ISO 32000-2:2020, 14.3. The metadata stream dictionary shall contain entry Type with value /Metadata and entry Subtype with value /XML*
+
+### Error details
+
+The document catalog dictionary doesn't contain metadata key or metadata stream dictionary does not contain either entry Type with value /Metadata or entry Subtype with value /XML.
+
+* Object type: `PDDocument`
+* Test condition: `containsMetadata == true`
+* Specification: ISO 14289-2:2024
+* Additional references:
+  * ISO 32000-2:2020, 14.3.2
 
 ## Rule 8.11.2-1
 
