@@ -320,21 +320,6 @@ Structure element contains Link annotations that target different locations. All
 * Specification: WTPDF 1.0
 * Levels: Accessibility, Reuse
 
-## Rule 8.2.5.20-3
-
-### Requirement
-
->*Multiple link annotations shall be included in a single Link or Reference structure element if they target the same location and are semantically perceived to be a single link*
-
-### Error details
-
-Annotations target the same location, but are included into different structure elements. All link annotations within a single structure element (Link or Reference) shall target the same location. Otherwise they have to be placed in different structure elements.
-
-* Object type: `PDLinkAnnot`
-* Test condition: `sameTargetAnnotObjectKey == null`
-* Specification: WTPDF 1.0
-* Levels: Accessibility, Reuse
-
 ## Rule 8.2.5.23-1
 
 ### Requirement
