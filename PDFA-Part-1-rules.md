@@ -149,6 +149,21 @@ As mentioned in Rule 6.1.4-1, any variations in cross reference table format may
 * Additional references:
   * Rule 6.1.4-1
 
+## Rule 6.1.4-3
+
+### Requirement
+
+>*Xref streams shall not be used.*
+
+### Error details
+
+The document uses xref streams.
+
+* Object type: `PDDocument`
+* Test condition: `containsXRefStream == false`
+* Specification: ISO 19005-1:2005
+* Levels: A, B
+
 ## Rule 6.1.6-1
 
 ### Requirement
