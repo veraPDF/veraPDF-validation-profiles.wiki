@@ -521,7 +521,7 @@ Figure structure element neither has an alternate description nor a replacement 
 The math structure type is nested within tag other than Formula. The math structure type is used in PDF to represent mathematical formulas in MathML syntax.
 
 * Object type: `SEMathMLStructElem`
-* Test condition: `parentStandardType == 'Formula' || parentStandardType == 'MathML'`
+* Test condition: `hasParentFormulaOrMathML == true'`
 * Specification: WTPDF 1.0
 * Levels: Accessibility
 
@@ -753,7 +753,7 @@ The embedded font program for a non-symbolic TrueType font does not contain Micr
 
 ### Requirement
 
->*All non-symbolic TrueType fonts shall have either MacRomanEncoding or WinAnsiEncoding as the value for the Encoding key in the Font dictionary or as the value for the BaseEncoding key in the dictionary which is the value of the Encoding key in the Font dictionary. In addition, no non-symbolic TrueType font shall define a Differences array unless all of the glyph names in the Differences array are listed in the Adobe Glyph List and the embedded font program contains at least the Microsoft Unicode (3,1 – Platform ID=3, Encoding ID=1) encoding in the 'cmap' table*
+>*All non-symbolic TrueType fonts shall have either MacRomanEncoding or WinAnsiEncoding as the value for the Encoding key in the Font dictionary or as the value for the BaseEncoding key in the dictionary which is the value of the Encoding key in the Font dictionary. In addition, no non-symbolic TrueType font shall define a Differences array are listed in the Adobe Glyph List and, if the font program is embedded, it shall contain at least the Microsoft Unicode (3,1 – Platform ID = 3, Encoding ID = 1) encoding in the 'cmap' table*
 
 ### Error details
 
