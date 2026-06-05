@@ -301,7 +301,7 @@ NoteType attribute of the FENote structure element has value other than Footnote
 A Link annotation is an Artifact or is nested within tag other than Link or Reference
 
 * Object type: `PDLinkAnnot`
-* Test condition: `structParentStandardType == 'Link' || structParentStandardType == 'Reference'`
+* Test condition: `structParentStandardType == 'Link' || structParentStandardType == 'Reference' || structParentType == null || isArtifact == true`
 * Specification: WTPDF 1.0
 * Levels: Accessibility, Reuse
 
@@ -975,7 +975,7 @@ A no-view annotation is included in logical structure. Annotations may have a no
 A Markup annotation is an Artifact or is nested within tag other than Annot
 
 * Object type: `PDMarkupAnnot`
-* Test condition: `structParentStandardType == 'Annot'`
+* Test condition: `structParentStandardType == 'Annot' || structParentType == null || isArtifact == true`
 * Specification: WTPDF 1.0
 * Levels: Accessibility, Reuse
 

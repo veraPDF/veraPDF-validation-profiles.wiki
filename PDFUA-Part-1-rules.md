@@ -980,7 +980,7 @@ A node contains more than one H tag
 
 ### Error details
 
-Document uses both H and H# tags
+Document uses H tag in presence of Hn tags
 
 * Object type: `SEH`
 * Test condition: `usesHn == false`
@@ -994,7 +994,7 @@ Document uses both H and H# tags
 
 ### Error details
 
-Document uses both H and H# tags
+Document uses Hn tags in presence of H tags
 
 * Object type: `SEHn`
 * Test condition: `usesH == false`
