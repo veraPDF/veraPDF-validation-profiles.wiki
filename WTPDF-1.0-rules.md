@@ -1,4 +1,22 @@
 # WTPDF 1.0 validation rules
+
+## Rule 6.1-1
+
+### Requirement
+
+>*The file version shall be 2.0, specified either in the header or as the value of the Version entry in the document's catalog dictionary*
+
+### Error details
+
+The file version is not 2.0
+
+* Object type: `PDDocument`
+* Test condition: `pdfVersion == '2.0'`
+* Specifications: WTPDF 1.0
+* Levels: Accessibility, Reuse
+* Additional references:
+  * ISO 32000-2:2020, 7.5.2
+
 ## Rule 6.1.2-1
 
 ### Requirement
@@ -294,11 +312,11 @@ NoteType attribute of the FENote structure element has value other than Footnote
 
 ### Requirement
 
->*A link annotation and its associated content shall be enclosed in either a Link or Reference structure element*
+>*When used as real content, a link annotation and its associated content shall be enclosed in either a Link or Reference structure element*
 
 ### Error details
 
-A Link annotation is an Artifact or is nested within tag other than Link or Reference
+A Link annotation is nested within tag other than Link or Reference
 
 * Object type: `PDLinkAnnot`
 * Test condition: `structParentStandardType == 'Link' || structParentStandardType == 'Reference' || structParentType == null || isArtifact == true`
@@ -968,11 +986,11 @@ A no-view annotation is included in logical structure. Annotations may have a no
 
 ### Requirement
 
->*Markup annotations shall be enclosed within Annot structure elements*
+>*When used as real content, markup annotations shall be enclosed within Annot structure elements*
 
 ### Error details
 
-A Markup annotation is an Artifact or is nested within tag other than Annot
+A Markup annotation is nested within tag other than Annot
 
 * Object type: `PDMarkupAnnot`
 * Test condition: `structParentStandardType == 'Annot' || structParentType == null || isArtifact == true`

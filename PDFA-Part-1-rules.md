@@ -902,7 +902,7 @@ The TR2 key has the same meaning as TR key (see Rule 6.2.8-1) except that the va
 
 ### Requirement
 
->*Where a rendering intent is specified, its value shall be one of the four values defined in PDF Reference RelativeColorimetric, AbsoluteColorimetric, Perceptual or Saturation.*
+>*Where a rendering intent is specified, its value shall be one of the four values defined in PDF Reference: RelativeColorimetric, AbsoluteColorimetric, Perceptual or Saturation.*
 
 ### Error details
 

@@ -809,6 +809,8 @@ However, that the exact set of rendering intents supported may vary from one out
 * Test condition: `internalRepresentation == "RelativeColorimetric" || internalRepresentation == "AbsoluteColorimetric" || internalRepresentation == "Perceptual" || internalRepresentation == "Saturation"`
 * Specifications: ISO 19005-2:2011, ISO 19005-3:2012
 * Levels: A, B, U
+* Additional references:
+    * ISO 32000-1:2008, 8.6.5.8, Table 70
 
 ## Rule 6.2.8-1
 
