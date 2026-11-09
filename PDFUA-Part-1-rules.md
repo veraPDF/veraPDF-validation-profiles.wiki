@@ -1187,7 +1187,7 @@ An annotation whose hidden flag is not set and whose rectangle is not outside th
 A form field neither has TU key nor its Widget annotations have alternative descriptions (in the form of an Alt entry in the enclosing structure element)
 
 * Object type: `PDWidgetAnnot`
-* Test condition: `isOutsideCropBox == true || (F & 2) == 2 || (TU != null && TU != '') || (Alt != null && Alt != '')`
+* Test condition: `isOutsideCropBox == true || (F & 2) == 2 || isFieldWidget == false || (TU != null && TU != '') || (Alt != null && Alt != '')`
 * Specification: ISO 14289-1:2014
 
 ## Rule 7.18.2-1
